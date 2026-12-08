@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from '../builder/jsm/environments/RoomEnvironment.js';
 
-const CL=94, CWD=50, CH=40, CZ=118, PITCH=Math.atan2(37,93), SA=Math.sin(PITCH), CA=Math.cos(PITCH);
+const CL=94, CWD=50, CH=26, CZ=118, PITCH=Math.atan2(26,93), SA=Math.sin(PITCH), CA=Math.cos(PITCH);
 const HX=[88.75,5.25], DIRX=[1,-1];
 const loadImg=src=>new Promise((res,rej)=>{const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src});
 
@@ -48,10 +48,10 @@ export async function createArena(canvas,opts={}){
   const boxMat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.1});
   const board=new THREE.Mesh(new THREE.BoxGeometry(150,2.6,1.2),[boxMat(0x101320),boxMat(0x101320),boxMat(0x101320),boxMat(0x101320),adMat,boxMat(0x101320)]);
   board.position.set(47,1.3,-6.5); scene.add(board);
-  const tableTop=new THREE.Mesh(new THREE.BoxGeometry(20,.3,3),boxMat(0x1a1d2a)); tableTop.position.set(47,2.75,-3); scene.add(tableTop);
+  const tableTop=new THREE.Mesh(new THREE.BoxGeometry(20,.3,3),boxMat(0x1a1d2a)); tableTop.position.set(47,2.75,-3); /* table removed */
   const skirtCv=document.createElement('canvas'); skirtCv.width=1024; skirtCv.height=128; const sg=skirtCv.getContext('2d');
   const skirtTex=new THREE.CanvasTexture(skirtCv); skirtTex.colorSpace=THREE.SRGBColorSpace;
-  const skirt=new THREE.Mesh(new THREE.PlaneGeometry(20,2.6),new THREE.MeshBasicMaterial({map:skirtTex,toneMapped:false})); skirt.position.set(47,1.35,-1.49); scene.add(skirt);
+  const skirt=new THREE.Mesh(new THREE.PlaneGeometry(20,2.6),new THREE.MeshBasicMaterial({map:skirtTex,toneMapped:false})); skirt.position.set(47,1.35,-1.49);
 
   // ---------- stands: risers, seats (instanced) and rendered fans ----------
   const ROWS=13, X0=-60, X1=154, SEATW=2.0;
@@ -117,7 +117,7 @@ export async function createArena(canvas,opts={}){
   function lerp(a,b,t){return a+(b-a)*t}
 
   // ---------- team colours ----------
-  const ADS=['SLAM SQUAD','TURBO KICKS','SLAM COLA','HOT STREAK HOT SAUCE','SKY HIGH AIR'];
+  const ADS=['SLAM SQUAD','TURBO KICKS','SLAM COLA','HOT STREAK','SKY HIGH AIR'];
   const arcPts=(cx,cz,r,a0,a1,n)=>{const o=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r])}return o};
   function paintCourt(T0,T1,lines){
     const pat=g.createPattern(woodIm,'repeat'); const sc=10*S/woodIm.width; g.save(); g.scale(sc,sc); g.fillStyle=pat; g.fillRect(0,0,cw/sc,ch/sc); g.restore();

@@ -9,6 +9,7 @@ Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines
 - Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans
 - Court wood: ambientCG WoodFloor064 (CC0)
 - 3D arena (court, hoops, stands, ad boards) built in three.js for this game
+- Basketball rendered in Blender for this game
 
 ## Music (CC BY, via ccMixter)
 Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).
