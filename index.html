@@ -1758,6 +1758,8 @@ window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCaree
   lb.style.width='100%';
   await new Promise(r=>setTimeout(r,350)); clearInterval(iv);
   setupGame(true); await Promise.race([ensureSprites(gameSpriteIds()),new Promise(r=>setTimeout(r,4000))]); toTitle(); requestAnimationFrame(frame);
+  // Showcase mode (#showcase): used by the studio's Game Showcase page. The CPU-vs-CPU title game, full screen with the scoreboard.
+  if(/showcase/.test(location.hash)){ document.documentElement.classList.add('showcase'); setInterval(()=>{ if(G.mode!=='title')return; hideAll(); $('hud').classList.add('on'); $('pause').classList.remove('on'); const tc=$('touch'); if(tc)tc.classList.remove('on') },250) }
 })();
 </script>
 </body>
