@@ -1758,8 +1758,18 @@ window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCaree
   lb.style.width='100%';
   await new Promise(r=>setTimeout(r,350)); clearInterval(iv);
   setupGame(true); await Promise.race([ensureSprites(gameSpriteIds()),new Promise(r=>setTimeout(r,4000))]); toTitle(); requestAnimationFrame(frame);
-  // Showcase mode (#showcase): used by the studio's Game Showcase page. The CPU-vs-CPU title game, full screen with the scoreboard.
-  if(/showcase/.test(location.hash)){ document.documentElement.classList.add('showcase'); setInterval(()=>{ if(G.mode!=='title')return; hideAll(); $('hud').classList.add('on'); $('pause').classList.remove('on'); const tc=$('touch'); if(tc)tc.classList.remove('on') },250) }
+  // Showcase mode (#showcase): used by the studio's Game Showcase page. An arcade-style attract demo: the CPU-vs-CPU game, full
+  // screen with the scoreboard, and a caption the first time each move happens (dunks, threes, blocks, steals, shoves, On Fire).
+  if(/showcase/.test(location.hash)){ document.documentElement.classList.add('showcase');
+    const cap=(t,s='')=>{try{if(parent!==window)parent.postMessage({jssCap:{t,s}},'*')}catch(e){}};
+    const MOVES=[['dnk','Slam Dunk','Drive the lane and throw it down'],['tpm','Three Pointer','Light it up from deep'],['blk','Block','Swat it into the crowd'],['stl','Steal','Swipe the ball on defence'],['shv','Shove','Turbo plus pass flattens a defender'],['reb','Rebound','Crash the glass for second chances']];
+    let prev=null,seen={},pend=[['Slam Squad','2 on 2 arcade hoops, no fouls, no rules']],last=0;
+    const sum=()=>{const o={};for(const p of G.P||[])for(const k in p.stats)o[k]=(o[k]||0)+p.stats[k];return o};
+    setInterval(()=>{ if(G.mode!=='title')return; hideAll(); $('hud').classList.add('on'); $('pause').classList.remove('on'); const tc=$('touch'); if(tc)tc.classList.remove('on');
+      const s=sum(); if(prev){for(const [k,t2,s2] of MOVES)if((s[k]||0)>(prev[k]||0)&&!seen[k]){seen[k]=1;pend.push([t2,s2])}}
+      if(!seen.fire&&(G.P||[]).some(p=>p.fire>0)){seen.fire=1;pend.push(['On Fire','Score three straight and catch fire'])}
+      prev=s; const now=performance.now()/1000; if(pend.length&&now-last>3.2){last=now;cap(...pend.shift())}
+      if(Object.keys(seen).length>=MOVES.length+1)seen={} },250) }
 })();
 </script>
 </body>
