@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 1.3.2 — 2026-12-10
+- Shadows follow the players: each sprite frame's feet and body were measured, so the shadow sits under the planted foot when running and under the body in mid-stride, jumps and dunks (it used to stay fixed at the body origin and slide off the feet on every stride). The player ring moves with it.
+
 ## 1.3.1 — 2026-12-10
 - Visual Editor pass: short callouts (Screen!, Late Hit tip, Play Works!) sit on a dark plate below the ad boards so they're readable; the play card auto-picks after 3.5 s instead of 4.5 s.
 - Test hook for frame-exact recording (`__rr.frameStep`).
