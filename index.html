@@ -1378,10 +1378,26 @@ function drawSprite(p,sx,sy,k,fx,rot){
 
 // ---------- 3D arena (three.js court, hoops and stands; players stay as sprites on the 2D canvas) ----------
 let ARENA=null, arenaKey='';
+// ---------- 3D player test (?p3d): Leonard (Mixamo) replaces your first player while on the ground ----------
+const P3D=/[?&]p3d\b/.test(location.search); let L3D=null; const FRN=[]; { const r=SPRMETA_RAW.p00||Object.values(SPRMETA_RAW)[0]; for(const f of r) FRN.push(f[9]) }
+const OK3D=new Set(['idle','dribI','run','dribR','down','fall']);
+function update3D(){
+  if(!L3D)return; const dt=clamp(G.tick-(L3D.lt??G.tick),0,.1); L3D.lt=G.tick; const p=team(0)[0], a=L3D.a, nm=FRN[sprFrame(p)]||'idle';
+  const ok=OK3D.has(nm)&&G.mode!=='title'; for(const q of G.P) q._3d=false; p._3d=ok; a.visible=ok; if(!ok)return;
+  const spd=Math.hypot(p.vx,p.vz), has=G.ball.holder===p;
+  if(p.st==='down'){ const t=1.25-p.downT; a.play(p.downT<.7?'GetUp':(t<.55||(p._koY>.6&&!p._ldT))?'Trip':'Down',{fade:.15,once:true}) }
+  else if(spd>3) a.play('Run',{speed:clamp(spd/13,.8,1.7)});
+  else a.play(has?'Dribble':'Idle');
+  // face the way he's moving, else three-quarters toward the camera on his side
+  const want=spd>3?Math.atan2(p.vx,p.vz):(p.face>0?1:-1)*Math.PI*.42; let d=want-L3D.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); L3D.yaw+=d*Math.min(1,dt*12);
+  a.update(p.x,p.y,p.z,L3D.yaw,dt);
+  if(has){ const h=a.hand(); proj(h.x,h.y,h.z,_p); p._hR=[_p[0]-p.face*.25*_p[2],_p[1]-.45*_p[2]];
+    if(a.clip()==='Dribble') G.ball.dribT=(a.time()-.317)/.725 }  // the bounce follows the mocap hand: pushes at 0.32 s and every 0.725 s
+}
 const glDpr=()=>window.JSS_DEV&&JSS_DEV.lock?Math.min(JSS_DEV.dpr,1.5):Math.min(window.devicePixelRatio||1,G&&G.lowRes?1:1.5);
 async function loadArena(){
   if(/[?&]flat/.test(location.search))return;
-  try{ const m=await import('./arena/arena.js'); const a=await m.createArena($('gl')); a.resize(W,H,glDpr()); ARENA=a; }
+  try{ const m=await import('./arena/arena.js'); const a=await m.createArena($('gl')); a.resize(W,H,glDpr()); ARENA=a; if(P3D) a.addActor('players3d/leonard.glb',{height:7.6,head:1.22,tint:(G.teams&&G.teams[0]&&G.teams[0].c1)||'#1f9d55'}).then(x=>{L3D={a:x,yaw:Math.PI/2}}).catch(e=>console.warn('3D player',e)); }
   catch(e){ console.warn('3D arena unavailable, using the flat court',e); $('gl').style.display='none' }
 }
 function arenaSync(){
@@ -1648,7 +1664,7 @@ function drawPlayer(p){
   if(p.st==='down'){ const k=Math.min(1,(1.25-p.downT)/.25); rot=-p.face*Math.PI/2*k*(p.downT>.25?1:p.downT/.25) }
   const b=G.ball; const k=s*3.2808/SPR_PPM*1.28;
   cx.restore();
-  if(drawSprite(p,sx,sy,k,fx,p.st==='down'?(p._koY>.6&&!p._ldT?-Math.sign(p.face||1)*(.15+.75*Math.min(1,Math.max(0,1-p.y/p._koY))**1.4+.06*Math.sin(G.tick*31)):0):rot)){
+  if(p._3d){ /* drawn as a 3D model by the arena (?p3d test) */ } else if(drawSprite(p,sx,sy,k,fx,p.st==='down'?(p._koY>.6&&!p._ldT?-Math.sign(p.face||1)*(.15+.75*Math.min(1,Math.max(0,1-p.y/p._koY))**1.4+.06*Math.sin(G.tick*31)):0):rot)){
     if(b.holder===p&&(b.up||p.st==='dunk')){ const f=p._f; let h=p._hR; if(f>=FI.shoot&&f<=FI.shoot+(FN.shoot>4?4:2)||f===FI.dunk+FN.dunk-1||f<=FI.dunk+(FN.dunk>4?2:0)&&f>=FI.dunk)h=[(p._hR[0]+p._hL[0])/2,(p._hR[1]+p._hL[1])/2-.25*s]; cx.save(); cx.translate(h[0],h[1]-.2*s); cx.scale(s,s); ballShape(.62,b.spin); cx.restore() }
   } else {
   cx.save(); cx.translate(sx,sy);
@@ -1697,7 +1713,7 @@ function drawParts(){
 }
 function drawReflections(){ // sprite reflections on the glossy floor
   cx.save(); cx.globalAlpha=.05;
-  for(const p of G.P){ if(p.st==='down')continue; proj(p.x,0,p.z,_p); const gy=_p[1]; proj(p.x,p.y,p.z,_q); const k=_q[2]*3.2808/SPR_PPM*1.28;
+  for(const p of G.P){ if(p.st==='down'||p._3d)continue; proj(p.x,0,p.z,_p); const gy=_p[1]; proj(p.x,p.y,p.z,_q); const k=_q[2]*3.2808/SPR_PPM*1.28;
     cx.save(); cx.translate(0,2*gy); cx.scale(1,-1); drawSprite(p,_q[0],_q[1],k,p.face,0); cx.restore() }
   cx.restore();
 }
@@ -1706,7 +1722,7 @@ function render(){
   // camera shake
   const tr=cam.trauma*cam.trauma; cam.shx=SET.shake?tr*W*.012*Math.sin(G.tick*53):0; cam.shy=SET.shake?tr*H*.014*Math.sin(G.tick*61+1):0;
   PF=cam.F*cam.Z*(1+cam.kick); OYk=cam.oy;
-  if(ARENA){ arenaSync(); cx.clearRect(0,0,W,H); ARENA.render({camX:cam.x,PF,OYk,shx:cam.shx,shy:cam.shy,hype:SET.calm?0:G.demo?.15:G.hype,time:G.tick,glassT:G.glassT}) }
+  if(ARENA){ arenaSync(); cx.clearRect(0,0,W,H); update3D(); ARENA.render({camX:cam.x,PF,OYk,shx:cam.shx,shy:cam.shy,hype:SET.calm?0:G.demo?.15:G.hype,time:G.tick,glassT:G.glassT}) }
   else drawCourt();
   // sorted entities
   const L=[];

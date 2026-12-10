@@ -1,5 +1,5 @@
 // Slam Squad 3D arena: court, hoops, courtside and stands in three.js.
-// Players stay as pre-rendered sprites on the 2D canvas above; this camera matches the game's proj() exactly.
+// Players are pre-rendered sprites on the 2D canvas above (a 3D-player test runs with ?p3d); this camera matches the game's proj() exactly.
 import * as THREE from 'three';
 import {RoomEnvironment} from '../builder/jsm/environments/RoomEnvironment.js';
 
@@ -158,5 +158,33 @@ export async function createArena(canvas,opts={}){
     for(let t=0;t<2;t++){ const h=hoops[t]; h.glass.visible=!(s.glassT&&s.glassT[t]>0) }
     R.render(scene,cam);
   }
-  return {resize,render,paintCourt,renderer:R};
+  // ---------- 3D players (test): a skinned Mixamo character with blended moves ----------
+  async function addActor(url,opt={}){
+    const {GLTFLoader}=await import('../builder/jsm/loaders/GLTFLoader.js');
+    const g=await new GLTFLoader().loadAsync(url), root=g.scene;
+    root.traverse(o=>{ if(o.isMesh){ o.frustumCulled=false; const ms=Array.isArray(o.material)?o.material:[o.material]; for(const m of ms){ m.envMapIntensity=.7; if(m.map)m.map.anisotropy=maxAniso } } });
+    if(opt.tint){ // recolour the dark, grey clothing in the body texture to the team colour, keeping the fabric shading
+      const tc=new THREE.Color(opt.tint), done=new Set();
+      root.traverse(o=>{ if(!o.isMesh)return; const m=o.material; if(!m||!m.map||done.has(m.map))return; const im=m.map.image; if(!im||!im.width)return; done.add(m.map);
+        if(!/body/i.test(m.name||''))return;
+        const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0);
+        const d=g.getImageData(0,0,c.width,c.height), p=d.data, R=tc.r*255, G=tc.g*255, B=tc.b*255;
+        for(let i=0;i<p.length;i+=4){ const r=p[i],gg=p[i+1],b=p[i+2], mx=Math.max(r,gg,b), mn=Math.min(r,gg,b), l=(r+gg+b)/3;
+          if(mx-mn<22&&l<95){ const k=.35+l/95*1.15; p[i]=Math.min(255,R*k); p[i+1]=Math.min(255,G*k); p[i+2]=Math.min(255,B*k) } }
+        g.putImageData(d,0,0); const t=new THREE.CanvasTexture(c); t.flipY=m.map.flipY; t.colorSpace=m.map.colorSpace; t.wrapS=m.map.wrapS; t.wrapT=m.map.wrapT; m.map=t; m.needsUpdate=true });
+    }
+    const box=new THREE.Box3().setFromObject(root), h=box.max.y-box.min.y;
+    root.scale.setScalar((opt.height||7.4)/h);
+    const head=root.getObjectByName('mixamorigHead'), hand=root.getObjectByName('mixamorigRightHand'), lhand=root.getObjectByName('mixamorigLeftHand');
+    const mixer=new THREE.AnimationMixer(root), acts={}; for(const c of g.animations) acts[c.name]=mixer.clipAction(c);
+    scene.add(root); let cur=null; const v=new THREE.Vector3(), w=new THREE.Vector3();
+    return { root, acts,
+      play(name,{fade=.2,once=false,speed=1}={}){ const a=acts[name]; if(!a)return; a.timeScale=speed; if(cur===a)return;
+        a.reset(); a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,Infinity); a.clampWhenFinished=once; a.play(); if(cur) cur.crossFadeTo(a,fade,false); cur=a },
+      clip(){ return cur?cur.getClip().name:'' }, time(){ return cur?cur.time:0 }, dur(){ return cur?cur.getClip().duration:1 },
+      update(x,y,z,yaw,dt){ root.position.set(x,y,z); root.rotation.y=yaw; mixer.update(dt); if(head&&opt.head) head.scale.setScalar(opt.head); root.updateMatrixWorld(true) },
+      hand(left){ (left?lhand:hand).getWorldPosition(v); return v },
+      set visible(b){ root.visible=b }, get visible(){ return root.visible } };
+  }
+  return {resize,render,paintCourt,addActor,renderer:R};
 }

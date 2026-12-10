@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 1.4.2 — 2026-12-10
+- 3D player test (only with `?p3d` on the link): your first player is Leonard, a Mixamo character, as a real 3D model in the arena. He idles, dribbles (ball on his hand, on the mocap timing), runs, and trips, lies and gets up on knockdowns, blending between moves; his outfit is recoloured to the team colour. Shots, dunks, blocks and passes still use the sprite until the Mixamo basketball moves arrive. The normal game is unchanged.
+
 ## 1.4.1 — 2026-12-10
 - Ball handling, tuned from the Mixamo dribble mocap: the running dribble is locked to the arm (the ball leaves and returns at the hand's low point), the bounce is fastest at the floor and slowest in the hand, and the standing dribble slows to about 1.8 a second.
 
