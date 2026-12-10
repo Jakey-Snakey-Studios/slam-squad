@@ -302,7 +302,7 @@ body.km #hint{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);}
 #pc button svg{width:70%;height:auto;max-height:46px}
 #pc button em{font-style:normal;font-family:'Bungee';font-size:11px;color:#ffd84a}
 #pc .bar{width:100%;height:5px;border-radius:3px;background:#ffffff22;overflow:hidden}#pc .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff6a1a);width:100%}
-#toast{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);font-family:'Bungee';font-size:clamp(13px,3vmin,22px);color:#fff;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 12px rgba(255,200,60,.7);z-index:31}
+#toast{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-family:'Bungee';font-size:clamp(12px,2.6vmin,19px);color:#fff;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 2px 0 #000;z-index:31;background:rgba(6,8,22,.78);border:1px solid rgba(255,216,74,.55);border-radius:8px;padding:.35em .9em;box-shadow:0 0 18px rgba(255,180,40,.35)}
 #toast.go{animation:toast 1.6s ease-out forwards}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-30%)}12%{opacity:1;transform:translate(-50%,-50%)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
 #vs{position:absolute;inset:0;z-index:60;display:none;background:radial-gradient(ellipse at center,#1b0f3d 0%,#05060d 75%);overflow:hidden}
@@ -953,7 +953,7 @@ function toast(txt){ if(G.demo)return; const el=$('toast'); el.className=''; voi
 function playCall(t){
   if(G.demo){ G.play=null; return }
   if(t===1||!SET.plays){ G.play=t===1?{k:pick(PLAYS).k,left:8,team:1}:null; return }   // the CPU calls its plays silently
-  G.pcOpen=true; G.pcT=4.5;
+  G.pcOpen=true; G.pcT=3.5;
   const c=$('pc').querySelector('.cards'); c.innerHTML='';
   PLAYS.forEach((pl,i)=>{ const b=document.createElement('button'); b.innerHTML=`${pl.svg}<b>${pl.n}</b><i>${pl.d}</i><em>${IN.src==='key'?i+1:''}</em>`;
     b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();pickPlay(pl.k)}; c.appendChild(b) });
@@ -1123,7 +1123,7 @@ function human(p,dt){
 function step(dt){
   G.tick+=dt;
   if(G.freeze>0){G.freeze-=dt;return}
-  if(G.pcOpen){ G.pcT-=dt; const bi=$('pc').querySelector('.bar i'); if(bi)bi.style.width=Math.max(0,G.pcT/4.5*100)+'%'; if(G.pcT<=0)pickPlay(pcLast); return }
+  if(G.pcOpen){ G.pcT-=dt; const bi=$('pc').querySelector('.bar i'); if(bi)bi.style.width=Math.max(0,G.pcT/3.5*100)+'%'; if(G.pcT<=0)pickPlay(pcLast); return }
   playStep(dt); if(G.lateT>0)G.lateT-=dt;
   const b=G.ball;
   if(G.protect>0)G.protect-=dt;
@@ -2001,6 +2001,10 @@ let last=0, acc=0, ftimes=[];
 function frame(ts){
   requestAnimationFrame(frame);
   const dt=Math.min(.05,(ts-last)/1000||0); last=ts;
+  if(window.__rrManual)return;   // test hook: the recorder steps frames itself (__rr.frameStep)
+  frameBody(dt);
+}
+function frameBody(dt){
   ftimes.push(dt); if(ftimes.length>90){ const avg=ftimes.reduce((a,b)=>a+b)/ftimes.length; ftimes=[]; if(avg>.024&&!G.lowRes&&!(window.JSS_DEV&&JSS_DEV.lock)){G.lowRes=true;layout()} }
   if(G.mode==='load')return;
   pollInput();
@@ -2014,7 +2018,7 @@ function frame(ts){
   if(G.hype&&AC&&crowdBus&&G.mode==='play'&&SET.sound){ crowdBus.gain.setTargetAtTime(.22+.3*G.hype,AC.currentTime,.4) }
 }
 // test hook
-window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCareer,openBuilder,openLocker,get CAR(){return CAR},setupGame,SET,canDunk,startDunk,startShot,releaseShot,doPass,tryShove,trySteal,scored,playCall,pickPlay,team};
+window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCareer,openBuilder,openLocker,get CAR(){return CAR},setupGame,SET,canDunk,startDunk,startShot,releaseShot,doPass,tryShove,trySteal,scored,playCall,pickPlay,team,frameStep:dt=>frameBody(dt)};
 
 // ---------- boot ----------
 (async function boot(){
