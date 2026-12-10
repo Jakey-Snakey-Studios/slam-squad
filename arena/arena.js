@@ -70,7 +70,8 @@ export async function createArena(canvas,opts={}){
   const pos=[],uvA=[],uvB=[],rn=[],idx=[]; let vi=0; let seed=7; const rand=()=>((seed=(seed*16807)%2147483647)/2147483647);
   for(let r=0;r<ROWS;r++)for(let i=0;i<nSeat;i++){ if(rand()<.1)continue;
     const k=(rand()*fm.n)|0, col=k%fm.cols, row=(k/fm.cols)|0;
-    const u0=(col*2*fm.cw)/aw, u1=u0+fm.cw/aw, u2=u1, u3=u2+fm.cw/aw, v1=1-(row*fm.ch)/ah, v0=v1-fm.ch/ah;
+    const P=fm.pad||0, SW=fm.cw+2*P, SH=fm.ch+2*P; // each fan sits in a transparent gutter so mipmaps don't pull in the neighbours
+    const u0=(col*2*SW+P)/aw, u1=u0+fm.cw/aw, u2=(col*2*SW+SW+P)/aw, u3=u2+fm.cw/aw, v1=1-(row*SH+P)/ah, v0=v1-fm.ch/ah;
     const x=X0+SEATW*(i+.5)+(rand()-.5)*.3, y=rowY(r)-.28, z=rowZ(r)-1.9, hw=fw/2*(.92+rand()*.12), hh=fh*(.92+rand()*.12);
     // corners: bottom-left, bottom-right, top-right, top-left (top = up the camera's screen-up axis)
     pos.push(x-hw,y,z, x+hw,y,z, x+hw,y+hh*CA,z-hh*SA, x-hw,y+hh*CA,z-hh*SA);
@@ -151,7 +152,8 @@ export async function createArena(canvas,opts={}){
     cam.position.set(s.camX,CH,CZ); cam.updateMatrixWorld();
     const n=cam.near, f=cam.far, PF=s.PF, px=W/2+s.shx, py=s.OYk+s.shy;
     cam.projectionMatrix.makePerspective(-px/PF*n,(W-px)/PF*n,py/PF*n,-(H-py)/PF*n,n,f); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    fanU.hype.value=s.hype; fanU.time.value=s.time; fanU.flash.value=s.hype>.5&&Math.random()<s.hype*.4?1:0;
+    // crowd state moves in steps with hysteresis, so a fan near the threshold doesn't flip between sitting and cheering every frame
+    const ch=fanU.hype.value; if(Math.abs(s.hype-ch)>.12) fanU.hype.value=Math.round(s.hype*8)/8; fanU.time.value=s.time; fanU.flash.value=0;
     adTex.offset.x=(s.time*.02)%1;
     for(let t=0;t<2;t++){ const h=hoops[t]; h.glass.visible=!(s.glassT&&s.glassT[t]>0) }
     R.render(scene,cam);

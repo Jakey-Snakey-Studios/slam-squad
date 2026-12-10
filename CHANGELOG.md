@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 1.3.5 — 2026-12-10
+- Crowd flicker fixed: removed the random white strobe on a set of fans, fans now switch between sitting and cheering in steps instead of flipping frame to frame, and every fan in the atlas has a transparent gutter so neighbours no longer bleed in as the camera moves.
+
 ## 1.3.4 — 2026-12-10
 - Mid-air knockdowns: a player hit in the air (a late hit on a dunker, a shove on a jumper) recoils, gets flung back with his legs kicked up, slams down arms-and-knee-up with a small bounce and a camera bump, then settles flat over his shadow. He no longer hangs upright in the air like a plank.
 
