@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 1.4.4 — 2026-12-10
+- 3D test (`?p3d`), from Review 3: fire on 3D players moved into the 3D scene (glowing flame cards behind and in front of the body, depth-tested), so the player is no longer hidden inside his own flames; flames are bigger.
+
 ## 1.4.3 — 2026-12-10
 - 3D player test (only with `?p3d` on the link), take two: all four players are the game's own players (same bodies, faces, hair, jerseys and big heads) built live in 3D and posed every frame from the animation library instead of baked frames. Real depth between players, arena lighting with a soft face light, smooth loops, the ball follows the real hand, shadows sit under the hips. About 0.4 ms per player per frame. The Leonard test is removed. The normal game is unchanged.
 

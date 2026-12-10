@@ -147,6 +147,16 @@ export async function createArena(canvas,opts={}){
     seats.instanceColor.needsUpdate=true;
   }
 
+  // fire for 3D players: the rendered flame flipbook on camera-facing cards, depth-tested so the body hides the flames behind it
+  const flameTex=new THREE.TextureLoader().load('flame.webp'); flameTex.colorSpace=THREE.SRGBColorSpace;
+  const fpool=[];
+  function flameCard(){ const t=flameTex.clone(); t.needsUpdate=true; t.repeat.set(1/8,1/4);
+    const m=new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false,fog:false});
+    const sp=new THREE.Sprite(m); sp.center.set(.5,0); sp.renderOrder=5; scene.add(sp); return sp }
+  function fires(F){ F=F||[]; while(fpool.length<F.length) fpool.push(flameCard());
+    for(let i=0;i<fpool.length;i++){ const sp=fpool[i], f=F[i]; sp.visible=!!f; if(!f)continue;
+      sp.position.set(f.x,f.y,f.z); sp.scale.set(f.h*128/192*(f.flip?-1:1),f.h,1); const k=((f.ph|0)%32+32)%32;
+      sp.material.map.offset.set((k%8)/8,1-(((k/8)|0)+1)/4); sp.material.opacity=f.a } }
   let W=800,H=400;
   function resize(w,h,dpr){ W=w; H=h; R.setPixelRatio(dpr); R.setSize(w,h,false) }
   // camera: same pinhole as proj(): focal PF px, principal point (W/2+shx, OYk+shy)
@@ -158,6 +168,7 @@ export async function createArena(canvas,opts={}){
     const ch=fanU.hype.value; if(Math.abs(s.hype-ch)>.12) fanU.hype.value=Math.round(s.hype*8)/8; fanU.time.value=s.time; fanU.flash.value=0;
     adTex.offset.x=(s.time*.02)%1;
     for(let t=0;t<2;t++){ const h=hoops[t]; h.glass.visible=!(s.glassT&&s.glassT[t]>0) }
+    fires(s.fire);
     R.render(scene,cam);
   }
   // ---------- 3D players (test): a skinned Mixamo character with blended moves ----------

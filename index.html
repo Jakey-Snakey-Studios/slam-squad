@@ -1386,8 +1386,9 @@ async function liveTeams(){ // build (or rebuild) the four live players when the
   const B=await builder();
   for(const p of G.P){ const T=G.teams[p.t]; const a=await B.live(renderSpec(T,T.pl[p.i])); if(key!==liveKey){a.dispose();return} ARENA.scene.add(a.root); LIVE[p.t+'_'+p.i]=a; a.yaw=p.face>0?.79:-.79 }
 }
+const FIRE3D=[];
 function update3D(){
-  if(!P3D||!ARENA) return; if(G.teams&&G.teams.length===2) liveTeams();
+  FIRE3D.length=0; if(!P3D||!ARENA) return; if(G.teams&&G.teams.length===2) liveTeams();
   for(const p of G.P){ const a=LIVE[p.t+'_'+p.i]; p._3d=!!a&&G.mode!=='title'; if(!a)continue; a.root.visible=p._3d; if(!p._3d)continue;
     const f=sprFrame(p), n=FRN[f]||'idle', k=f-(FI[n]||0), c=p.ph/(Math.PI*2);
     const u=n==='run'||n==='dribR'?c:n==='dribI'?G.tick*1.1+p.i*.3:G.tick*.8+p.i*.37;
@@ -1395,6 +1396,9 @@ function update3D(){
     const want=spd>3&&p.st==='run'?Math.atan2(p.vx,p.vz)*.55+side*.45:side; let d=want-a.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); a.yaw+=d*.25;
     a.pose(n,k,((u%1)+1)%1,p.x,p.y,p.z,a.yaw,4.2);
     { const hp=a.hips(); p._sho=hp.x-p.x; p._shz=hp.z-p.z }
+    if(p.fire&&p.st!=='down'&&!SET.calm){ const hp=a.hips(), ft=G.tick*30+p.i*11+p.t*7, fl=Math.sin(G.tick*9+p.i)*.06;
+      FIRE3D.push({x:hp.x-.9,y:p.y,z:p.z-.7,h:8.4*(1+fl),ph:ft,a:.8},{x:hp.x+.9,y:p.y,z:p.z-.7,h:9*(1+fl),ph:ft+13,a:.8,flip:1},
+                  {x:hp.x,y:p.y,z:p.z-.9,h:11+fl*12,ph:ft+7,a:.9},{x:hp.x,y:p.y,z:p.z+.8,h:4.6,ph:ft+21,a:.5}) }
     if(G.ball.holder===p){ const h=a.hand('r'); proj(h.x,h.y,h.z,_p); p._hR=[_p[0]-p.face*.25*_p[2],_p[1]-.45*_p[2]] }
   }
 }
@@ -1661,7 +1665,7 @@ function drawPlayer(p){
   if(!G.demo&&p===G.ctrl){ cx.strokeStyle='#ffd23d'; cx.lineWidth=Math.max(2,gs*.18); cx.beginPath(); cx.ellipse(gx,gy,1.5*gs,.52*gs,0,0,7); cx.stroke() }
   if(p.fire){ cx.fillStyle='rgba(255,110,20,.28)'; cx.beginPath(); cx.ellipse(gx,gy,1.7*gs,.6*gs,0,0,7); cx.fill() }
   proj(p.x,p.y,p.z,_q); const sx=_q[0],sy=_q[1],s=_q[2];
-  const onFire=p.fire&&p.st!=='down'&&!SET.calm, ft=G.tick*30+p.i*11+p.t*7;
+  const onFire=!p._3d&&p.fire&&p.st!=='down'&&!SET.calm, ft=G.tick*30+p.i*11+p.t*7;
   if(onFire){ const fl=Math.sin(G.tick*9+p.i)*.06; for(const [dx,hh,al,o] of [[-.9,6.4,.75,0],[.9,6.9,.75,13],[0,8.6+fl*10,.9,7]]) flameAt(sx+dx*s,sy+.3*s,hh*s*(1+fl),ft+o,al,o===13) }
   cx.save();
   let fx=p.face, rot=0;
@@ -1727,7 +1731,7 @@ function render(){
   // camera shake
   const tr=cam.trauma*cam.trauma; cam.shx=SET.shake?tr*W*.012*Math.sin(G.tick*53):0; cam.shy=SET.shake?tr*H*.014*Math.sin(G.tick*61+1):0;
   PF=cam.F*cam.Z*(1+cam.kick); OYk=cam.oy;
-  if(ARENA){ arenaSync(); cx.clearRect(0,0,W,H); update3D(); ARENA.render({camX:cam.x,PF,OYk,shx:cam.shx,shy:cam.shy,hype:SET.calm?0:G.demo?.15:G.hype,time:G.tick,glassT:G.glassT}) }
+  if(ARENA){ arenaSync(); cx.clearRect(0,0,W,H); update3D(); ARENA.render({fire:FIRE3D,camX:cam.x,PF,OYk,shx:cam.shx,shy:cam.shy,hype:SET.calm?0:G.demo?.15:G.hype,time:G.tick,glassT:G.glassT}) }
   else drawCourt();
   // sorted entities
   const L=[];
