@@ -85,11 +85,11 @@ export async function createArena(canvas,opts={}){
     void main(){ float up=step(rnd,hype*.95+.02); float bob=up*max(0.,sin(time*8.+rnd*40.))*.35; vUv=mix(uvA,uvB,up); vR=rnd;
       vec4 mv=modelViewMatrix*vec4(position+vec3(0.,bob,0.),1.); vFogD=-mv.z; gl_Position=projectionMatrix*mv; }`,
     fragmentShader:`uniform sampler2D map; uniform float light,flash; uniform vec3 fogColor; uniform float fogNear,fogFar; varying vec2 vUv; varying float vFogD; varying float vR;
-    void main(){ vec4 c=texture2D(map,vUv); if(c.a<.45) discard; vec3 col=c.rgb*(light*(.85+vR*.3))+flash*step(.985,fract(vR*91.7))*vec3(1.);
-      col=mix(col,fogColor,smoothstep(fogNear,fogFar,vFogD)); gl_FragColor=vec4(col,1.);
+    void main(){ vec4 c=texture2D(map,vUv); if(c.a<.06) discard; vec3 col=c.rgb*(light*(.85+vR*.3))+flash*step(.985,fract(vR*91.7))*vec3(1.);
+      col=mix(col,fogColor,smoothstep(fogNear,fogFar,vFogD)); gl_FragColor=vec4(col,smoothstep(.12,.6,c.a));
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-    }`});
+    }`, alphaToCoverage:true}); // soft cut-out edges through MSAA, so fan outlines don't crawl as the camera glides
   stands.add(new THREE.Mesh(fg,fanMat));
   // dark wall behind the top row
   const wall=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0,40),new THREE.MeshBasicMaterial({color:0x06070f})); wall.position.set(47,rowY(ROWS)+20,rowZ(ROWS)-2); stands.add(wall);
