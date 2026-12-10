@@ -23,6 +23,8 @@ export async function createArena(canvas,opts={}){
   const spots=[];
   for(const [x,z] of [[20,18],[47,22],[74,18],[33,38],[61,38]]){
     const s=new THREE.SpotLight(0xfff1dc,2.2,0,Math.PI/5.5,.55,0); s.position.set(x,70,z+4); s.target.position.set(x,0,z); scene.add(s,s.target); spots.push(s) }
+  // soft key from the camera side so 3D players' faces read (barely touches the floor, which faces up)
+  const faceLight=new THREE.DirectionalLight(0xfff0e0,.9); faceLight.position.set(47,14,140); faceLight.target.position.set(47,6,25); scene.add(faceLight,faceLight.target);
   const standLight=new THREE.DirectionalLight(0x9fb2ff,.55); standLight.position.set(47,40,80); standLight.target.position.set(47,0,-30); scene.add(standLight,standLight.target);
 
   // ---------- floor: wood + paint + lines on one canvas ----------
@@ -186,5 +188,5 @@ export async function createArena(canvas,opts={}){
       hand(left){ (left?lhand:hand).getWorldPosition(v); return v },
       set visible(b){ root.visible=b }, get visible(){ return root.visible } };
   }
-  return {resize,render,paintCourt,addActor,renderer:R};
+  return {resize,render,paintCourt,addActor,scene,renderer:R};
 }

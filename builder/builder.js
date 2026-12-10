@@ -273,3 +273,30 @@ export async function preview(S,yaw=-.35){
   D.root.traverse(o=>{ if(o.isMesh){ o.geometry.dispose&&o.geometry.dispose(); } });
   return c;
 }
+// ---------- live 3D players in the arena (?p3d): the same players, posed every frame instead of baked ----------
+const LOOP={
+  idle:(C,u)=>{sample(C,'Idle_Loop',0,u); arm(C,'R',V(-.3,-.9,.15),V(-.15,-.8,.5)); arm(C,'L',V(.3,-.9,.15),V(.15,-.8,.5))},
+  dribI:(C,u)=>{sample(C,'Idle_Loop',0,u); dribArm(C,Math.sin(u*Math.PI*2))},
+  run:(C,u)=>sample(C,'Sprint_Loop',0,u),
+  dribR:(C,u)=>{sample(C,'Jog_Fwd_Loop',0,u); dribArm(C,Math.sin(u*Math.PI*2))} };
+const BYNAME={}; FRAMES.forEach(([n,f])=>(BYNAME[n]=BYNAME[n]||[]).push(f));
+export async function live(S){
+  await init(); const src=newSrc(), D=buildReal(S); sc.remove(D.root); sc.remove(src.root);
+  const hb=D.bone('Head'), v=new THREE.Vector3(), X=new THREE.Vector3(1,0,0), q=new THREE.Quaternion();
+  const bones=[]; D.root.traverse(o=>{ if(o.isBone&&!/index|middle|pinky|ring|thumb|leaf/.test(o.name)) bones.push(o) });
+  return { root:D.root,
+    // n: move name, k: key frame within an action, u: 0..1 phase for the loops; x,y,z,yaw,scale: placement in the arena (feet)
+    pose(n,k,u,x,y,z,yaw,scale){
+      const L=BYNAME[n]||BYNAME.idle, f=LOOP[n]?(C=>LOOP[n](C,u)):L[Math.max(0,Math.min(k,L.length-1))];
+      src.root.updateMatrixWorld(true); f(src);
+      D.root.position.set(0,0,0); D.root.rotation.set(0,0,0); D.root.scale.setScalar(1); hb.scale.setScalar(1); D.root.updateMatrixWorld(true);
+      retarget(src,D);
+      applyWorldRot(hb,q.setFromAxisAngle(X,-.22)); hb.scale.setScalar(1.8); D.root.updateMatrixWorld(true);
+      let mn=1e9; for(const b of bones){ b.getWorldPosition(v); if(v.y<mn)mn=v.y }
+      const lift=-(mn-(n==='down'?.1:.045));
+      D.root.scale.setScalar(scale); D.root.rotation.y=yaw; D.root.position.set(x,y+lift*scale,z); D.root.updateMatrixWorld(true);
+    },
+    hand(s){ return D.bone('middle_01_'+(s||'r')).getWorldPosition(new THREE.Vector3()) },
+    hips(){ return D.bone('pelvis').getWorldPosition(new THREE.Vector3()) },
+    dispose(){ D.root.removeFromParent(); D.root.traverse(o=>{ if(o.isMesh&&o.geometry) o.geometry.dispose() }) } };
+}

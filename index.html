@@ -1378,26 +1378,30 @@ function drawSprite(p,sx,sy,k,fx,rot){
 
 // ---------- 3D arena (three.js court, hoops and stands; players stay as sprites on the 2D canvas) ----------
 let ARENA=null, arenaKey='';
-// ---------- 3D player test (?p3d): Leonard (Mixamo) replaces your first player while on the ground ----------
-const P3D=/[?&]p3d\b/.test(location.search); let L3D=null; const FRN=[]; { const r=SPRMETA_RAW.p00||Object.values(SPRMETA_RAW)[0]; for(const f of r) FRN.push(f[9]) }
-const OK3D=new Set(['idle','dribI','run','dribR','down','fall']);
+// ---------- 3D player test (?p3d): your own players, built live from the same 3D bodies, posed every frame ----------
+const P3D=/[?&]p3d\b/.test(location.search); const LIVE={}; let liveKey=''; const FRN=[]; { const r=SPRMETA_RAW.p00||Object.values(SPRMETA_RAW)[0]; for(const f of r) FRN.push(f[9]) }
+async function liveTeams(){ // build (or rebuild) the four live players when the teams change
+  const key=G.teams.map(T=>T.ab+T.c1).join('|'); if(!ARENA||!P3D||key===liveKey) return; liveKey=key;
+  for(const k in LIVE){ LIVE[k].dispose(); delete LIVE[k] }
+  const B=await builder();
+  for(const p of G.P){ const T=G.teams[p.t]; const a=await B.live(renderSpec(T,T.pl[p.i])); if(key!==liveKey){a.dispose();return} ARENA.scene.add(a.root); LIVE[p.t+'_'+p.i]=a; a.yaw=p.face>0?.79:-.79 }
+}
 function update3D(){
-  if(!L3D)return; const dt=clamp(G.tick-(L3D.lt??G.tick),0,.1); L3D.lt=G.tick; const p=team(0)[0], a=L3D.a, nm=FRN[sprFrame(p)]||'idle';
-  const ok=OK3D.has(nm)&&G.mode!=='title'; for(const q of G.P) q._3d=false; p._3d=ok; a.visible=ok; if(!ok)return;
-  const spd=Math.hypot(p.vx,p.vz), has=G.ball.holder===p;
-  if(p.st==='down'){ const t=1.25-p.downT; a.play(p.downT<.7?'GetUp':(t<.55||(p._koY>.6&&!p._ldT))?'Trip':'Down',{fade:.15,once:true}) }
-  else if(spd>3) a.play('Run',{speed:clamp(spd/13,.8,1.7)});
-  else a.play(has?'Dribble':'Idle');
-  // face the way he's moving, else three-quarters toward the camera on his side
-  const want=spd>3?Math.atan2(p.vx,p.vz):(p.face>0?1:-1)*Math.PI*.42; let d=want-L3D.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); L3D.yaw+=d*Math.min(1,dt*12);
-  a.update(p.x,p.y,p.z,L3D.yaw,dt);
-  if(has){ const h=a.hand(); proj(h.x,h.y,h.z,_p); p._hR=[_p[0]-p.face*.25*_p[2],_p[1]-.45*_p[2]];
-    if(a.clip()==='Dribble') G.ball.dribT=(a.time()-.317)/.725 }  // the bounce follows the mocap hand: pushes at 0.32 s and every 0.725 s
+  if(!P3D||!ARENA) return; if(G.teams&&G.teams.length===2) liveTeams();
+  for(const p of G.P){ const a=LIVE[p.t+'_'+p.i]; p._3d=!!a&&G.mode!=='title'; if(!a)continue; a.root.visible=p._3d; if(!p._3d)continue;
+    const f=sprFrame(p), n=FRN[f]||'idle', k=f-(FI[n]||0), c=p.ph/(Math.PI*2);
+    const u=n==='run'||n==='dribR'?c:n==='dribI'?G.tick*1.1+p.i*.3:G.tick*.8+p.i*.37;
+    const spd=Math.hypot(p.vx,p.vz), side=(p.face>0?1:-1)*.79; // three-quarters toward the camera, like the sprites
+    const want=spd>3&&p.st==='run'?Math.atan2(p.vx,p.vz)*.55+side*.45:side; let d=want-a.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); a.yaw+=d*.25;
+    a.pose(n,k,((u%1)+1)%1,p.x,p.y,p.z,a.yaw,4.2);
+    { const hp=a.hips(); p._sho=hp.x-p.x; p._shz=hp.z-p.z }
+    if(G.ball.holder===p){ const h=a.hand('r'); proj(h.x,h.y,h.z,_p); p._hR=[_p[0]-p.face*.25*_p[2],_p[1]-.45*_p[2]] }
+  }
 }
 const glDpr=()=>window.JSS_DEV&&JSS_DEV.lock?Math.min(JSS_DEV.dpr,1.5):Math.min(window.devicePixelRatio||1,G&&G.lowRes?1:1.5);
 async function loadArena(){
   if(/[?&]flat/.test(location.search))return;
-  try{ const m=await import('./arena/arena.js'); const a=await m.createArena($('gl')); a.resize(W,H,glDpr()); ARENA=a; if(P3D) a.addActor('players3d/leonard.glb',{height:7.6,head:1.22,tint:(G.teams&&G.teams[0]&&G.teams[0].c1)||'#1f9d55'}).then(x=>{L3D={a:x,yaw:Math.PI/2}}).catch(e=>console.warn('3D player',e)); }
+  try{ const m=await import('./arena/arena.js'); const a=await m.createArena($('gl')); a.resize(W,H,glDpr()); ARENA=a; }
   catch(e){ console.warn('3D arena unavailable, using the flat court',e); $('gl').style.display='none' }
 }
 function arenaSync(){
@@ -1645,7 +1649,8 @@ function drawPlayer(p){
   if(f0>=0&&SHF[f0*4+1]!==undefined){ const lo=SHF[f0*4],hi=SHF[f0*4+1],bc=SHF[f0*4+2], air=p.y>.25||SHF[f0*4+3]+(SPR_DY[f0]||0)<-7;
     const fxs=p.st==='dunk'&&p.dk&&p.dk.style===2?Math.sign(p.face):(p.face||1);
     sho=(air?bc:(lo+hi)/2)*U*fxs; shw=air?1.25:Math.min(1.9,Math.max(1.15,(hi-lo)/2*U*.8+.2)) }
-  const LD=f0>=0&&p.y<.6?SHD[f0]:null;
+  if(p._3d){ sho=p._sho||0; shw=1.35 }
+  const LD=!p._3d&&f0>=0&&p.y<.6?SHD[f0]:null;
   proj(p.x+(LD?0:sho),0,p.z,_p); const gx=_p[0],gy=_p[1],gs=_p[2];
   const shr=Math.max(.35,1-p.y/14);
   cx.fillStyle=`rgba(0,0,0,${.35*shr})`; cx.beginPath();
