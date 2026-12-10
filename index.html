@@ -278,7 +278,7 @@ body.km #hint{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);}
 </div>
 
 <div class="scr" id="pauseS"><div class="panel"><h2>Timeout</h2><div class="pkm" id="pkm"></div><div class="btns"><button class="btn hot" id="pRes">Resume</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pQuit">Quit Game</button></div></div></div>
-<div class="scr" id="setS"><div class="panel"><h2>Settings</h2><div class="set" id="setG"></div><div class="btns"><button class="btn" id="sMus">Music</button><button class="btn hot" id="sDone">Done</button></div></div></div>
+<div class="scr" id="setS"><div class="panel"><h2>Settings</h2><div class="set" id="setG"></div><div class="btns"><button class="btn" id="sMus">Pick Music</button><button class="btn hot" id="sDone">Done</button></div></div></div>
 <div class="scr" id="musS"><div class="panel mpanel"><h2>Music</h2><p class="mnote" id="musN"></p><div id="musL"></div><div class="btns"><button class="btn hot" id="mDone">Done</button></div></div></div>
 <div class="scr" id="howS"><div class="panel"><h2>How To Play</h2><div class="how">
   <div><b>Move</b>Drag anywhere on the left side. Keys: WASD or arrows. Controller: left stick.</div>
@@ -1843,7 +1843,7 @@ window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCaree
       a.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Showcase</span>';
       a.addEventListener('click', function () { ui() });
       document.body.appendChild(a);
-      setInterval(function () { var e = C.title && document.querySelector(C.title); var on = !!(e && e.getClientRects().length && !e.closest('.hide') && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0'); a.style.display = on && !rot.classList.contains('on') ? 'flex' : 'none' }, 300);
+      setInterval(function () { var e = C.title && document.querySelector(C.title); var on = !!(e && e.getClientRects().length && !e.closest('.hide') && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0'); if (on) { a.style.pointerEvents = 'none'; a.style.display = 'flex'; var rr = a.getBoundingClientRect(), hh = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); a.style.pointerEvents = ''; if (hh && hh !== a && !a.contains(hh) && !e.contains(hh) && !/^(CANVAS|BODY|HTML)$/.test(hh.tagName)) on = false } /* hide under panels (Settings, How To Play) opened over the title */ a.style.display = on && !rot.classList.contains('on') ? 'flex' : 'none' }, 300);
     }
     // ---- 2) Turn card ----
     var want = C.orient || 'landscape', rot = document.createElement('div'); rot.id = 'jssRot'; if (want === 'portrait') rot.className = 'p';
