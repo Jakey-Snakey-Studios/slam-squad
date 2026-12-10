@@ -1328,6 +1328,8 @@ function sprFrame(p){
 }
 // shadow footprint per sprite frame (sprite px from the body origin, unflipped): [left edge, right edge, body centre, lowest pixel vs the floor], measured from the sheets
 const SHF=[-59,61,-1,1,-59,61,-1,0,-59,62,0,-1,-59,62,0,0,-59,62,-1,0,-59,62,-1,0,-59,62,0,-1,-59,61,0,0,-59,61,0,1,-59,61,0,0,-59,62,1,-1,-59,62,1,0,-59,62,1,0,-59,62,0,0,-59,62,1,-1,-59,61,1,0,-31,68,9,-4,-28,52,12,-6,-45,51,11,-19,-54,51,11,-17,-27,53,13,-6,-27,64,13,-4,-27,56,13,2,-25,55,15,-1,-29,54,14,-3,-79,61,10,-19,-83,82,9,-11,-32,76,8,-6,-34,82,6,-10,-33,47,7,-23,-40,52,12,-32,-27,53,13,-20,-27,59,13,-20,-27,62,13,-11,-29,62,11,-2,-28,52,12,-13,-58,49,9,-23,-91,57,7,-29,-98,77,7,-28,-33,82,7,-19,-57,67,5,-9,-57,67,5,-9,-38,42,2,9,-40,40,0,9,-39,41,1,9,-37,43,3,8,-36,44,4,7,-81,78,-2,-17,-76,71,-1,-12,-71,62,0,-7,-66,53,1,-2,-50,44,4,5,-33,47,7,11,-32,48,8,15,-50,39,-4,5,-37,43,3,9,-40,40,0,9,-42,38,-2,9,-67,53,-4,-6,-67,53,-3,-6,-72,52,-1,-4,-77,52,2,-2,-59,61,1,1,-59,61,1,1,-59,61,2,1,-59,61,2,1,-59,61,1,1,-59,61,1,1,-59,61,1,1,-59,61,1,1,-53,69,-3,-3,-52,69,0,-3,-41,115,-1,-3,-114,75,-27,-4,-63,128,-23,-3,-61,117,-21,-4,-61,117,-21,-4,-61,59,-8,-2,-60,60,-5,-1,-60,61,-4,0];
+// lying-down frames: shadow along the body (centre x, centre y, half length in sprite px, tilt), fitted to the bottom of the silhouette
+const SHD={"73":[-16,-31,127,0.055],"74":[-18,-34,135,0.186],"75":[-18,-49,135,0.203],"76":[-18,-48,135,0.2]};
 // grounding: the run and dribble-run frames float above the floor (measured from the sheets); pull them down
 // so the planted foot meets the floor, keeping a little lift in the airborne strides. Values are sprite pixels.
 const SPR_DY=(()=>{ const t={}, B={run:[-4,-5,-19,-17,-5,-4,2,-1,-2,-18,-11,-6], dribR:[-10,-23,-32,-20,-19,-10,-2,-13,-23,-29,-28,-19], shoot:[-9,-9,0,0,0,0,0]}, K={run:.55,dribR:.7,shoot:1};
@@ -1609,9 +1611,13 @@ function drawPlayer(p){
   if(f0>=0&&SHF[f0*4+1]!==undefined){ const lo=SHF[f0*4],hi=SHF[f0*4+1],bc=SHF[f0*4+2], air=p.y>.25||SHF[f0*4+3]+(SPR_DY[f0]||0)<-7;
     const fxs=p.st==='dunk'&&p.dk&&p.dk.style===2?Math.sign(p.face):(p.face||1);
     sho=(air?bc:(lo+hi)/2)*U*fxs; shw=air?1.25:Math.min(1.9,Math.max(1.15,(hi-lo)/2*U*.8+.2)) }
-  proj(p.x+sho,0,p.z,_p); const gx=_p[0],gy=_p[1],gs=_p[2];
+  const LD=f0>=0&&p.y<.6?SHD[f0]:null;
+  proj(p.x+(LD?0:sho),0,p.z,_p); const gx=_p[0],gy=_p[1],gs=_p[2];
   const shr=Math.max(.35,1-p.y/14);
-  cx.fillStyle=`rgba(0,0,0,${.35*shr})`; cx.beginPath(); cx.ellipse(gx,gy,shw*gs*shr,.42*gs*shr,0,0,7); cx.fill();
+  cx.fillStyle=`rgba(0,0,0,${.35*shr})`; cx.beginPath();
+  if(LD){ const K=U*gs, sg=p.face<0?-1:1; cx.ellipse(gx+LD[0]*K*sg,gy+LD[1]*K,LD[2]*K,.5*gs,LD[3]*sg,0,7) }
+  else cx.ellipse(gx,gy,shw*gs*shr,.42*gs*shr,0,0,7);
+  cx.fill();
   // controlled marker
   if(!G.demo&&p===G.ctrl){ cx.strokeStyle='#ffd23d'; cx.lineWidth=Math.max(2,gs*.18); cx.beginPath(); cx.ellipse(gx,gy,1.5*gs,.52*gs,0,0,7); cx.stroke() }
   if(p.fire){ cx.fillStyle='rgba(255,110,20,.28)'; cx.beginPath(); cx.ellipse(gx,gy,1.7*gs,.6*gs,0,0,7); cx.fill() }
@@ -2025,7 +2031,7 @@ function frameBody(dt){
   if(G.hype&&AC&&crowdBus&&G.mode==='play'&&SET.sound){ crowdBus.gain.setTargetAtTime(.22+.3*G.hype,AC.currentTime,.4) }
 }
 // test hook
-window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCareer,openBuilder,openLocker,get CAR(){return CAR},setupGame,SET,canDunk,startDunk,startShot,releaseShot,doPass,tryShove,trySteal,scored,playCall,pickPlay,team,frameStep:dt=>frameBody(dt)};
+window.__rr={get ARENA(){return ARENA},G,IN,T,HINT,KEYS,step,startGame,openCareer,openBuilder,openLocker,get CAR(){return CAR},setupGame,SET,canDunk,startDunk,startShot,releaseShot,doPass,tryShove,trySteal,scored,playCall,pickPlay,team,frameStep:dt=>frameBody(dt),proj};
 
 // ---------- boot ----------
 (async function boot(){

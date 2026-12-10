@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 1.3.3 — 2026-12-10
+- Knockdowns: when a player hits the floor, the shadow stretches the full length of the body and tilts with it (fitted to the bottom of each lying-down frame), instead of a small oval under the knees.
+
 ## 1.3.2 — 2026-12-10
 - Shadows follow the players: each sprite frame's feet and body were measured, so the shadow sits under the planted foot when running and under the body in mid-stride, jumps and dunks (it used to stay fixed at the body origin and slide off the feet on every stride). The player ring moves with it.
 
