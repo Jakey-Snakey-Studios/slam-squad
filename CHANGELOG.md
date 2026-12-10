@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 1.4.1 — 2026-12-10
+- Ball handling, tuned from the Mixamo dribble mocap: the running dribble is locked to the arm (the ball leaves and returns at the hand's low point), the bounce is fastest at the floor and slowest in the hand, and the standing dribble slows to about 1.8 a second.
+
 ## 1.4.0 — 2026-12-10 · Review 1 Fixes
 - Call A Play cards removed: no more pausing. NBA Jam style, your teammate cuts on his own; hold Turbo and pass to him near the rim for the alley-oop.
 - Tighter arcade camera: about 35% closer, rides up and down the floor with the play, keeps the ball in the middle of the screen, and keeps the rim clear of the scoreboard.

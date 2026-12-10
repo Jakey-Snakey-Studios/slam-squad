@@ -1204,7 +1204,7 @@ function stepBall(dt){
     const p=b.holder;
     if(p.st==='down'){b.st='loose';return}
     if(p.st==='dunk'||p.shooting||p.st==='jump'){ const hnd=dunkHand(p); b.x=hnd.x;b.y=hnd.y;b.z=hnd.z; b.up=true }
-    else { b.up=false; b.dribT+=dt*(Math.hypot(p.vx,p.vz)>6?3.6:2.6);
+    else { b.up=false; if(Math.hypot(p.vx,p.vz)>3) b.dribT=p.ph/(Math.PI*2); else b.dribT+=dt*1.8; // running: the bounce is locked to the run-dribble arm (hand lowest at the cycle start); standing: about 1.8 a second (mocap 1.4, a bit quicker for arcade)
       const ph=b.dribT%1; const bh=3.1; const yy= ph<.5? bh*(1-ph*2)*(1-ph*2)*0+bh*(1-ph*2) : bh*((ph-.5)*2);
       const prevY=b.y; b.x=p.x+p.face*1.15+p.vx*.03; b.z=p.z+.55; b.y=Math.max(.55,yy*.9+.55);
       if(prevY>1.2&&b.y<=.7&&!b._bn){b._bn=1;sfx('bounce',.45,rnd(.95,1.05))} if(b.y>1.2)b._bn=0;
@@ -1678,7 +1678,7 @@ function ballShape(r,spin){
 function drawBall(){
   const b=G.ball; if(b.holder&&(b.up||b.holder.st==='dunk'))return;
   if(b.holder&&b.holder._hR&&b.holder.st==='run'){ const p=b.holder; proj(p.x,0,p.z+.5,_p); const hx=p._hR[0]+p.face*.25*_p[2], hy=p._hR[1]+.45*_p[2]; const fy=_p[1]-.55*_p[2];
-    const ph=b.dribT%1, t=ph<.5?ph*2:2-ph*2; const by=lerp(hy,fy,t*t*(3-2*t));
+    const ph=((b.dribT%1)+1)%1, t=ph<.5?ph*2:2-ph*2; const by=lerp(hy,fy,t**1.6); // fastest at the floor, slowest in the hand, as in the mocap
     cx.fillStyle='rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(hx,_p[1],.55*_p[2],.2*_p[2],0,0,7); cx.fill();
     cx.save(); cx.translate(hx,by); cx.scale(_p[2],_p[2]); ballShape(.62,b.spin); cx.restore(); return }
   proj(b.x,0,b.z,_p); const sh=Math.max(.3,1-b.y/18); cx.fillStyle=`rgba(0,0,0,${.35*sh})`; cx.beginPath(); cx.ellipse(_p[0],_p[1],.6*_p[2]*sh,.22*_p[2]*sh,0,0,7); cx.fill();
