@@ -62,27 +62,34 @@ for(let i=0;i<8;i++)add('idle',C=>{sample(C,'Idle_Loop',0,i/8); arm(C,'R',V(-.3,
 for(let i=0;i<8;i++)add('dribI',C=>{sample(C,'Idle_Loop',0,i/8); dribArm(C,Math.sin(i/8*Math.PI*2))});
 for(let i=0;i<12;i++)add('run',C=>{sample(C,'Sprint_Loop',0,i/12)});
 for(let i=0;i<12;i++)add('dribR',C=>{sample(C,'Jog_Fwd_Loop',0,i/12); dribArm(C,Math.sin(i/12*Math.PI*2))});
-// shoot: gather, apex, follow-through
-add('shoot',C=>{sample(C,'Jump_Start',.05); arm(C,'R',V(-.25,.2,1),V(-.05,1,.25)); arm(C,'L',V(.35,.15,1),V(-.1,1,.3))});
-add('shoot',C=>{sample(C,'Jump_Loop',0,.3); arm(C,'R',V(-.12,1,.3),V(-.02,1,.15)); arm(C,'L',V(.3,.85,.45),V(-.15,1,.2))});
-add('shoot',C=>{sample(C,'Jump_Loop',0,.45); arm(C,'R',V(-.08,.98,.3),V(0,.9,.45)); arm(C,'L',V(.3,.8,.5),V(-.05,.95,.3))});
-add('shoot',C=>{sample(C,'Jump_Loop',0,.6); arm(C,'R',V(-.05,.85,.55),V(0,.55,.85)); arm(C,'L',V(.35,.6,.6),V(.2,.4,.9))});
-// dunk: leap (ball back), reach, slam, hang
-add('dunk',C=>{sample(C,'Jump_Loop',0,.2); arm(C,'R',V(-.1,.95,-.3),V(0,.5,-.85)); arm(C,'L',V(.3,.6,.7),V(.1,.9,.3)); leg(C,'L',V(.05,-.3,.95),V(0,-1,.1)); leg(C,'R',V(-.05,-.95,-.2),V(0,-.7,-.7))});
-add('dunk',C=>{sample(C,'Jump_Loop',0,.4); arm(C,'R',V(-.08,1,.25),V(-.02,1,.2)); arm(C,'L',V(.4,-.2,.85),V(.3,.2,.9)); leg(C,'L',V(.05,-.4,.9),V(0,-.9,-.3)); leg(C,'R',V(-.05,-.95,-.1),V(0,-.8,-.55))});
-add('dunk',C=>{sample(C,'Jump_Loop',0,.5); arm(C,'R',V(-.05,.55,.83),V(0,-.35,.94)); arm(C,'L',V(.35,.75,.5),V(.1,1,.1)); leg(C,'L',V(.08,-.5,.85),V(0,-1,0)); leg(C,'R',V(-.08,-.8,.5),V(0,-1,-.2))});
+// action keys, tweened: each action is a few hand-set key poses with in-between frames generated between them,
+// so passes, shoves, blocks and shots move through their arcs instead of snapping between two poses
+const K=(clip,t,loop,R,L,LL,LR)=>({clip,t,loop,R,L,LL,LR});
+const tvn=(a,b,u)=>V(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u,a.z+(b.z-a.z)*u).normalize();
+function keyPose(C,a,b,u){
+  if(a.clip===b.clip&&a.loop!==undefined&&b.loop!==undefined) sample(C,a.clip,0,a.loop+(b.loop-a.loop)*u);
+  else if(a.clip===b.clip&&a.loop===undefined&&b.loop===undefined) sample(C,a.clip,a.t+(b.t-a.t)*u);
+  else { const k=u<.5?a:b; if(k.loop!==undefined) sample(C,k.clip,0,k.loop); else sample(C,k.clip,k.t) }
+  for(const [p,s,fn] of [['R','R',arm],['L','L',arm],['LL','L',leg],['LR','R',leg]]){ const A=a[p]||b[p], B=b[p]||a[p]; if(A) fn(C,s,tvn(A[0],B[0],u),tvn(A[1],B[1],u)) }
+}
+// keys: list of key poses; steps[i]: in-betweens after key i
+function seq(name,keys,steps){ for(let i=0;i<keys.length;i++){ const a=keys[i], b=keys[i+1]||a; add(name,C=>keyPose(C,a,a,0)); if(b===a)continue; const n=steps[i]||0; for(let j=1;j<=n;j++){ const u=j/(n+1); add(name,C=>keyPose(C,a,b,u)) } } }
+// shoot: gather, rise, apex, follow-through (7 frames: 0-4 rising with the ball, 5-6 the release)
+seq('shoot',[K('Jump_Start',.05,undefined,[V(-.25,.2,1),V(-.05,1,.25)],[V(.35,.15,1),V(-.1,1,.3)]),
+  K('Jump_Loop',0,.3,[V(-.12,1,.3),V(-.02,1,.15)],[V(.3,.85,.45),V(-.15,1,.2)]),
+  K('Jump_Loop',0,.45,[V(-.08,.98,.3),V(0,.9,.45)],[V(.3,.8,.5),V(-.05,.95,.3)]),
+  K('Jump_Loop',0,.6,[V(-.05,.85,.55),V(0,.55,.85)],[V(.35,.6,.6),V(.2,.4,.9)])],[2,0,1]);
+// dunk: leap (ball back), reach, slam, hang (8 frames: 0-6 the arc, 7 the rim hang)
+seq('dunk',[K('Jump_Loop',0,.2,[V(-.1,.95,-.3),V(0,.5,-.85)],[V(.3,.6,.7),V(.1,.9,.3)],[V(.05,-.3,.95),V(0,-1,.1)],[V(-.05,-.95,-.2),V(0,-.7,-.7)]),
+  K('Jump_Loop',0,.4,[V(-.08,1,.25),V(-.02,1,.2)],[V(.4,-.2,.85),V(.3,.2,.9)],[V(.05,-.4,.9),V(0,-.9,-.3)],[V(-.05,-.95,-.1),V(0,-.8,-.55)]),
+  K('Jump_Loop',0,.5,[V(-.05,.55,.83),V(0,-.35,.94)],[V(.35,.75,.5),V(.1,1,.1)],[V(.08,-.5,.85),V(0,-1,0)],[V(-.08,-.8,.5),V(0,-1,-.2)])],[2,2]);
 add('dunk',C=>{sample(C,'Jump_Loop',0,.5); arm(C,'R',V(-.18,1,.25),V(-.05,1,.15)); arm(C,'L',V(.18,1,.25),V(.05,1,.15)); leg(C,'L',V(.06,-1,.25),V(0,-1,-.15)); leg(C,'R',V(-.06,-1,.05),V(0,-.9,-.4))});
-add('block',C=>{sample(C,'Jump_Loop',0,.2); arm(C,'R',V(-.35,.75,.5),V(-.2,.9,.4)); arm(C,'L',V(.35,.75,.5),V(.2,.9,.4))});
-add('block',C=>{sample(C,'Jump_Loop',0,.4); arm(C,'R',V(-.3,1,.15),V(-.15,1,.05)); arm(C,'L',V(.3,1,.15),V(.15,1,.05))});
-add('shove',C=>{sample(C,'Punch_Cross',.1); arm(C,'R',V(-.3,-.2,.9),V(-.1,.3,.95)); arm(C,'L',V(.3,-.2,.9),V(.1,.3,.95))});
-add('shove',C=>{sample(C,'Punch_Cross',.25); arm(C,'R',V(-.2,.05,1),V(-.1,.12,1)); arm(C,'L',V(.2,.05,1),V(.1,.12,1))});
-add('swipe',C=>{sample(C,'Idle_Loop',0,0); arm(C,'R',V(-.4,-.6,.6),V(-.2,-.5,.8)); arm(C,'L',V(.45,-.7,.4),V(.2,-.3,.9))});
-add('swipe',C=>{sample(C,'Idle_Loop',0,0); arm(C,'R',V(-.15,-.35,.95),V(-.05,-.25,1)); arm(C,'L',V(.45,-.7,.4),V(.2,-.3,.9))});
-add('pass',C=>{sample(C,'Idle_Loop',0,0); arm(C,'R',V(-.25,-.3,.9),V(-.1,.4,.9)); arm(C,'L',V(.25,-.3,.9),V(.1,.4,.9))});
-add('pass',C=>{sample(C,'Idle_Loop',0,0); arm(C,'R',V(-.12,.12,1),V(-.03,.1,1)); arm(C,'L',V(.12,.12,1),V(.03,.1,1))});
-for(const f of [.2,.4,.62,.99])add('down',C=>{const cl=clip('Death01'); sample(C,'Death01',cl.duration*f)});
-add('fall',C=>{sample(C,'Hit_Chest',.12)});
-add('fall',C=>{sample(C,'Hit_Chest',.3)});
+seq('block',[K('Jump_Loop',0,.2,[V(-.35,.75,.5),V(-.2,.9,.4)],[V(.35,.75,.5),V(.2,.9,.4)]),K('Jump_Loop',0,.4,[V(-.3,1,.15),V(-.15,1,.05)],[V(.3,1,.15),V(.15,1,.05)])],[1]);
+seq('shove',[K('Punch_Cross',.1,undefined,[V(-.3,-.2,.9),V(-.1,.3,.95)],[V(.3,-.2,.9),V(.1,.3,.95)]),K('Punch_Cross',.25,undefined,[V(-.2,.05,1),V(-.1,.12,1)],[V(.2,.05,1),V(.1,.12,1)])],[2]);
+seq('swipe',[K('Idle_Loop',0,0,[V(-.4,-.6,.6),V(-.2,-.5,.8)],[V(.45,-.7,.4),V(.2,-.3,.9)]),K('Idle_Loop',0,0,[V(-.15,-.35,.95),V(-.05,-.25,1)],[V(.45,-.7,.4),V(.2,-.3,.9)])],[2]);
+seq('pass',[K('Idle_Loop',0,0,[V(-.25,-.3,.9),V(-.1,.4,.9)],[V(.25,-.3,.9),V(.1,.4,.9)]),K('Idle_Loop',0,0,[V(-.12,.12,1),V(-.03,.1,1)],[V(.12,.12,1),V(.03,.1,1)])],[2]);
+for(const f of [.12,.24,.36,.48,.62,.8,.99])add('down',C=>{const cl=clip('Death01'); sample(C,'Death01',cl.duration*f)});
+for(const t of [.12,.21,.3])add('fall',C=>{sample(C,'Hit_Chest',t)});
 
 const YAW=Math.PI/2-0.78; // face right, turned toward camera
 const proj=v=>{const p=v.clone().project(cam);return [Math.round((p.x+1)/2*FW),Math.round((1-p.y)/2*FH)]};
