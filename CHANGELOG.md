@@ -1,5 +1,12 @@
 # Slam Squad Changelog
 
+## 1.4.0 — 2026-12-10 · Review 1 Fixes
+- Call A Play cards removed: no more pausing. NBA Jam style, your teammate cuts on his own; hold Turbo and pass to him near the rim for the alley-oop.
+- Tighter arcade camera: about 35% closer, rides up and down the floor with the play, keeps the ball in the middle of the screen, and keeps the rim clear of the scoreboard.
+- Made shots are pulled in over the last third of the flight and drop straight through the centre of the rim: no more ball jumping to the net.
+- New fire: a rendered, looping 32-frame flame (no more drawn circles). Players on fire burn in layers; the ball trail, footsteps and rim bursts use the same flame.
+- The loose-ball glow pulses smoothly instead of strobing.
+
 ## 1.3.5 — 2026-12-10
 - Crowd flicker fixed: removed the random white strobe on a set of fans, fans now switch between sitting and cheering in steps instead of flipping frame to frame, and every fan in the atlas has a transparent gutter so neighbours no longer bleed in as the camera moves.
 
