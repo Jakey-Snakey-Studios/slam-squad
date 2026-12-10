@@ -393,6 +393,7 @@ async function loadAudio(prog){
     try{BUF[k]=await new Promise((res,rej)=>AC.decodeAudioData(b64buf(SND[k]),res,rej))}catch(e){}
     prog(++n/keys.length);
   }
+  voxLoad();
 }
 let unlocked=false;
 function unlock(){
@@ -461,6 +462,33 @@ function sfx(k,vol=1,rate=1){
   s.connect(g); g.connect(sfxBus); s.start();
 }
 let voiceT=0, VOICE=null;
+// ---------- Marv Swish, the play-by-play voice (lines rendered with the studio character-design skill, Kokoro am_michael, arena PA) ----------
+const VOX=/*VOX*/{"i":{"tip-off":[[0.0,2.272],[2.472,1.512]],"got the tip":[[4.184,0.843],[5.228,4.96]],"q1":[[10.387,2.61]],"q2":[[13.197,1.212]],"q3":[[14.61,2.286]],"q4":[[17.095,2.093]],"ot":[[19.388,2.638]],"swish":[[22.226,0.738],[23.164,0.756],[24.121,0.897],[25.218,2.135]],"three":[[27.553,3.691],[31.444,0.944],[32.588,2.18],[34.968,3.634]],"airball":[[38.802,4.189],[43.191,2.999]],"block":[[46.389,2.11],[48.699,0.795],[49.694,0.939],[50.833,3.029]],"dunk":[[54.061,0.75],[55.012,0.893],[56.105,2.703]],"tomahawk":[[59.008,2.046]],"windmill":[[61.254,2.862]],"spin":[[64.316,2.851]],"flip":[[67.367,2.985]],"pump":[[70.552,2.388]],"reverse":[[73.14,2.766]],"alley oop":[[76.106,2.074],[78.38,3.401]],"glass":[[81.981,2.626],[84.806,3.502]],"heating up":[[88.509,1.256],[89.964,2.459]],"red hot":[[92.624,2.969],[95.793,2.747]],"cooled off":[[98.74,3.279]],"steal":[[102.219,0.871],[103.291,2.058],[105.549,0.774]],"shove":[[106.523,0.733],[107.456,1.015],[108.671,3.098]],"elbows":[[111.969,0.817],[112.986,0.887]],"shot clock":[[114.073,5.206]],"picked off":[[119.479,2.542]],"goaltending":[[122.221,2.266]],"buzzer":[[124.687,2.086],[126.973,3.634]],"halftime":[[130.807,3.18]],"end quarter":[[134.187,1.312]],"final win":[[135.699,2.409],[138.308,3.123]],"final loss":[[141.631,5.021]]},"t":{"tip-off":["Here we go, folks. Tip-off!","Ball's up! Let's get loud!"],"got the tip":["Got the tip!","Won the tip. Teams that win the tip win sixty-one percent of tip-offs."],"q1":["First quarter. Let's see what they've got."],"q2":["Second quarter."],"q3":["Third quarter. Back from the break!"],"q4":["Fourth quarter. Winning time!"],"ot":["Overtime! My favourite kind of time."],"swish":["Swish!","Bucket!","Too easy!","Money! The net barely moved."],"three":["From downtown! Statistically, that should not have gone in.","Bombs away!","Splash! From way, way out.","Deep three! That shot was taken from a different postcode."],"airball":["Airball. The rim would like to file a missing ball report.","Airball! Hit nothing. Impressive, in a way."],"block":["Rejected! Return to sender.","Swatted!","Not in here!","Get that outta here! Out of the building, technically."],"dunk":["Slam!","What a jam!","Jam it home! That rim has seen things."],"tomahawk":["Tomahawk! Chopped it down."],"windmill":["Windmill! Full rotation. Gorgeous."],"spin":["Three-sixty spin! He's dizzy. I'm dizzy."],"flip":["Front flip! That's not legal in most sports."],"pump":["Double pump! Hang time for days."],"reverse":["Reverse jam! Backwards! He didn't even look!"],"alley oop":["Alley-oop! Special delivery!","Alley-oop! Ninety-nine percent of oops end in alley."],"glass":["He shattered the glass! Somebody get a broom!","The backboard is gone! That's a forty-thousand dollar dunk."],"heating up":["He's heating up.","Two in a row. Somebody guard him!"],"red hot":["He is red hot! The net is filing a complaint!","Red hot! Don't touch him. Seriously."],"cooled off":["And he's cooled off. The fire department thanks you."],"steal":["Pickpocket!","Stolen! Didn't even see it.","Snatched!"],"shove":["Shoved!","Outta my way!","Flattened! No foul. There are no fouls here."],"elbows":["Elbows!","Make room!"],"shot clock":["Shot clock violation. Twenty-four seconds is a long time to do nothing."],"picked off":["Picked off! Read that pass like a book."],"goaltending":["Goaltending. Basket counts."],"buzzer":["At the buzzer! Oh my goodness!","Buzzer beater! Statistically, that's my favourite kind."],"halftime":["That's halftime, folks. Time for my sandwich."],"end quarter":["End of the quarter."],"final win":["That's the ballgame! What a performance!","It's over! They win! Put that one in the record books."],"final loss":["That's the final. Next time. Statistically, there's always a next time."]}}; let voxB=null, voxSrc=null, voxBusy=0, voxPri=0; const voxLast={};
+const VOX_PRI={'final win':3,'final loss':3,buzzer:3,glass:3,'red hot':2,'alley oop':2,three:1,dunk:1,block:1,tomahawk:1,windmill:1,spin:1,flip:1,pump:1,reverse:1,'tip-off':2,q1:2,q2:2,q3:2,q4:2,ot:3,halftime:2};
+const VOX_GAP={swish:6,steal:7,shove:8,elbows:10,dunk:3,three:3,block:4,'heating up':12,'cooled off':15};
+function voxLoad(){ if(voxB||!AC)return; fetch('voice/marv.mp3').then(r=>r.arrayBuffer()).then(ab=>AC.decodeAudioData(ab,b=>voxB=b,()=>{})).catch(()=>{}) }
+function annKey(t){ t=(t||'').toUpperCase();
+  const M={'TIP-OFF':'tip-off','GOT THE TIP!':'got the tip','1ST QUARTER':'q1','2ND QUARTER':'q2','3RD QUARTER':'q3','4TH QUARTER':'q4','OVERTIME':'ot','AIRBALL!':'airball','GLASS GONE!':'glass','ALLEY-OOP!':'alley oop','COOLED OFF':'cooled off','HEATING UP':'heating up','RED HOT!':'red hot','SHOT CLOCK':'shot clock','PICKED OFF!':'picked off','GOALTENDING!':'goaltending','AT THE BUZZER!':'buzzer','TOMAHAWK!':'tomahawk','WINDMILL!':'windmill','360 SPIN!':'spin','FRONT FLIP!':'flip','DOUBLE PUMP!':'pump','REVERSE JAM!':'reverse'};
+  if(M[t])return M[t];
+  if(['REJECTED!','SWATTED!','NOT IN HERE!','GET THAT OUTTA HERE!'].includes(t))return 'block';
+  if(['PICKPOCKET!','STOLEN!','SNATCHED!'].includes(t))return 'steal';
+  if(['ELBOWS!','BACK OFF!','MAKE ROOM!'].includes(t))return 'elbows';
+  if(['SHOVED!','OUTTA MY WAY!','FLATTENED!'].includes(t))return 'shove';
+  if(['BOMBS AWAY!','FROM WAY OUT!','SPLASH!','DEEP THREE!'].includes(t))return 'three';
+  if(['SWISH!','BUCKET!','TOO EASY!','MONEY!'].includes(t))return 'swish';
+  return null }
+function ann(k){
+  if(!k||!SET.voice||!SET.sound||G.demo||!AC||!voxB||!VOX.i[k])return;
+  const now=performance.now()/1000, pri=VOX_PRI[k]||0;
+  if(now<voxBusy&&pri<=voxPri&&pri<2)return;                 // a big call is never talked over by a small one
+  if(voxLast[k]&&now-voxLast[k]<(VOX_GAP[k]||2))return; voxLast[k]=now;
+  const L=VOX.i[k]; let pool=L.map((x,i)=>i); if(pri<1){const sh=pool.filter(i=>L[i][1]<=2.6); if(sh.length)pool=sh}
+  let j=pool[(Math.random()*pool.length)|0]; if(pool.length>1&&j===voxLast[k+'_j'])j=pool[(pool.indexOf(j)+1)%pool.length]; voxLast[k+'_j']=j;
+  const [off,dur]=L[j];
+  try{ if(voxSrc)try{voxSrc.stop()}catch(e){} const src=AC.createBufferSource(), g=AC.createGain(); src.buffer=voxB; g.gain.value=1.05; src.connect(g); g.connect(sfxBus); src.start(0,off,dur); voxSrc=src;
+    const t=AC.currentTime; musBus.gain.cancelScheduledValues(t); const mv=musBus.gain.value; musBus.gain.setTargetAtTime(mv*.4,t,.06); musBus.gain.setTargetAtTime(mv,t+dur,.35) }catch(e){}
+  voxBusy=now+dur+.2; voxPri=pri;
+}
 function say(txt){
   // no robot voice: big moments get a swell from the recorded crowd instead
   if(!SET.voice||G.demo||!AC||!crowdBus||!SET.sound)return;
@@ -687,6 +715,7 @@ function callout(txt,sub='',cls='g',speak){
   if(G.demo)return; const el=$('call');
   el.className=''; void el.offsetWidth; el.innerHTML=`<span class="c${cls}">${txt}</span>${sub?`<small>${sub}</small>`:''}`; el.className='go';
   if(speak)say(typeof speak==='string'?speak:txt);
+  ann(annKey(txt));
 }
 function part(o){ if(G.parts.length>420)G.parts.shift(); G.parts.push(Object.assign({x:0,y:0,z:0,vx:0,vy:0,vz:0,life:1,max:1,sz:.3,c:'#fff',k:'spark',g:1,rot:0,vr:0},o)); }
 function burst(x,y,z,n,k,cols,sp=10,sz=.25,life=.8){for(let i=0;i<n;i++){const a=rnd(6.283),b=rnd(-1,1);part({x,y,z,vx:Math.cos(a)*sp*rnd(.3,1),vy:rnd(.2,1.2)*sp,vz:Math.sin(a)*sp*.6*rnd(.3,1),life:life*rnd(.6,1.2),max:life,sz:sz*rnd(.6,1.4),c:pick(cols),k,rot:rnd(6),vr:rnd(-12,12)})}}
@@ -1131,6 +1160,7 @@ function endQuarter(){
   const final=q>=4&&!tie;
   G.mode='break'; applyVol(); showTouch();
   $('bkT').textContent=final?'Final':(q===2?'Halftime':q>=4?'End Of Regulation':'End Of '+['','1st','2nd','3rd','4th'][q]);
+  setTimeout(()=>ann(final?(G.score[0]>G.score[1]?'final win':'final loss'):q===2?'halftime':'end quarter'),700);
   if(q>4&&!tie) $('bkT').textContent='Final (OT)';
   $('bkS').innerHTML=`<span style="color:${G.teams[0].c1}">${G.teams[0].ab}</span> ${G.score[0]} <span style="opacity:.4">–</span> ${G.score[1]} <span style="color:${G.teams[1].c1}">${G.teams[1].ab}</span>`;
   $('bkB').innerHTML='<tr><th>Player</th><th>PTS</th><th>FG</th><th>3PT</th><th>DNK</th><th>REB</th><th>STL</th><th>BLK</th><th>SHV</th></tr>'+G.P.map(p=>{const s=p.stats;return `<tr><td><span style="color:${G.teams[p.t].c1==='#14245a'?'#5fb8ff':G.teams[p.t].c1}">■</span> ${p.d.n}</td><td>${s.pts}</td><td>${s.fgm}/${s.fga}</td><td>${s.tpm}/${s.tpa}</td><td>${s.dnk}</td><td>${s.reb}</td><td>${s.stl}</td><td>${s.blk}</td><td>${s.shv}</td></tr>`}).join('');
@@ -1621,7 +1651,7 @@ function portrait(c,d,T){
   const fake={d,_fx:1}; drawPlayerLocal(fake,{thA:.15,thB:-.12,knA:-.1,knB:-.1,arF:.35,elF:-.9,arB:-.2,elB:-.5,lean:0,mouth:''},T);
   g.restore(); cx=save;
 }
-const SETS=[['sound','Sound Effects'],['music','Music'],['voice','Crowd Reactions'],['shake','Screen Shake'],['haptics','Vibration'],['catchup','Catch-Up Help'],['hints','Control Hints'],['keymap','Key Map On Screen'],['calm','Reduce Motion']];
+const SETS=[['sound','Sound Effects'],['music','Music'],['voice','Announcer'],['shake','Screen Shake'],['haptics','Vibration'],['catchup','Catch-Up Help'],['hints','Control Hints'],['keymap','Key Map On Screen'],['calm','Reduce Motion']];
 function openMusic(){
   const L=$('musL'); L.innerHTML='';
   if(!SET.cut)SET.cut={};
