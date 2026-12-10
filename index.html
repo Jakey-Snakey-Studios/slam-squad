@@ -937,7 +937,7 @@ function knockDown(o,vx,vz){
   const b=G.ball;
   if(b.holder===o){ b.st='loose'; b.holder=null; b.x=o.x;b.y=o.y+4;b.z=o.z; b.vx=vx*.5+rnd(-3,3); b.vy=rnd(5,9); b.vz=vz*.5+rnd(-3,3); b.noGrab=.35; }
   if(o.st==='dunk'||o.shooting){o.shooting=false;o.dk=null}
-  o.st='down'; o.downT=1.25; o._koY=Math.max(o.y,.01); setTimeout(()=>sfx('fall',.8,rnd(.95,1.05)),120); o.vx=vx; o.vz=vz; o.vy=o.y>.6?.5:o.y>0?2:4; o.act='';
+  o.st='down'; o.downT=1.25; o._koY=o.y; o._ldT=0; setTimeout(()=>sfx('fall',.8,rnd(.95,1.05)),120); o.vx=vx; o.vz=vz; o.vy=o.y>.6?.5:o.y>0?2:4; o.act='';
   burst(o.x,3,o.z,6,'sweat',['#cfeaff','#ffffff'],5,.14,.5);
 }
 
@@ -1155,7 +1155,8 @@ function movePlayer(p,dt){
   const D=dif(p), cu=catchUp(p.t)?1.05:1;
   if(p.st==='down'){
     p.downT-=dt; p.x+=p.vx*dt; p.z+=p.vz*dt; p.vx*=Math.exp(-dt*5); p.vz*=Math.exp(-dt*5);
-    if(p.y>0||p.vy>0){p.vy-=GRAV*(p.vy<0?1.8:1.3)*dt;p.y=Math.max(0,p.y+p.vy*dt)}
+    if(p.y>0||p.vy>0){p.vy-=GRAV*(p.vy<0?1.8:1.3)*dt;p.y=Math.max(0,p.y+p.vy*dt)
+      if(p.y<=0&&p._koY>.6&&!p._ldT){ p._ldT=G.tick; p.vy=4.2; p.vx*=.45; p.vz*=.45; p.downT=Math.max(p.downT,.8); trauma(.12) } }
     if(p.downT<=0){p.st='run';p.y=0}
   } else if(p.st==='dunk'){
     const dk=p.dk; dk.t+=dt; const u=Math.min(1,dk.t/dk.T);
@@ -1315,7 +1316,7 @@ function sprFrame(p){
   const b=G.ball, has=b.holder===p, s=Math.hypot(p.vx,p.vz);
   // frame counts come from the sheet (FN), so old 2-frame sheets and the new tweened ones both play
   const N=n=>FN[n]||1, at=(n,u)=>FI[n]+Math.max(0,Math.min(N(n)-1,Math.floor(u*N(n))));
-  if(p.st==='down'){ if(p.y>.6) return at('fall',p.vy>2?0:p.vy>-2?.5:.99); const t=1.25-p.downT; return FI.down+Math.min(N('down')-1,(t/(.44/N('down')))|0) }
+  if(p.st==='down'){ if(p._koY>.6){ if(!p._ldT) return FI.down+((1.25-p.downT)<.09?1:2); return FI.down+3+Math.min(3,((G.tick-p._ldT)/.12)|0) } const t=1.25-p.downT; return FI.down+Math.min(N('down')-1,(t/(.44/N('down')))|0) }
   const dH=FI.dunk+N('dunk')-1, sRel=N('shoot')>4?5:3, sRise=N('shoot')>4?4:2;
   if(p.st==='hang') return dH;
   if(p.st==='dunk'&&p.dk){ const u=p.dk.t/p.dk.T, top=N('dunk')-2; if(top<3) return FI.dunk+(u<.3?0:u<.78?1:2); const k=top/2; return FI.dunk+Math.round(u<.3?u/.3*k:u<.78?k+(u-.3)/.48*k:top) }
@@ -1628,7 +1629,7 @@ function drawPlayer(p){
   if(p.st==='down'){ const k=Math.min(1,(1.25-p.downT)/.25); rot=-p.face*Math.PI/2*k*(p.downT>.25?1:p.downT/.25) }
   const b=G.ball; const k=s*3.2808/SPR_PPM*1.28;
   cx.restore();
-  if(drawSprite(p,sx,sy,k,fx,p.st==='down'?(p.y>.6&&p._koY>.6?-Math.sign(p.face||1)*1.15*Math.min(1,1-p.y/p._koY+.15):0):rot)){
+  if(drawSprite(p,sx,sy,k,fx,p.st==='down'?(p._koY>.6&&!p._ldT?-Math.sign(p.face||1)*(.15+.75*Math.min(1,Math.max(0,1-p.y/p._koY))**1.4+.06*Math.sin(G.tick*31)):0):rot)){
     if(b.holder===p&&(b.up||p.st==='dunk')){ const f=p._f; let h=p._hR; if(f>=FI.shoot&&f<=FI.shoot+(FN.shoot>4?4:2)||f===FI.dunk+FN.dunk-1||f<=FI.dunk+(FN.dunk>4?2:0)&&f>=FI.dunk)h=[(p._hR[0]+p._hL[0])/2,(p._hR[1]+p._hL[1])/2-.25*s]; cx.save(); cx.translate(h[0],h[1]-.2*s); cx.scale(s,s); ballShape(.62,b.spin); cx.restore() }
   } else {
   cx.save(); cx.translate(sx,sy);

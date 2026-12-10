@@ -1,7 +1,7 @@
 # Slam Squad Changelog
 
 ## 1.3.4 — 2026-12-10
-- Mid-air knockdowns: a player hit in the air (a late hit on a dunker, a shove on a jumper) no longer hangs upright above his shadow. He drops faster and tips backward toward the floor, landing into the lying pose over his shadow.
+- Mid-air knockdowns: a player hit in the air (a late hit on a dunker, a shove on a jumper) recoils, gets flung back with his legs kicked up, slams down arms-and-knee-up with a small bounce and a camera bump, then settles flat over his shadow. He no longer hangs upright in the air like a plank.
 
 ## 1.3.3 — 2026-12-10
 - Knockdowns: when a player hits the floor, the shadow stretches the full length of the body and tilts with it (fitted to the bottom of each lying-down frame), instead of a small oval under the knees.
