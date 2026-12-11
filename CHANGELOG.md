@@ -1,5 +1,9 @@
 # Slam Squad Changelog
 
+## 1.5.3 — 2026-12-11 · New Hair For Every Player
+- All 16 players are re-rendered with the new hair: the afros are lumpy clumps instead of smooth domes, the hi-tops are flat-topped blocks that start at the hairline, and long hair falls to the shoulders instead of sitting like a helmet. The team select pictures match.
+- Bo Whitaker's hair is a darker auburn, so it no longer blends into his skin.
+- The 3D player test (`?p3d`) now uses the same jersey trim, sneaker and headband colours as the sprites.
 ## 1.5.2 — 2026-12-11 · Crowd And Hair
 - Crowd (flat court, used when a device can't run the 3D arena): redrawn as a packed, shaded crowd with no gaps and no dark bars across the rows. Fans have shoulders, shading, caps, beanies, afros and long hair, and the cheer frame has arms up and clapping.
 - Crowd (3D arena): fans now sit at the front of their seat so the seat back no longer cuts a dark band across them, and fewer seats are empty.

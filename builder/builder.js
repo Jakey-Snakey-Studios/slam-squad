@@ -176,20 +176,21 @@ function hairGroup(S,hr){ // volume pieces only; the cap, hairline and headband 
       for(let i=0;i<120;i++){ const a=i*2.39996, t=Math.acos(1-2*(i+.5)/120); const d=new THREE.Vector3(Math.sin(t)*Math.cos(a),Math.cos(t),Math.sin(t)*Math.sin(a));
         if(d.z>.3&&d.y<.55)continue; if(d.y<(d.z>-.3?-.3:-.5))continue; const k=.92+.16*((i*37%11)/10);
         s(hr*.34*k,d.x*hr*.98,hr*.38+d.y*hr*.9,-hr*.18+d.z*hr*.98,1,1,1,10) } } break;
-    case 'flat': { // hi-top: short painted sides, a tall flat-topped block that starts at the hairline, with a soft top edge
-      const t=new THREE.Mesh(new THREE.CylinderGeometry(hr*.8,hr*.88,hr*.84,32),mat); t.position.set(0,hr*.86,-hr*.1); G.add(t);
-      const e=new THREE.Mesh(new THREE.TorusGeometry(hr*.72,hr*.09,8,32),mat); e.rotation.x=Math.PI/2; e.position.set(0,hr*1.27,-hr*.1); G.add(e);
-      const c=new THREE.Mesh(new THREE.CircleGeometry(hr*.74,32),mat); c.rotation.x=-Math.PI/2; c.position.set(0,hr*1.355,-hr*.1); G.add(c) } break;
+    case 'flat': { // hi-top: short painted sides, a flat-topped block that starts at the hairline and flares a little, with a lumpy top edge
+      const t=new THREE.Mesh(new THREE.CylinderGeometry(hr*.9,hr*.88,hr*.44,32),mat); t.position.set(0,hr*.76,-hr*.12); G.add(t);
+      const c=new THREE.Mesh(new THREE.CircleGeometry(hr*.84,32),mat); c.rotation.x=-Math.PI/2; c.position.set(0,hr*.99,-hr*.12); G.add(c);
+      for(let i=0;i<30;i++){ const a=i/30*Math.PI*2; s(hr*.14,Math.sin(a)*hr*.8,hr*.94+((i*7)%3)*hr*.015,-hr*.12+Math.cos(a)*hr*.8,1,.8,1,8) } } break;
     case 'curly': for(let i=0;i<70;i++){const a=i*2.39996,t=Math.acos(1-(i+.5)/70*1.05); const d=new THREE.Vector3(Math.sin(t)*Math.cos(a),Math.cos(t),Math.sin(t)*Math.sin(a)); if(d.z>.55&&d.y<.55)continue; s(hr*.2,d.x*hr*1.0,d.y*hr*1.0+hr*.04,d.z*hr*1.0-hr*.04,1,1,1,10)} break;
     case 'mohawk': { const sh=new THREE.Shape(); sh.moveTo(-1.05,0); sh.quadraticCurveTo(-.9,.75,-.2,.85); sh.quadraticCurveTo(.5,.9,.95,.2); sh.lineTo(.9,0); sh.lineTo(-1.05,0);
       const g=new THREE.ExtrudeGeometry(sh,{depth:.26,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2}); g.translate(0,0,-.13); g.rotateY(Math.PI/2); g.scale(hr,hr,hr); const m=new THREE.Mesh(g,mat); m.position.set(0,hr*.62,-hr*.12); m.rotation.x=.12; G.add(m) } break;
     case 'spiky': for(let i=0;i<22;i++){const a=i*2.39996,t=.15+.95*((i+.5)/22); const d=new THREE.Vector3(Math.sin(t)*Math.cos(a),Math.cos(t)*.9+.1,Math.sin(t)*Math.sin(a)).normalize(); if(d.z>.5&&d.y<.6)continue; const cn=new THREE.Mesh(new THREE.ConeGeometry(hr*.19,hr*.55,7),mat); cn.position.copy(d).multiplyScalar(hr*.95); cn.position.y+=hr*.05; cn.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().add(new THREE.Vector3(0,.6,-.3)).normalize()); G.add(cn)} s(hr*.95,0,hr*.25,-hr*.06,1,.85,1); break;
     case 'braids': for(let i=0;i<11;i++){ const a=-1.35+i*.27; const c=new THREE.CatmullRomCurve3([new THREE.Vector3(Math.sin(a)*hr*.9,hr*.55,Math.cos(a)*hr*.2-hr*.1),new THREE.Vector3(Math.sin(a)*hr*1.02,hr*.05,-Math.abs(Math.cos(a))*hr*.75),new THREE.Vector3(Math.sin(a)*hr*1.05,-hr*.75,-Math.abs(Math.cos(a))*hr*.9-hr*.15),new THREE.Vector3(Math.sin(a)*hr*1.0,-hr*1.4,-hr*.95)]);
         G.add(new THREE.Mesh(new THREE.TubeGeometry(c,24,hr*.075,6),mat)) } break;
-    case 'long': for(let i=0;i<22;i++){ // locks from the crown over the sides and back to the shoulders, framing the face instead of a shell around it
-        const side=i<11?1:-1, a=side*(1.2+(i%11)/10*(Math.PI-1.2)), j=((i*53)%7)/7-.5, P=(rr,y,dz=0)=>new THREE.Vector3(Math.sin(a)*rr*hr,y*hr,(Math.cos(a)*rr+dz)*hr);
-        const c=new THREE.CatmullRomCurve3([P(.12,1.04),P(.82,.66),P(1.06,.05,-.04),P(1.1,-.55,-.14),P(1.12+j*.08,-1.1-j*.15,-.24)]);
-        G.add(new THREE.Mesh(new THREE.TubeGeometry(c,20,hr*(.17+j*.04),7),mat)) } break;
+    case 'long': { // a cap over the crown, then locks that fall to the shoulders and frame the face
+      s(hr*.98,0,hr*.3,-hr*.26,1.05,.85,1.0,28);
+      for(let i=0;i<22;i++){ const side=i<11?1:-1, a=side*(1.2+(i%11)/10*(Math.PI-1.2)), j=((i*53)%7)/7-.5, P=(rr,y,dz=0)=>new THREE.Vector3(Math.sin(a)*rr*hr,y*hr,(Math.cos(a)*rr+dz)*hr);
+        const c=new THREE.CatmullRomCurve3([P(.3,.98),P(.86,.62),P(1.04,.05,-.04),P(1.02,-.55,-.16),P(.98+j*.06,-1.05-j*.15,-.3)]);
+        G.add(new THREE.Mesh(new THREE.TubeGeometry(c,20,hr*(.16+j*.03),7),mat)) } } break;
   }
   return G;
 }
