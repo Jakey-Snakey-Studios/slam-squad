@@ -593,6 +593,8 @@ function setupCam(){
   const [un,dn]=rawUD(0,50),[uf,df]=rawUD(0,0);
   const top=shortUI?.37:.35, bot=.955;
   cam.F=(bot-top)*H/(uf/df-un/dn); cam.OY=bot*H+cam.F*un/dn;
+  // squarer screens (4:3 iPads) see less of the court side to side, so pull back until they see as much as a 3:2 screen
+  if(W/H<1.5){ cam.F*=W/H/1.5; cam.OY=bot*H+cam.F*un/dn }
   // make sure the backboard clears the scoreboard
   const [ub,db]=rawUD(13.8,25); const by=cam.OY-cam.F*ub/db;
   if(by<H*.15){const s=(cam.OY-H*.15)/(cam.OY-by); cam.F*=1; cam.OY+= (H*.15-by)*.5}
@@ -1824,7 +1826,7 @@ function updHUD(){
 
 // ---------- screens ----------
 const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS'];
-const VERSION='0.9.0'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
+const VERSION='0.9.1'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
 function show(id){ for(const s of SCR)$(s).classList.toggle('on',s===id) }
 function hideAll(){ for(const s of SCR)$(s).classList.remove('on') }
 function mkBtn(par,txt,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{sfx('click');fn()};par.appendChild(b);return b}

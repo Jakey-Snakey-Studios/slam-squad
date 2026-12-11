@@ -21,7 +21,7 @@ npm run ios
 That copies the latest game into the app, sets up the iOS project and opens it in Xcode. Click App in the left sidebar, then Signing & Capabilities, and pick your team. Plug in your iPhone or iPad, pick it at the top and press Run. When it plays well: Product > Archive, then Distribute App > App Store Connect.
 
 ## App Store Connect
-1. Paste the text from store/listing.md and upload the screenshots (store/screens, still to make).
+1. Paste the text from store/listing.md and upload the screenshots (store/screens).
 2. Privacy: choose Data Not Collected and use the privacy policy link in the listing.
 3. Pick the build and submit for review.
 

@@ -53,7 +53,7 @@ https://jakey-snakey-studios.github.io/support/
 com.jakeysnakeystudios.slamsquad
 
 ## Screenshots
-Still to make, from the 1.0 build on a real device or the iOS Simulator: iPhone 6.9 inch (2868 x 1320) and iPad 13 inch (2752 x 2064), landscape. Suggested order: 1 title, 2 a dunk, 3 on fire, 4 team select, 5 career. Save them in store/screens.
+In store/screens, made from 0.9.1 at Apple's exact sizes, landscape: iPhone 6.9 inch (2868 x 1320) and iPad 13 inch (2752 x 2064). Upload in file order: 1 title, 2 in-game, 3 action, 4 team select. Remake them from the release build if the game looks different by then.
 
 ## Review Notes (paste into App Review Information)
 Landscape only. Everything runs offline; there is no account or login. Settings > Credits lists every licensed asset (CC BY and CC0) used in the game.

@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 0.9.1 — 2026-12-11 · Wider View On 4:3 iPads And Store Screenshots
+- Squarer screens (4:3 iPads such as the 13 inch iPad) pull the camera back so they see as much of the court side to side as a 3:2 screen, instead of cutting the player with the ball off the edge. The iPad mini, iPhones and laptops look the same as before.
+- App Store screenshots made at the exact sizes Apple asks for, iPhone 6.9 inch (2868 x 1320) and iPad 13 inch (2752 x 2064), landscape: title, in-game with the touch buttons, action and team select. They are in app/store/screens.
 ## 0.9.0 — 2026-12-11 · Fans In Everyday Clothes
 - Version numbers restart at 0.9.x, and the game stays in 0.9.x until Jacob says it is ready for 1.0. This release follows 1.5.3; the title screen, the app package and the iPhone/iPad app now all say 0.9.0.
 - Crowd (3D arena): the fans wore wrestling singlets. They are re-rendered from the 3D builder in T-shirts and long-sleeved tops with jeans, black, grey or khaki trousers and sneakers, look up at the court instead of down at their laps, and raise both arms when they cheer.
