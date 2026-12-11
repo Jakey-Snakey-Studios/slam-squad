@@ -117,14 +117,14 @@ function regionsUBC(mesh,S,J){
   g.setAttribute('rest',new THREE.BufferAttribute(rest,3)); g.setAttribute('wts',new THREE.BufferAttribute(wts,4));
   const C=k=>new THREE.Color(k);
   const U={tone:C(S.skin),jer:C(S.c1),trim:C(S.c2),shrt:C(S.c1).multiplyScalar(.8),shoe:C(S.shoe),hairc:C(S.hc),band:C(S.band||'#000'),
-    hasBand:S.band?1:0, beard:S.beard?1:0, sty:STY[S.h]??1,
+    hasBand:S.band?1:0, beard:S.beard?1:0, sty:STY[S.h]??1, fan:S.fan?1:0, pants:C(S.pants||'#2f4a70'), slv:S.slv?1:0, shX:J.shoulderX,
     waist:J.waist, knee:J.knee, ankle:J.ankle, neck:J.neck, shY:J.shoulderY, wristX:J.wristX, hc:J.hc, hr:J.hr};
   const m=new THREE.MeshStandardMaterial({map:T_SKIN,normalMap:T_NRM,roughnessMap:T_RGH,roughness:1,metalness:0});
   m.onBeforeCompile=sh=>{
     for(const k in U){ const v=U[k]; sh.uniforms[k]={value: v.isColor?new THREE.Vector3(v.r,v.g,v.b): v.isVector3?v: v} }
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 rest; attribute vec4 wts; varying vec3 vR; varying vec4 vWt;').replace('#include <begin_vertex>','#include <begin_vertex>\nvR=rest; vWt=wts;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-uniform vec3 tone,jer,trim,shrt,shoe,hairc,band,hc; uniform float hasBand,beard,sty,waist,knee,ankle,neck,shY,wristX,hr;
+uniform vec3 tone,jer,trim,shrt,shoe,hairc,band,hc,pants; uniform float hasBand,beard,sty,waist,knee,ankle,neck,shY,wristX,hr,fan,slv,shX;
 varying vec3 vR; varying vec4 vWt;
 float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -139,7 +139,13 @@ float jersey(vec3 p,float m){ // 1 inside the tank top, shrunk by margin m
 { vec3 ref=vec3(0.80,0.56,0.45); vec3 col=clamp(diffuseColor.rgb/ref*tone,0.,1.);
   float isArm=step(.25,vWt.x), isHead=step(.5,vWt.y), isLeg=step(.5,vWt.z);
   vec3 p=vR; float ax=abs(p.x); float cloth=0.; float rough=-1.;
-  if(isHead<.5){
+  if(fan>.5 && isHead<.5){ // a fan in the stands: crew-neck tee or long sleeves, long trousers, sneakers
+    float shirtTop=neck+.075-.9*ax*ax-(p.z>0.&&ax<.08?.035*(1.-ax/.08):0.);
+    if(isArm<.5 && p.y>waist-.05 && p.y<shirtTop){ col=jer*(.88+.12*vn(p.xy*300.)); cloth=1.; if(p.y>shirtTop-.018) col=jer*.62; if(p.y<waist-.03) col=jer*.82; }
+    else if(isArm>.5 && ax<(slv>.5 ? wristX-.05 : shX+.13)){ col=jer*(.88+.12*vn(p.xy*300.)); cloth=1.; if(slv>.5 && ax>wristX-.09) col=jer*.78; }
+    else if(p.y<=waist-.05 && p.y>ankle-.005 && (isLeg>.5||isArm<.5)){ col=pants*(.85+.2*vn(vec2(p.x*900.,p.y*120.))); cloth=1.; }
+    else if(isLeg>.5 && p.y<=ankle-.005){ col=shoe; cloth=.6; if(p.y<.03) col=vec3(.94); }
+  } else if(isHead<.5){
     if(isArm<.5 && jersey(p,0.)>.5){ col=jer*(.9+.1*vn(p.xy*400.)); cloth=1.; if(jersey(p,.016)<.5) col=trim; }
     else if(isArm<.5 && p.y<waist && p.y>knee+.09){ col=shrt; cloth=1.; if(p.y<knee+.125||p.y>waist-.028) col=trim; if(ax>.0 && abs(p.y-(knee+.2))<.0 ) col=trim; }
     else if(isLeg>.5 && p.y<ankle+.15 && p.y>ankle-.005){ col=vec3(.95); cloth=1.; if(abs(p.y-(ankle+.11))<.012) col=trim; }
@@ -281,6 +287,18 @@ export async function preview(S,yaw=-.35){
   let mn=1e9; const v=new THREE.Vector3(); D.root.traverse(o=>{ if(o.isBone&&!/index|middle|pinky|ring|thumb|leaf/.test(o.name)){ o.getWorldPosition(v); if(v.y<mn)mn=v.y } }); D.root.position.y=-(mn-.045); D.root.updateMatrixWorld(true);
   r.render(sc,cam); const c=grab(); sc.remove(src.root); sc.remove(D.root);
   // free GPU memory used by this build
+  D.root.traverse(o=>{ if(o.isMesh){ o.geometry.dispose&&o.geometry.dispose(); } });
+  return c;
+}
+// one fan for the arena crowd atlas: seated, or seated with both arms up cheering, facing the camera
+export async function fan(S,cheer,k=0){
+  await init(); const src=newSrc(), D=buildReal(S);
+  sample(src,'Sitting_Idle_Loop',0,.15+k*.3);
+  if(cheer){ arm(src,'R',V(-.38,.9,.18),V(-.12+k*.1,1,.12)); arm(src,'L',V(.38,.9,.18),V(.12-k*.1,1,.12)) }
+  else { arm(src,'R',V(-.25,-.75,.6),V(.15,-.55,.82)); arm(src,'L',V(.25,-.75,.6),V(-.15,-.55,.82)) }
+  retarget(src,D); applyWorldRot(D.bone('Head'),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-.5)); D.bone('Head').scale.setScalar(1.55); D.root.rotation.y=0; D.root.updateMatrixWorld(true);
+  let mn=1e9; const v=new THREE.Vector3(); D.root.traverse(o=>{ if(o.isBone&&!/index|middle|pinky|ring|thumb|leaf/.test(o.name)){ o.getWorldPosition(v); if(v.y<mn)mn=v.y } }); D.root.position.y=-(mn-.045); D.root.updateMatrixWorld(true);
+  r.render(sc,cam); const c=grab(); sc.remove(src.root); sc.remove(D.root);
   D.root.traverse(o=>{ if(o.isMesh){ o.geometry.dispose&&o.geometry.dispose(); } });
   return c;
 }

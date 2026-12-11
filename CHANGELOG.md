@@ -1,5 +1,9 @@
 # Slam Squad Changelog
 
+## 0.9.0 — 2026-12-11 · Fans In Everyday Clothes
+- Version numbers restart at 0.9.x, and the game stays in 0.9.x until Jacob says it is ready for 1.0. This release follows 1.5.3; the title screen, the app package and the iPhone/iPad app now all say 0.9.0.
+- Crowd (3D arena): the fans wore wrestling singlets. They are re-rendered from the 3D builder in T-shirts and long-sleeved tops with jeans, black, grey or khaki trousers and sneakers, look up at the court instead of down at their laps, and raise both arms when they cheer.
+- The 3D player builder can render a seated fan (`fan()`), so the crowd can be re-rendered on any computer with 3D graphics.
 ## 1.5.3 — 2026-12-11 · New Hair For Every Player
 - All 16 players are re-rendered with the new hair: the afros are lumpy clumps instead of smooth domes, the hi-tops are flat-topped blocks that start at the hairline, and long hair falls to the shoulders instead of sitting like a helmet. The team select pictures match.
 - Bo Whitaker's hair is a darker auburn, so it no longer blends into his skin.

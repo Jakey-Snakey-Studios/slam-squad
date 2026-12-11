@@ -1824,7 +1824,7 @@ function updHUD(){
 
 // ---------- screens ----------
 const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS'];
-const VERSION='1.5.3'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
+const VERSION='0.9.0'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
 function show(id){ for(const s of SCR)$(s).classList.toggle('on',s===id) }
 function hideAll(){ for(const s of SCR)$(s).classList.remove('on') }
 function mkBtn(par,txt,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{sfx('click');fn()};par.appendChild(b);return b}

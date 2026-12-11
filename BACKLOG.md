@@ -13,7 +13,8 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [ ] Jacob's call on the 3D player test (`?p3d` on the link): keep the sprite players, or switch the game to the live 3D players
 - [x] Crowd: no dark bands across the fans, packed flat-court crowd (1.5.2)
 - [x] Re-render the 16 built-in players' sprite sheets with the new afro, hi-top and long hair (1.5.3)
-- [ ] App Store screenshots (iPhone 6.9 inch and iPad 13 inch, landscape) from the 1.0 build
+- [x] 3D crowd in everyday clothes instead of wrestling singlets (0.9.0)
+- [ ] App Store screenshots (iPhone 6.9 inch and iPad 13 inch, landscape) from the release build
 - [x] App icon at full 1024 px and a proper launch screen — 1.5.1
 - [x] iPad mini fit: menus and small text sized for an iPad — 1.5.1
 - [x] Graphics memory: free the sprite sheets of teams not in the current game — 1.5.1
