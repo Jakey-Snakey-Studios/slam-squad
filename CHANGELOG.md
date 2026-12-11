@@ -1,5 +1,12 @@
 # Slam Squad Changelog
 
+## 1.5.0 — 2026-12-11 · Credits And App Store Kit
+- New Credits page (Settings > Credits): every music track and its maker, the player bodies and animations, the court, sounds, fonts and the announcer voice. The App Store needs this because the music is CC BY.
+- The version shows on the Credits page.
+- Slam Squad now has its own iPhone and iPad app project (in the app folder), set up like Scrap Dome's and Wreck Rally's: bundle ID com.jakeysnakeystudios.slamsquad, landscape only, works offline, with a cloud build file that sends it to TestFlight.
+- The App Store listing text is written, and the game has a privacy page: it collects nothing.
+- In the app, haptics use the iPhone's own vibration engine.
+
 ## 1.4.4 — 2026-12-10
 - 3D test (`?p3d`), from Review 3: fire on 3D players moved into the 3D scene (glowing flame cards behind and in front of the body, depth-tested), so the player is no longer hidden inside his own flames; flames are bigger.
 

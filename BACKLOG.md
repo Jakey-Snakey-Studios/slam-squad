@@ -1,0 +1,20 @@
+# Slam Squad Backlog
+
+Goal: Release 1.0 on the App Store, paid up front, no in-app purchases, like the other studio games.
+Studio rule from Jacob (Dec 11, 2026): get the graphics right; style and smooth play come before realism.
+Version numbers already went past 1.0 during development (1.4.4 on Dec 10). The App Store launch build will still be the studio's 1.0 milestone once Jacob signs it off on his devices.
+
+P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
+
+## P1: Before 1.0
+- [x] In-game Credits page (Settings > Credits) with every CC BY music track and the announcer voice — 1.5.0
+- [x] Version shown in the game (Credits page) — 1.5.0
+- [x] App Store kit: Capacitor project `com.jakeysnakeystudios.slamsquad`, copy script, codemagic.yaml, listing, privacy page — 1.5.0
+- [ ] Jacob's call on the 3D player test (`?p3d` on the link): keep the sprite players, or switch the game to the live 3D players
+- [ ] App Store screenshots (iPhone 6.9 inch and iPad 13 inch, landscape) from the 1.0 build
+- [ ] App icon at full 1024 px (the app uses the 512 px web icon scaled up) and a proper launch screen
+- [ ] Jacob: create the app in App Store Connect, put its Apple ID in codemagic.yaml, run the first TestFlight build, pick the price tier
+- [ ] Real-device pass on the iPad mini and iPhone: 30 minutes for heat, memory and frame drops
+
+## P3: Polish
+- [ ] Records and trophies like Scrap Dome and Wreck Rally

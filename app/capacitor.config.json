@@ -1,0 +1,10 @@
+{
+  "appId": "com.jakeysnakeystudios.slamsquad",
+  "appName": "Slam Squad",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#05060d",
+    "scrollEnabled": false
+  }
+}
