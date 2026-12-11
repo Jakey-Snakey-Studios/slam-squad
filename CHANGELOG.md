@@ -1,5 +1,9 @@
 # Slam Squad Changelog
 
+## 1.5.1 — 2026-12-11 · iPad Fit And App Icon
+- iPad: menus (Settings, Pause, How To Play, Credits, Pick Music), the title buttons, team select labels, player name tags, the key map and the matchup screen are bigger on iPad-size screens, so they no longer look phone-sized on the iPad mini.
+- Graphics memory: only the four players in the current game stay loaded. Before, every team you played kept its sprite sheets (about 14 MB each) until you closed the game, which could pass the iPad mini's limit after a few games.
+- New app icon and launch screen in the game's own Slam Squad lettering and rendered flames, at full App Store size (1024 px icon). The web icons match.
 ## 1.5.0 — 2026-12-11 · Credits And App Store Kit
 - New Credits page (Settings > Credits): every music track and its maker, the player bodies and animations, the court, sounds, fonts and the announcer voice. The App Store needs this because the music is CC BY.
 - The version shows on the Credits page.

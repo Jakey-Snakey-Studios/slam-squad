@@ -324,6 +324,16 @@ body.crt #crt{display:block}body.crt #cv,body.crt #gl{filter:saturate(1.18) cont
 .press{font-family:'Bungee';font-size:clamp(12px,2.4vmin,18px);color:#ffd84a;letter-spacing:.12em;margin-top:.6em;text-shadow:0 2px 0 #3a0e02,0 0 12px rgba(255,180,40,.6);animation:blink 1.1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
 #setS .panel{max-height:94%}#setG{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media (max-height:520px) and (min-aspect-ratio:3/2){#setG{grid-template-columns:1fr 1fr 1fr;gap:6px 14px}}
+/* iPad (mini 6 and up): menus were phone-sized; scale panels, title buttons and small labels up */
+body.tab .panel{zoom:1.24}
+body.tab #title .row{zoom:1.2}
+body.tab #title .rec{font-size:18px}
+body.tab .crtx,body.tab #musL{max-height:min(48vh,440px)}
+body.tab .tp .who{font-size:18px}body.tab .pc .nk{font-size:16px}body.tab .rt{font-size:14px}body.tab .rt i{height:9px}
+body.tab .lbl{font-size:16px}body.tab .chips button{font-size:18px;min-height:44px}
+body.tab .pi{font-size:15px;padding:3px 9px}body.tab .pi .tb{height:8px}
+body.tab #kmap{zoom:1.2}body.tab #hint{zoom:1.15}
+body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn{font-size:19px}
 </style>
 </head>
 <body>
@@ -404,6 +414,7 @@ function layout(){
   const b1=clamp(Math.min(W*.14,H*.27),92,150), b2=b1*.72;
   app.style.setProperty('--b1',b1+'px'); app.style.setProperty('--b2',b2+'px');
   shortUI=H<520; document.body.classList.toggle('short',shortUI);
+  document.body.classList.toggle('tab',Math.min(W,H)>=700&&Math.max(W,H)>=1000); // iPad-size screens: menus and small text scale up so they are not phone-sized
   setupCam(); measureButtons();
   if(ARENA){const k=W+'x'+H+'@'+glDpr(); if(k!==layout.k){layout.k=k;ARENA.resize(W,H,glDpr())}}
 }
@@ -1325,8 +1336,10 @@ const SPR={}; const SPR_PPM=140, SPR_CX=168, SPR_FY=392;
 const FI={}, FN={}; (function(){ const m=SPRMETA.p00||[]; m.forEach((f,i)=>{ if(FI[f.n]===undefined)FI[f.n]=i; FN[f.n]=(FN[f.n]||0)+1 }) })();
 const SPR_LOAD={};
 function ensureSprites(ids){
+  // only the sheets this match uses stay decoded (each is about 14 MB of graphics memory); custom career sheets (p8x) stay
+  for(const k in SPR_LOAD){ if(ids.includes(k)||k.startsWith('p8'))continue; const S=SPR[k]; if(S&&S.im){S.im.onload=null; S.im.src='data:,'} delete SPR[k]; delete SPR_LOAD[k] }
   return Promise.all(ids.map(id=>SPR_LOAD[id]||(SPR_LOAD[id]=id.startsWith('p8')?loadCustomSprite(id):new Promise(res=>{
-    const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{SPR[id]={im,m:SPRMETA[id]}; res()}) }; im.onerror=()=>res(); im.src='sprites/'+id+'.webp';
+    const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{ if(SPR_LOAD[id])SPR[id]={im,m:SPRMETA[id]}; res()}) }; im.onerror=()=>res(); im.src='sprites/'+id+'.webp';
   }))));
 }
 function gameSpriteIds(){ return G.teams.flatMap(T=>[0,1].map(i=>'p'+T._i+i)) }
@@ -1782,7 +1795,7 @@ function updHUD(){
 
 // ---------- screens ----------
 const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS'];
-const VERSION='1.5.0'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
+const VERSION='1.5.1'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
 function show(id){ for(const s of SCR)$(s).classList.toggle('on',s===id) }
 function hideAll(){ for(const s of SCR)$(s).classList.remove('on') }
 function mkBtn(par,txt,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{sfx('click');fn()};par.appendChild(b);return b}
