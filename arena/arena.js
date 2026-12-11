@@ -65,16 +65,16 @@ export async function createArena(canvas,opts={}){
   const seatGeo=new THREE.BoxGeometry(1.7,2.3,.35); seatGeo.translate(0,1.15,0);
   const seats=new THREE.InstancedMesh(seatGeo,new THREE.MeshStandardMaterial({roughness:.55,metalness:0}),ROWS*nSeat);
   const mtx=new THREE.Matrix4(); let si=0;
-  for(let r=0;r<ROWS;r++)for(let i=0;i<nSeat;i++){ mtx.makeTranslation(X0+SEATW*(i+.5),rowY(r),rowZ(r)-2.5); seats.setMatrixAt(si++,mtx) }
+  for(let r=0;r<ROWS;r++)for(let i=0;i<nSeat;i++){ mtx.makeTranslation(X0+SEATW*(i+.5),rowY(r),rowZ(r)-2.85); seats.setMatrixAt(si++,mtx) }
   stands.add(seats);
-  // fans: one quad per occupied seat, facing the camera; uv for sitting and cheering frames
+  // fans: one quad per occupied seat, leaning back to face the camera; each stands on the front of its tread so the lean stays clear of its own seat back (a seat cutting through a fan reads as a dark band across the crowd); uv for sitting and cheering frames
   const fm=fansMeta, aw=fansIm.width, ah=fansIm.height, fw=fm.cw/70*3.2808, fh=fm.ch/70*3.2808; // 70 px per metre in the atlas
   const pos=[],uvA=[],uvB=[],rn=[],idx=[]; let vi=0; let seed=7; const rand=()=>((seed=(seed*16807)%2147483647)/2147483647);
-  for(let r=0;r<ROWS;r++)for(let i=0;i<nSeat;i++){ if(rand()<.1)continue;
+  for(let r=0;r<ROWS;r++)for(let i=0;i<nSeat;i++){ if(rand()<.04)continue;
     const k=(rand()*fm.n)|0, col=k%fm.cols, row=(k/fm.cols)|0;
     const P=fm.pad||0, SW=fm.cw+2*P, SH=fm.ch+2*P; // each fan sits in a transparent gutter so mipmaps don't pull in the neighbours
     const u0=(col*2*SW+P)/aw, u1=u0+fm.cw/aw, u2=(col*2*SW+SW+P)/aw, u3=u2+fm.cw/aw, v1=1-(row*SH+P)/ah, v0=v1-fm.ch/ah;
-    const x=X0+SEATW*(i+.5)+(rand()-.5)*.3, y=rowY(r)-.28, z=rowZ(r)-1.9, hw=fw/2*(.92+rand()*.12), hh=fh*(.92+rand()*.12);
+    const x=X0+SEATW*(i+.5)+(rand()-.5)*.3, y=rowY(r)-.28, z=rowZ(r)-.45, hw=fw/2*(.92+rand()*.12), hh=fh*(.92+rand()*.12);
     // corners: bottom-left, bottom-right, top-right, top-left (top = up the camera's screen-up axis)
     pos.push(x-hw,y,z, x+hw,y,z, x+hw,y+hh*CA,z-hh*SA, x-hw,y+hh*CA,z-hh*SA);
     uvA.push(u0,v0,u1,v0,u1,v1,u0,v1); uvB.push(u2,v0,u3,v0,u3,v1,u2,v1);

@@ -1,5 +1,9 @@
 # Slam Squad Changelog
 
+## 1.5.2 — 2026-12-11 · Crowd And Hair
+- Crowd (flat court, used when a device can't run the 3D arena): redrawn as a packed, shaded crowd with no gaps and no dark bars across the rows. Fans have shoulders, shading, caps, beanies, afros and long hair, and the cheer frame has arms up and clapping.
+- Crowd (3D arena): fans now sit at the front of their seat so the seat back no longer cuts a dark band across them, and fewer seats are empty.
+- Hair (3D player builder): the afro is lumpy clumps instead of a smooth dome, the hi-top is a flat-topped block that starts at the hairline, and long hair is locks that fall to the shoulders instead of a shell around the head. This shows in the 3D player test (`?p3d`) and in custom players. The built-in players' sprite sheets still have the old hair until they are re-rendered on a computer with 3D graphics.
 ## 1.5.1 — 2026-12-11 · iPad Fit And App Icon
 - iPad: menus (Settings, Pause, How To Play, Credits, Pick Music), the title buttons, team select labels, player name tags, the key map and the matchup screen are bigger on iPad-size screens, so they no longer look phone-sized on the iPad mini.
 - Graphics memory: only the four players in the current game stay loaded. Before, every team you played kept its sprite sheets (about 14 MB each) until you closed the game, which could pass the iPad mini's limit after a few games.

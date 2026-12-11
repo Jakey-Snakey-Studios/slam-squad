@@ -11,6 +11,8 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [x] Version shown in the game (Credits page) — 1.5.0
 - [x] App Store kit: Capacitor project `com.jakeysnakeystudios.slamsquad`, copy script, codemagic.yaml, listing, privacy page — 1.5.0
 - [ ] Jacob's call on the 3D player test (`?p3d` on the link): keep the sprite players, or switch the game to the live 3D players
+- [x] Crowd: no dark bands across the fans, packed flat-court crowd (1.5.2)
+- [ ] Re-render the 16 built-in players' sprite sheets with the new afro, hi-top and long hair (needs a browser with 3D graphics; the builder already has the new hair)
 - [ ] App Store screenshots (iPhone 6.9 inch and iPad 13 inch, landscape) from the 1.0 build
 - [x] App icon at full 1024 px and a proper launch screen — 1.5.1
 - [x] iPad mini fit: menus and small text sized for an iPad — 1.5.1
