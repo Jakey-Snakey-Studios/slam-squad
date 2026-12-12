@@ -13,7 +13,7 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [x] CPU too hard and not NBA Jam-like (Jacob, Dec 12): lower Pro steal/block, catch-up all game — 0.9.6
 - [x] Smoother player animation (Jacob, Dec 12): smooth turns and pose blends — 0.9.6
 - [ ] Player textures and animation, the rest of Jacob's Dec 12 note: sharper, smoother sprites need a re-render of the sheets (more in-between frames, 2x for tablets) on a computer with 3D graphics, or the move to live 3D players (`?p3d`). Needs Jacob's call on `?p3d` first
-- [ ] Touch: a Switch Player button (touch players get auto-switch only for now)
+- [x] Touch: a Switch Player button (touch players get auto-switch only for now) — 0.9.7
 - [x] Camera way too close, cuts off the court (Jacob, Dec 12, iPad): wider zoom, slightly higher camera, leads toward the rim — 0.9.5
 - [x] In-game Credits page (Settings > Credits) with every CC BY music track and the announcer voice — 1.5.0
 - [x] Version shown in the game (Credits page) — 1.5.0
@@ -30,7 +30,7 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [x] iPad mini fit: menus and small text sized for an iPad — 1.5.1
 - [x] Graphics memory: free the sprite sheets of teams not in the current game — 1.5.1
 - [ ] Jacob: create the app in App Store Connect, put its Apple ID in codemagic.yaml, run the first TestFlight build, pick the price tier
-- [ ] Real-device pass on the iPad mini and iPhone: 30 minutes for heat, memory and frame drops
+- [x] Real-device pass on the iPad mini and iPhone: 30 minutes for heat, memory and frame drops. Jacob, Dec 12, 2026: "The ipad testing is all good"
 
 - [x] Meshy bench crew: four subs on the far sideline in team colours, cheering on baskets; NBA-style purple/orange look and jersey text removed (0.9.3)
 - [ ] More Meshy use: a playable team needs dribble/shoot/dunk/pass animations retargeted onto the Meshy rig before it can replace sprite players

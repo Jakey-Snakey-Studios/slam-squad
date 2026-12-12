@@ -182,6 +182,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #bS{width:var(--b1);height:var(--b1);right:calc(max(14px,env(safe-area-inset-right)) + 8px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 6px);background:radial-gradient(circle at 40% 30%,#ff9a52,#e2400e);font-size:calc(var(--b1) * .19)}
 #bP{width:var(--b2);height:var(--b2);right:calc(max(14px,env(safe-area-inset-right)) + var(--b1) + 20px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px);background:radial-gradient(circle at 40% 30%,#5fb8ff,#1c55d8);font-size:calc(var(--b2) * .2)}
 #bT{width:var(--b2);height:var(--b2);right:calc(max(14px,env(safe-area-inset-right)) + var(--b1) * .45);bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--b1) + 18px);background:radial-gradient(circle at 40% 30%,#6dffb4,#0fa860);font-size:calc(var(--b2) * .2)}
+/* Switch Player (0.9.7): above Pass, left of Turbo, so the four buttons make a 2 x 2 cluster in the corner. Dimmed while you hold the ball */
+#bW{width:calc(var(--b2) * .78);height:calc(var(--b2) * .78);right:calc(max(14px,env(safe-area-inset-right)) + var(--b1) * .45 + var(--b2) + 12px);bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--b2) + 18px);background:radial-gradient(circle at 40% 30%,#8a86ff,#2d2b80);font-size:calc(var(--b2) * .15)}
+#bW.dis{filter:grayscale(.85) brightness(.6)}
 /* panels */
 .panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:2.4vmin 3vmin;min-width:min(520px,88vw);max-width:94vw;max-height:94%;display:flex;flex-direction:column;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .panel h2{margin:0 0 1.4vmin;font-family:'Bungee';font-size:clamp(20px,4.8vmin,38px)}
@@ -370,7 +373,7 @@ body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn
 </div>
 <div id="hint"></div><div id="kmap"></div>
 <button id="pause" aria-label="Pause">❚❚</button>
-<div id="tc"><div id="stkHint"></div><div id="stk"><i></i></div><div class="tbt" id="bT">TURBO</div><div class="tbt" id="bP">PASS</div><div class="tbt" id="bS">SHOOT</div></div>
+<div id="tc"><div id="stkHint"></div><div id="stk"><i></i></div><div class="tbt" id="bT">TURBO</div><div class="tbt" id="bP">PASS</div><div class="tbt" id="bS">SHOOT</div><div class="tbt" id="bW">Switch</div></div>
 
 <div class="scr on" id="load"><div class="logo">SLAM<br>SQUAD</div><div class="sub">2 On 2 Arcade Hoops</div><div class="bar"><i id="lb"></i></div><div class="tip" id="ltip">Lacing Up…</div></div>
 
@@ -389,7 +392,7 @@ body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn
 
 <div class="scr" id="pauseS"><div class="panel"><h2>Timeout</h2><div class="pkm" id="pkm"></div><div class="btns"><button class="btn hot" id="pRes">Resume</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pQuit">Quit Game</button></div></div></div>
 <div class="scr" id="setS"><div class="panel"><h2>Settings</h2><div class="set" id="setG"></div><div class="btns"><button class="btn" id="sMus">Pick Music</button><button class="btn" id="sCred">Credits</button><button class="btn hot" id="sDone">Done</button></div></div></div>
-<div class="scr" id="crS"><div class="panel mpanel"><h2>Credits</h2><p class="mnote">Slam Squad by Jakey Snakey Studios · Version <span class="verN"></span></p><div class="crtx"><h3>What's New In 0.9.6</h3><p>Camera keeps your player in the picture: it frames you and the ball together and pulls back when you're far apart, and a yellow arrow on the screen edge points to you if you're still off screen.</p><p>Control Assist (Settings, on by default): let go of the stick on defence and your player guards the ball handler, sprints back when he's beaten, steals reach a little farther, and control switches to the teammate closer to the ball.</p><p>Xbox controller: A Shoot, B Pass / Steal, X Shove / Elbows, Y Switch Player, bumpers or triggers Turbo, rumble on dunks and hits. Keyboard: WASD or Arrows, J / Z Shoot, K / X Pass, L / C Shove, I / V Switch, Shift / Space Turbo. The Timeout menu shows the full map.</p><p>Easier Pro level and NBA Jam-style catch-up all game long. Smoother player turns and run-to-stand changes.</p><h3>0.9.5</h3><p>Wider camera: you see much more of the court, side to side and end to end, and the camera leads toward the rim you're attacking so the hoop stays in view.</p><h3>0.9.4</h3><p>Records And Trophies: 26 trophies that pay Skill Points to your Career team, and lifetime records with play time (title screen, Trophies). New bests and trophies show after every game.</p><p>Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines are made up for this game.</p><h3>Art</h3><p>Player bodies and textures: Quaternius, Universal Base Characters (CC0)</p><p>Player animations: Quaternius, Universal Animation Library (CC0)</p><p>Rendering: three.js (MIT). Heads, hair, uniforms and poses made for this game.</p><p>Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans</p><p>Court wood: ambientCG WoodFloor064 (CC0)</p><p>3D arena (court, hoops, stands, ad boards) built in three.js for this game</p><p>Basketball rendered in Blender for this game</p><p>Bench players: made for this game with Meshy (3D models, rigging and animation), team colours applied in the game</p><h3>Music (CC BY, via ccMixter)</h3><p>Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).</p><p>"Danger!" by slumberlords — ccmixter.org/files/slumberlords/14081</p><p>"Summer Trip" by Tigoolio — ccmixter.org/files/Tigoolio/46263</p><p>"Mr. Wozzie" by Robbero — ccmixter.org/files/Robbero/51883</p><p>"Spheres (Hip Hop Instrumental)" by Robbero — ccmixter.org/files/Robbero/43483</p><p>"Elephant in the room" by djlang59 (CC BY 2.5) — ccmixter.org/files/djlang59/70195</p><p>"Fatality" by Tigoolio — ccmixter.org/files/Tigoolio/45377</p><p>"Drive (Original RumbleStep Mix)" by cdk — ccmixter.org/files/cdk/43076</p><p>"slumlord" by lotagblanco (CC BY 2.5) — ccmixter.org/files/lotagblanco/4938</p><p>"Return of the Gucci Ghost" by donnieozone — ccmixter.org/files/donnieozone/56686</p><p>"Parametaphoriquement" by gmz — ccmixter.org/files/gmz/19367</p><h3>Sound Effects (CC0)</h3><p>Recorded sounds collected by Free SFX Download (github.com/mydevspace2/free-sfx-download): BigSoundBank (Joseph Sardin), Kenney and OpenGameArt CC0 packs</p><h3>Fonts (SIL Open Font License)</h3><p>Bungee by David Jonathan Ross</p><p>Saira Semi Condensed by Omnibus-Type</p><p>DSEG7 by keshikan</p><h3>Announcer</h3><p>Marv Swish is voiced with Kokoro text-to-speech (Apache 2.0, voice am_michael). The character and his lines are made up for this game.</p></div><div class="btns"><button class="btn hot" id="crDone">Done</button></div></div></div>
+<div class="scr" id="crS"><div class="panel mpanel"><h2>Credits</h2><p class="mnote">Slam Squad by Jakey Snakey Studios · Version <span class="verN"></span></p><div class="crtx"><h3>What's New In 0.9.7</h3><p>Touch: a new Switch button above Pass hands control to your teammate on defence, like Y on a controller. It works with Control Assist on too, and is dimmed while you have the ball.</p><h3>0.9.6</h3><p>Camera keeps your player in the picture: it frames you and the ball together and pulls back when you're far apart, and a yellow arrow on the screen edge points to you if you're still off screen.</p><p>Control Assist (Settings, on by default): let go of the stick on defence and your player guards the ball handler, sprints back when he's beaten, steals reach a little farther, and control switches to the teammate closer to the ball.</p><p>Xbox controller: A Shoot, B Pass / Steal, X Shove / Elbows, Y Switch Player, bumpers or triggers Turbo, rumble on dunks and hits. Keyboard: WASD or Arrows, J / Z Shoot, K / X Pass, L / C Shove, I / V Switch, Shift / Space Turbo. The Timeout menu shows the full map.</p><p>Easier Pro level and NBA Jam-style catch-up all game long. Smoother player turns and run-to-stand changes.</p><h3>0.9.5</h3><p>Wider camera: you see much more of the court, side to side and end to end, and the camera leads toward the rim you're attacking so the hoop stays in view.</p><h3>0.9.4</h3><p>Records And Trophies: 26 trophies that pay Skill Points to your Career team, and lifetime records with play time (title screen, Trophies). New bests and trophies show after every game.</p><p>Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines are made up for this game.</p><h3>Art</h3><p>Player bodies and textures: Quaternius, Universal Base Characters (CC0)</p><p>Player animations: Quaternius, Universal Animation Library (CC0)</p><p>Rendering: three.js (MIT). Heads, hair, uniforms and poses made for this game.</p><p>Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans</p><p>Court wood: ambientCG WoodFloor064 (CC0)</p><p>3D arena (court, hoops, stands, ad boards) built in three.js for this game</p><p>Basketball rendered in Blender for this game</p><p>Bench players: made for this game with Meshy (3D models, rigging and animation), team colours applied in the game</p><h3>Music (CC BY, via ccMixter)</h3><p>Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).</p><p>"Danger!" by slumberlords — ccmixter.org/files/slumberlords/14081</p><p>"Summer Trip" by Tigoolio — ccmixter.org/files/Tigoolio/46263</p><p>"Mr. Wozzie" by Robbero — ccmixter.org/files/Robbero/51883</p><p>"Spheres (Hip Hop Instrumental)" by Robbero — ccmixter.org/files/Robbero/43483</p><p>"Elephant in the room" by djlang59 (CC BY 2.5) — ccmixter.org/files/djlang59/70195</p><p>"Fatality" by Tigoolio — ccmixter.org/files/Tigoolio/45377</p><p>"Drive (Original RumbleStep Mix)" by cdk — ccmixter.org/files/cdk/43076</p><p>"slumlord" by lotagblanco (CC BY 2.5) — ccmixter.org/files/lotagblanco/4938</p><p>"Return of the Gucci Ghost" by donnieozone — ccmixter.org/files/donnieozone/56686</p><p>"Parametaphoriquement" by gmz — ccmixter.org/files/gmz/19367</p><h3>Sound Effects (CC0)</h3><p>Recorded sounds collected by Free SFX Download (github.com/mydevspace2/free-sfx-download): BigSoundBank (Joseph Sardin), Kenney and OpenGameArt CC0 packs</p><h3>Fonts (SIL Open Font License)</h3><p>Bungee by David Jonathan Ross</p><p>Saira Semi Condensed by Omnibus-Type</p><p>DSEG7 by keshikan</p><h3>Announcer</h3><p>Marv Swish is voiced with Kokoro text-to-speech (Apache 2.0, voice am_michael). The character and his lines are made up for this game.</p></div><div class="btns"><button class="btn hot" id="crDone">Done</button></div></div></div>
 <div class="scr" id="musS"><div class="panel mpanel"><h2>Music</h2><p class="mnote" id="musN"></p><div id="musL"></div><div class="btns"><button class="btn hot" id="mDone">Done</button></div></div></div>
 <div class="scr" id="howS"><div class="panel"><h2>How To Play</h2><div class="how">
   <div><b>Move</b>Drag anywhere on the left side. Keys: WASD or arrows. Controller: left stick.</div>
@@ -738,17 +741,20 @@ function pollInput(){
   }
   if(IN.src!=='touch'){ IN.mx=mx; IN.mz=mz; }
   else { IN.mx=T.mx+mx; IN.mz=T.mz+mz; }
+  // touch Switch: a tap shorter than a frame still counts (latched), and like Y / I / V on defence it hands control to your teammate.
+  // With the ball the button is dimmed and does nothing (Pass is right next to it). It works with Control Assist auto-switch on: switchCtrl holds auto-switch off for 1.2 s after a manual switch
+  if((T.sw||T.swL)&&!(G.ctrl&&G.ball&&G.ball.holder===G.ctrl))sw=true; T.swL=false;
   const S=sh||T.shoot, Pp=ps||T.pass, Tb=tb||T.turbo;
   IN.shootE=S&&!IN.shoot; IN.shootR=!S&&IN.shoot; IN.shoot=S;
   IN.passE=Pp&&!IN.pass; IN.pass=Pp; IN.turboE=Tb&&!IN.turbo; IN.turbo=Tb;
-  IN.shoveE=sv&&!IN.shove; IN.shove=sv; IN.swE=sw&&!IN.sw; IN.sw=sw;
+  IN.shoveE=sv&&!IN.shove; IN.shove=sv; IN.swE=G.mode==='play'&&(IN.swE||(sw&&!IN.sw)); IN.sw=sw; /* a switch press waits for the next game step (on fast screens a frame can pass with no step) */
   const m=Math.hypot(IN.mx,IN.mz); if(m>1){IN.mx/=m;IN.mz/=m}
 }
 // touch
-const T={mx:0,mz:0,shoot:false,pass:false,turbo:false,stick:null,ox:0,oy:0,ids:{}};
+const T={mx:0,mz:0,shoot:false,pass:false,turbo:false,sw:false,swL:false,stick:null,ox:0,oy:0,ids:{}};
 const tc=$('tc'), stk=$('stk'); let BTN=[];
 function measureButtons(){
-  BTN=['bS','bP','bT'].map(id=>{const e=$(id);return {id,e,x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2,r:e.offsetWidth/2+14}});
+  BTN=['bS','bP','bT','bW'].map(id=>{const e=$(id);return {id,e,x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2,r:e.offsetWidth/2+14}});
 }
 function loc(e){return turned?[e.clientY,W-0+0-(e.clientX)+ (window.innerWidth-W)]:[e.clientX,e.clientY]}
 function locXY(e){ if(!turned)return [e.clientX,e.clientY]; return [e.clientY, window.innerWidth-e.clientX]; }
@@ -757,7 +763,8 @@ tc.addEventListener('pointerdown',e=>{
   e.preventDefault(); if(IN.src!=='touch'){IN.src='touch'; updKeymap(true)} unlock();
   if(!BTN.length||BTN[0].r<30)measureButtons(); /* buttons measured while hidden come back as 0 x 0 */
   const [x,y]=locXY(e);
-  for(const b of BTN){ if(Math.hypot(x-b.x,y-b.y)<b.r){ T.ids[e.pointerId]=b.id; pressBtn(b.id,true); try{tc.setPointerCapture(e.pointerId)}catch(_){} return } }
+  { let hit=null,bd=1e9; for(const b of BTN){ const d=Math.hypot(x-b.x,y-b.y)/b.r; if(d<1&&d<bd){bd=d;hit=b} } /* the touch areas overlap a little: the closest button wins */
+    if(hit){ T.ids[e.pointerId]=hit.id; pressBtn(hit.id,true); try{tc.setPointerCapture(e.pointerId)}catch(_){} return } }
   if(x<W*.62&&!T.stick){T.stick=e.pointerId;T.ox=x;T.oy=y;stk.style.left=x+'px';stk.style.top=y+'px';stk.style.display='block';stk.firstChild.style.transform='';T.ids[e.pointerId]='stk';try{tc.setPointerCapture(e.pointerId)}catch(_){}}
 },{passive:false});
 tc.addEventListener('pointermove',e=>{
@@ -771,7 +778,7 @@ tc.addEventListener('pointermove',e=>{
 function endPtr(e){const id=T.ids[e.pointerId]; delete T.ids[e.pointerId];
   if(id==='stk'){T.stick=null;T.mx=T.mz=0;stk.style.display='none'} else if(id)pressBtn(id,false)}
 tc.addEventListener('pointerup',endPtr); tc.addEventListener('pointercancel',endPtr);
-function pressBtn(id,on){ $(id).classList.toggle('dn',on); if(id==='bS')T.shoot=on; if(id==='bP')T.pass=on; if(id==='bT')T.turbo=on; }
+function pressBtn(id,on){ $(id).classList.toggle('dn',on); if(id==='bS')T.shoot=on; if(id==='bP')T.pass=on; if(id==='bT')T.turbo=on; if(id==='bW'){T.sw=on; if(on)T.swL=true} }
 
 // ---------- helpers ----------
 function hd(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
@@ -1213,7 +1220,7 @@ function step(dt){
   // Control Assist: beaten on defence and your teammate is much closer to the ball handler? Take over the closer player
   if(!G.demo&&SET.assist&&G.ctrl&&(G.swT||0)<=0){ const h=holder(), o=mate(G.ctrl); if(h&&h.t===1&&o&&o.st==='run'){ const dm=hd(G.ctrl,h), dO=hd(o,h); if(dm>15&&dO+8<dm)switchCtrl(o) } }
   if(G.swT>0)G.swT-=dt;
-  if(G.tip) tipStep(dt);
+  if(G.tip){ tipStep(dt); IN.swE=false }
   else for(const p of G.P){ if(!G.demo&&p===G.ctrl) human(p,dt); else ai(p,dt) }
   for(const p of G.P) movePlayer(p,dt);
   // separation
@@ -1925,12 +1932,12 @@ function updHUD(){
   $('shc').textContent=Math.max(0,Math.ceil(G.shotClk));
   for(const p of G.P){ const el=$('pi'+p.t+p.i); if(!el)continue; el.querySelector('i').style.width=(p.turbo*100|0)+'%'; el.classList.toggle('fire',p.fire>0); el.querySelector('.fl').textContent=p.fire?'🔥':(p===G.ctrl?'▸':''); }
   // button labels follow the situation
-  const me=G.ctrl, b=G.ball; if(me){ const off=b.holder===me; $('bS').textContent=off?(canDunk(me)?'DUNK':'SHOOT'):'JUMP'; $('bP').textContent=off?'PASS':(holder()&&holder().t===0?'CALL':IN.turbo?'SHOVE':'STEAL') }
+  const me=G.ctrl, b=G.ball; if(me){ const off=b.holder===me; $('bS').textContent=off?(canDunk(me)?'DUNK':'SHOOT'):'JUMP'; $('bP').textContent=off?'PASS':(holder()&&holder().t===0?'CALL':IN.turbo?'SHOVE':'STEAL'); $('bW').classList.toggle('dis',off) }
 }
 
 // ---------- screens ----------
 const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS','troS'];
-const VERSION='0.9.6'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
+const VERSION='0.9.7'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
 function show(id){ for(const s of SCR)$(s).classList.toggle('on',s===id) }
 function hideAll(){ for(const s of SCR)$(s).classList.remove('on') }
 function mkBtn(par,txt,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{sfx('click');fn()};par.appendChild(b);return b}
@@ -2026,7 +2033,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(G.mod
 const GLY={
   key:{move:'<span class="kc">W</span><span class="kc">A</span><span class="kc">S</span><span class="kc">D</span><span class="or">/</span><span class="kc sh">Arrows</span>',shoot:'<span class="kc">J</span><span class="or">/</span><span class="kc">Z</span>',pass:'<span class="kc">K</span><span class="or">/</span><span class="kc">X</span>',shove:'<span class="kc">L</span><span class="or">/</span><span class="kc">C</span>',sw:'<span class="kc">I</span><span class="or">/</span><span class="kc">V</span>',turbo:'<span class="kc sh">Shift</span><span class="or">/</span><span class="kc sh">Space</span>',pause:'<span class="kc sh">Esc</span><span class="or">/</span><span class="kc">P</span>'},
   pad:{move:'<span class="kc sh">Left Stick</span>',shoot:'<span class="kc pa A">A</span>',pass:'<span class="kc pa B">B</span>',shove:'<span class="kc pa X">X</span>',sw:'<span class="kc pa Y">Y</span>',turbo:'<span class="kc sh">RT</span><span class="or">/</span><span class="kc sh">RB</span>',pause:'<span class="kc sh">Menu</span>'},
-  touch:{move:'<span class="kc sh">Drag Left Side</span>',shoot:'<span class="kc tb" style="background:#e2400e">SHOOT</span>',pass:'<span class="kc tb" style="background:#1c55d8">PASS</span>',shove:'<span class="kc tb" style="background:#0fa860">TURBO</span>+<span class="kc tb" style="background:#1c55d8">PASS</span>',sw:'',turbo:'<span class="kc tb" style="background:#0fa860">TURBO</span>',pause:'<span class="kc sh">❚❚</span>'}};
+  touch:{move:'<span class="kc sh">Drag Left Side</span>',shoot:'<span class="kc tb" style="background:#e2400e">SHOOT</span>',pass:'<span class="kc tb" style="background:#1c55d8">PASS</span>',shove:'<span class="kc tb" style="background:#0fa860">TURBO</span>+<span class="kc tb" style="background:#1c55d8">PASS</span>',sw:'<span class="kc tb" style="background:#2d2b80">SWITCH</span>',turbo:'<span class="kc tb" style="background:#0fa860">TURBO</span>',pause:'<span class="kc sh">❚❚</span>'}};
 const g=k=>GLY[IN.src][k];
 const g1=k=>{ const h=g(k), i=h.indexOf('<span class="or">'); return k==='move'&&IN.src==='key'?'<span class="kc sh">WASD</span><span class="or">/</span><span class="kc sh">Arrows</span>':i<0?h:h.slice(0,i) };
 let kmCtx='';
@@ -2040,7 +2047,7 @@ function updKeymap(force){
     `<span>${g1('turbo')} Turbo</span><span>${g1('pause')} Pause</span>`;
 }
 function pauseMap(){ const r=(a,b)=>`<div>${a}<span>${b}</span></div>`;
-  return r(g('move'),'Move')+r(g('shoot'),'Shoot, Dunk, Jump, Block')+r(g('pass'),'Pass, Steal')+r(g('turbo'),'Turbo (Hold), Tap With The Ball For Elbows')+r(g('shove'),IN.src==='touch'?'Shove':'Shove (Defence), Elbows (With The Ball)')+(g('sw')?r(g('sw'),'Switch Player (Passes When You Have The Ball)'):'')+r(g('pause'),'Pause')+
+  return r(g('move'),'Move')+r(g('shoot'),'Shoot, Dunk, Jump, Block')+r(g('pass'),'Pass, Steal')+r(g('turbo'),'Turbo (Hold), Tap With The Ball For Elbows')+r(g('shove'),IN.src==='touch'?'Shove':'Shove (Defence), Elbows (With The Ball)')+(g('sw')?r(g('sw'),IN.src==='touch'?'Switch Player (On Defence)':'Switch Player (Passes When You Have The Ball)'):'')+r(g('pause'),'Pause')+
     (SET.assist?`<div class="asn">Control Assist is on: your player guards the ball handler when you let go, sprints back when beaten and switches to the closer teammate. Settings > Control Assist turns it off.</div>`:'') }
 const HINT={cur:null,t:0,cool:0,moved:0,cnt:{},shown:{},
   reset(){this.cur=null;this.t=0;this.cool=1.5;this.moved=0;this.cnt={};this.shown={};this.hide()},
@@ -2401,7 +2408,9 @@ html.jssc-slam #stk i{border:0!important;background:radial-gradient(circle,trans
 <script>
 // Jakey Snakey Control Kit (Dec 10): Slam Squad's touch buttons: Shoot is a real basketball, Pass and Turbo are court-purple plates with orange trim.
 // The kit only restyles: every button keeps its id, position, size and handlers
-if (window.JSSCTL) JSSCTL.skin({ theme: 'slam', buttons: { '#bS': { pri: 1, label: 'Shoot' }, '#bP': { icon: 'pass', label: 'Pass' }, '#bT': { icon: 'sprint', label: 'Turbo' } } });
+// Switch Player (0.9.7): the kit has no swap icon, so the game adds its own two-arrow glyph (drawn for Slam Squad) before skinning
+if (window.JSSCTL) { JSSCTL.ICONS.swap = JSSCTL.ICONS.swap || 'M48 136h292V72l124 96-124 96v-64H48zM464 312H172v-64L48 344l124 96v-64h292z';
+  JSSCTL.skin({ theme: 'slam', buttons: { '#bS': { pri: 1, label: 'Shoot' }, '#bP': { icon: 'pass', label: 'Pass' }, '#bT': { icon: 'sprint', label: 'Turbo' }, '#bW': { icon: 'swap', label: 'Switch' } } }); }
 </script>
 <script>window.JSS_CFG={slug:'slam-squad',title:'#title.on',orient:'landscape',uiSfx:false}</script>
 <!-- JSS-SHELL v2 (Jakey Snakey Studios, Dec 9 2026). The same block in every studio game; only JSS_CFG changes.

@@ -1,5 +1,15 @@
 # Slam Squad Changelog
 
+## 0.9.7 — 2026-12-12 · Touch Switch Player Button
+- Touch: a new Switch button sits above Pass and left of Turbo, so the four buttons make a 2 x 2 cluster in the corner. On defence it hands control to your teammate, the same as Y on a controller or I / V on the keyboard. Before this, touch players only had Control Assist's auto-switch.
+- It works with Control Assist on as a manual override: after you switch, auto-switch holds off for 1.2 s so it doesn't flip you straight back.
+- With the ball the button is dimmed and does nothing (Pass is right next to it). The Timeout menu's touch map lists it.
+- Same court-purple plate as Pass and Turbo, with a two-arrow swap icon. 59 px on the iPhone, 84 px on the iPad mini and iPad.
+- A quick tap always counts now (Switch on any device): on a fast screen a frame could pass with no game step and drop the press.
+- Where touch areas overlap a little, the closest button takes the tap instead of the first one in the list.
+- Checked at iPhone 844×390, iPad mini 1133×744 and iPad 1180×820: no button overlaps another, quick taps and held taps switch on defence, nothing happens with the ball, keyboard I / V unchanged. No errors.
+- Jacob signed off the real-device pass (Dec 12): "The ipad testing is all good".
+
 ## 0.9.6 — 2026-12-12 · Camera, Control Assist, Controller And Fairer CPU
 From Jacob's Dec 12 playtest.
 - Camera keeps your player in the picture. It used to follow only the ball, so when the other team grabbed it and ran, you were left off screen. Now it frames the ball and your player together and pulls back up to about 30% when you're far apart, then eases back in. If you're still off screen, a yellow arrow on the screen edge points at you with your player's name.
