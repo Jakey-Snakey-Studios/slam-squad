@@ -233,6 +233,27 @@ body.km #hint{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);}
 .pkm div{display:flex;align-items:center;gap:6px}
 .tbt.hl{animation:hl 1s ease-in-out infinite}
 @keyframes hl{0%,100%{box-shadow:0 0 0 0 rgba(255,210,61,.9),0 6px 16px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 10px rgba(255,210,61,0),0 6px 16px rgba(0,0,0,.45)}}
+/* records and trophies */
+#troS{background:rgba(3,4,10,.8)}
+.tpanel{width:min(960px,94vw);max-height:94%}
+.ttabs{display:flex;gap:8px;width:100%;margin-bottom:8px}
+.ttabs button{flex:1;min-height:44px;padding:.4em;border-radius:10px;background:#141731;border:2px solid var(--line);font-weight:700;font-size:clamp(14px,2vmin,18px)}
+.ttabs button.on{border-color:var(--gold);color:var(--gold)}
+.tbody{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:4px}
+.tdot{font-style:normal;display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;background:var(--hot);color:#fff;border-radius:11px;font-size:14px;line-height:22px;text-align:center;vertical-align:2px}
+.tsum{margin:0 0 8px;font-size:14px;text-align:center}.tsum b{color:var(--gold)}.trdy{color:var(--gold)}.mut{opacity:.7;font-weight:600}
+.tlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.trow{display:flex;align-items:center;gap:10px;background:#141731;border:2px solid var(--line);border-radius:12px;padding:6px 10px;min-height:56px}
+.trow.got{opacity:.55}.trow.rdy{border-color:var(--gold);background:#2a2410}
+.tic{flex:0 0 24px;font-size:22px;text-align:center;opacity:.6}.trow.got .tic,.trow.rdy .tic{color:var(--gold);opacity:1}
+.ttx{flex:1;min-width:0;display:flex;flex-direction:column}.ttx b{font-size:15px}.ttx span{font-size:13px;opacity:.8}
+.tpr{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;font-variant-numeric:tabular-nums}.tsp{color:var(--gold);font-weight:700}
+.tpr .btn{white-space:nowrap}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.rrow{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}.rrow b{color:var(--gold)}
+.gyms{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px}.gyms span{font-family:'Bungee';font-size:14px;text-align:center;padding:8px 2px;border-radius:8px;border:2px dashed var(--line);opacity:.55}.gyms span.ok{border-style:solid;opacity:1}
+@media (max-width:700px){.tlist,.recs{grid-template-columns:1fr}}
+body.tab .tpanel{zoom:1.12;width:min(900px,84vw)}
 /* career */
 #carS,#askS{background:rgba(3,4,10,.8)}
 .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin:.4vmin 0}
@@ -352,7 +373,7 @@ body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn
 <div class="scr on" id="load"><div class="logo">SLAM<br>SQUAD</div><div class="sub">2 On 2 Arcade Hoops</div><div class="bar"><i id="lb"></i></div><div class="tip" id="ltip">Lacing Up…</div></div>
 
 <div class="scr" id="title"><div class="logo">SLAM<br>SQUAD</div><div class="sub">2 On 2 Arcade Hoops</div><div class="press">Press Start</div>
-  <div class="row"><button class="btn hot" id="goPlay">Quick Game</button><button class="btn hot" id="goCar">Career</button><button class="btn" id="goHow">How To Play</button><button class="btn" id="goSet">Settings</button></div>
+  <div class="row"><button class="btn hot" id="goPlay">Quick Game</button><button class="btn hot" id="goCar">Career</button><button class="btn" id="goTro">Trophies</button><button class="btn" id="goHow">How To Play</button><button class="btn" id="goSet">Settings</button></div>
   <div class="rec" id="rec"></div></div>
 
 <div class="scr" id="sel">
@@ -366,7 +387,7 @@ body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn
 
 <div class="scr" id="pauseS"><div class="panel"><h2>Timeout</h2><div class="pkm" id="pkm"></div><div class="btns"><button class="btn hot" id="pRes">Resume</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pQuit">Quit Game</button></div></div></div>
 <div class="scr" id="setS"><div class="panel"><h2>Settings</h2><div class="set" id="setG"></div><div class="btns"><button class="btn" id="sMus">Pick Music</button><button class="btn" id="sCred">Credits</button><button class="btn hot" id="sDone">Done</button></div></div></div>
-<div class="scr" id="crS"><div class="panel mpanel"><h2>Credits</h2><p class="mnote">Slam Squad by Jakey Snakey Studios · Version <span class="verN"></span></p><div class="crtx"><p>Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines are made up for this game.</p><h3>Art</h3><p>Player bodies and textures: Quaternius, Universal Base Characters (CC0)</p><p>Player animations: Quaternius, Universal Animation Library (CC0)</p><p>Rendering: three.js (MIT). Heads, hair, uniforms and poses made for this game.</p><p>Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans</p><p>Court wood: ambientCG WoodFloor064 (CC0)</p><p>3D arena (court, hoops, stands, ad boards) built in three.js for this game</p><p>Basketball rendered in Blender for this game</p><p>Bench players: made for this game with Meshy (3D models, rigging and animation), team colours applied in the game</p><h3>Music (CC BY, via ccMixter)</h3><p>Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).</p><p>"Danger!" by slumberlords — ccmixter.org/files/slumberlords/14081</p><p>"Summer Trip" by Tigoolio — ccmixter.org/files/Tigoolio/46263</p><p>"Mr. Wozzie" by Robbero — ccmixter.org/files/Robbero/51883</p><p>"Spheres (Hip Hop Instrumental)" by Robbero — ccmixter.org/files/Robbero/43483</p><p>"Elephant in the room" by djlang59 (CC BY 2.5) — ccmixter.org/files/djlang59/70195</p><p>"Fatality" by Tigoolio — ccmixter.org/files/Tigoolio/45377</p><p>"Drive (Original RumbleStep Mix)" by cdk — ccmixter.org/files/cdk/43076</p><p>"slumlord" by lotagblanco (CC BY 2.5) — ccmixter.org/files/lotagblanco/4938</p><p>"Return of the Gucci Ghost" by donnieozone — ccmixter.org/files/donnieozone/56686</p><p>"Parametaphoriquement" by gmz — ccmixter.org/files/gmz/19367</p><h3>Sound Effects (CC0)</h3><p>Recorded sounds collected by Free SFX Download (github.com/mydevspace2/free-sfx-download): BigSoundBank (Joseph Sardin), Kenney and OpenGameArt CC0 packs</p><h3>Fonts (SIL Open Font License)</h3><p>Bungee by David Jonathan Ross</p><p>Saira Semi Condensed by Omnibus-Type</p><p>DSEG7 by keshikan</p><h3>Announcer</h3><p>Marv Swish is voiced with Kokoro text-to-speech (Apache 2.0, voice am_michael). The character and his lines are made up for this game.</p></div><div class="btns"><button class="btn hot" id="crDone">Done</button></div></div></div>
+<div class="scr" id="crS"><div class="panel mpanel"><h2>Credits</h2><p class="mnote">Slam Squad by Jakey Snakey Studios · Version <span class="verN"></span></p><div class="crtx"><h3>What's New In 0.9.4</h3><p>Records And Trophies: 26 trophies that pay Skill Points to your Career team, and lifetime records with play time (title screen, Trophies). New bests and trophies show after every game.</p><p>Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines are made up for this game.</p><h3>Art</h3><p>Player bodies and textures: Quaternius, Universal Base Characters (CC0)</p><p>Player animations: Quaternius, Universal Animation Library (CC0)</p><p>Rendering: three.js (MIT). Heads, hair, uniforms and poses made for this game.</p><p>Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans</p><p>Court wood: ambientCG WoodFloor064 (CC0)</p><p>3D arena (court, hoops, stands, ad boards) built in three.js for this game</p><p>Basketball rendered in Blender for this game</p><p>Bench players: made for this game with Meshy (3D models, rigging and animation), team colours applied in the game</p><h3>Music (CC BY, via ccMixter)</h3><p>Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).</p><p>"Danger!" by slumberlords — ccmixter.org/files/slumberlords/14081</p><p>"Summer Trip" by Tigoolio — ccmixter.org/files/Tigoolio/46263</p><p>"Mr. Wozzie" by Robbero — ccmixter.org/files/Robbero/51883</p><p>"Spheres (Hip Hop Instrumental)" by Robbero — ccmixter.org/files/Robbero/43483</p><p>"Elephant in the room" by djlang59 (CC BY 2.5) — ccmixter.org/files/djlang59/70195</p><p>"Fatality" by Tigoolio — ccmixter.org/files/Tigoolio/45377</p><p>"Drive (Original RumbleStep Mix)" by cdk — ccmixter.org/files/cdk/43076</p><p>"slumlord" by lotagblanco (CC BY 2.5) — ccmixter.org/files/lotagblanco/4938</p><p>"Return of the Gucci Ghost" by donnieozone — ccmixter.org/files/donnieozone/56686</p><p>"Parametaphoriquement" by gmz — ccmixter.org/files/gmz/19367</p><h3>Sound Effects (CC0)</h3><p>Recorded sounds collected by Free SFX Download (github.com/mydevspace2/free-sfx-download): BigSoundBank (Joseph Sardin), Kenney and OpenGameArt CC0 packs</p><h3>Fonts (SIL Open Font License)</h3><p>Bungee by David Jonathan Ross</p><p>Saira Semi Condensed by Omnibus-Type</p><p>DSEG7 by keshikan</p><h3>Announcer</h3><p>Marv Swish is voiced with Kokoro text-to-speech (Apache 2.0, voice am_michael). The character and his lines are made up for this game.</p></div><div class="btns"><button class="btn hot" id="crDone">Done</button></div></div></div>
 <div class="scr" id="musS"><div class="panel mpanel"><h2>Music</h2><p class="mnote" id="musN"></p><div id="musL"></div><div class="btns"><button class="btn hot" id="mDone">Done</button></div></div></div>
 <div class="scr" id="howS"><div class="panel"><h2>How To Play</h2><div class="how">
   <div><b>Move</b>Drag anywhere on the left side. Keys: WASD or arrows. Controller: left stick.</div>
@@ -381,6 +402,7 @@ body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn
 <div class="scr" id="bldS"><div class="top" style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1100px;margin-bottom:8px"><h2 id="bldT" style="margin:0;font-family:'Bungee';font-weight:400;font-size:clamp(18px,3.6vmin,28px)">Build Your Team</h2><div id="bldSub" style="font-weight:600;opacity:.75"></div></div>
 <div class="bwrap"><div class="bprev" id="bPrev"><div class="busy" id="bBusy">Fitting Uniforms…</div><span class="drag">Drag To Turn</span></div><div class="bform"><div class="btabs" id="bTabs"></div><div class="bbody" id="bBody"></div><div class="bfoot"><span class="msg" id="bMsg"></span><button class="btn sm" id="bCancel">Cancel</button><button class="btn hot sm" id="bSave">Save Team</button></div></div></div></div>
 <div class="scr" id="carS"><div class="panel"><h2 id="carT">Career</h2><div id="carB" style="width:100%"></div><div class="btns" id="carBtns"></div></div></div>
+<div class="scr" id="troS"><div class="panel tpanel"><h2>Records And Trophies</h2><div class="ttabs" id="troTabs"></div><div class="tbody" id="troB"></div><div class="btns"><button class="btn hot" id="troDone">Done</button></div></div></div>
 <div class="scr" id="askS"><div class="panel"><h2>Keep Showing Control Hints?</h2><div style="opacity:.8;margin-bottom:1vmin;text-align:center">Hints pop up during play when a move is available. You can change this any time in Settings.</div><div class="btns"><button class="btn hot" id="askY">Yes, Keep Them</button><button class="btn" id="askN">No, I've Got It</button></div></div></div>
 <div class="scr" id="breakS"><div class="panel"><h2 id="bkT">End Of 1st</h2><div class="big" id="bkS"></div><table class="box" id="bkB"></table><div class="btns" id="bkBtns"></div></div></div>
 </div>
@@ -619,7 +641,7 @@ function mkPlayer(t,i,d){
 }
 function newBall(){return {x:47,y:4,z:25,vx:0,vy:0,vz:0,st:'loose',holder:null,from:null,to:null,t:0,T:0,sx:0,sy:0,sz:0,tx:0,ty:0,tz:0,make:false,pts:2,shooter:null,noGrab:0,spin:0,fire:false,miss:null,oop:false,dribT:0,pr:[]}}
 function setupGame(demo){
-  G.demo=demo; G.q=1; G.ot=false; G.score=[0,0]; G.clock=SET.len; G.shotClk=24; G.hype=0;
+  G.demo=demo; G.gs={oop:0,fire:0}; G.q=1; G.ot=false; G.score=[0,0]; G.clock=SET.len; G.shotClk=24; G.hype=0;
   if(G.career&&CAR)TEAMS[8]=myTeamObj();
   const ts=demo?[ (Math.random()*8)|0, 0]:G.career?[8,CAR.opp[Math.min(CAR.idx,8)]]:[SET.t0,G.cpuPick];
   G.diff=G.career?Math.min(2,CAR_DIFF[Math.min(CAR.idx,8)]+(CAR.season>1?1:0)):SET.diff;
@@ -869,7 +891,7 @@ function dunkHand(p){ // world pos of ball during dunk
 function finishDunk(p){
   const b=G.ball, a=atk(p.t), dk=p.dk;
   const tm=p.t; G.score[tm]+=2; p.stats.pts+=2; p.stats.fgm++; p.stats.dnk++;
-  if(dk.oop){const m=mate(p); p.stats.fga++;}
+  if(dk.oop){const m=mate(p); p.stats.fga++; if(G.gs&&tm===0)G.gs.oop++}
   b.st='drop'; b.holder=null; b.x=a.x; b.y=RIM-.2; b.z=25; b.vx=0;b.vz=0;b.vy=-14; b.from=p;
   const sh=dk.d>14&&p.wt&&Math.random()<.07&&G.glassT[tm]<=0;
   G.freeze=SET.shake&&!SET.calm?.09:0; trauma(.55+dk.d*.015); cam.kick=.06;
@@ -892,7 +914,7 @@ function scored(p,pts,dunk){
   p.streak++;
   if(p.fire){ p.fire--; if(p.fire===0&&!G.demo)callout('COOLED OFF','','b') }
   else if(p.streak===2&&!G.demo){ setTimeout(()=>callout('HEATING UP',p.d.n,'g',true),dunk?900:500) }
-  else if(p.streak===3){ p.fire=4; p.turbo=1; sfx('fire',1); setTimeout(()=>sfx('horn',.6),300); setTimeout(()=>callout('RED HOT!',p.d.n+' Is On Fire','g','red hot!'),dunk?1000:600); }
+  else if(p.streak===3){ p.fire=4; p.turbo=1; if(G.gs&&p.t===0)G.gs.fire++; sfx('fire',1); setTimeout(()=>sfx('horn',.6),300); setTimeout(()=>callout('RED HOT!',p.d.n+' Is On Fire','g','red hot!'),dunk?1000:600); }
   G.dead=(dunk?1.15:.9)+(G.lateT>0?.5:0); G.deadFn=()=>{ // inbound to other team
     const a=atk(t); const op=team(1-t); const h=op.reduce((x,c)=>Math.hypot(c.x-a.x,c.z-25)<Math.hypot(x.x-a.x,x.z-25)?c:x);
     h.st=h.st==='down'?'down':'run';
@@ -1310,13 +1332,15 @@ function endQuarter(){
   if(q>4&&!tie) $('bkT').textContent='Final (OT)';
   $('bkS').innerHTML=`<span style="color:${G.teams[0].c1}">${G.teams[0].ab}</span> ${G.score[0]} <span style="opacity:.4">–</span> ${G.score[1]} <span style="color:${G.teams[1].c1}">${G.teams[1].ab}</span>`;
   $('bkB').innerHTML='<tr><th>Player</th><th>PTS</th><th>FG</th><th>3PT</th><th>DNK</th><th>REB</th><th>STL</th><th>BLK</th><th>SHV</th></tr>'+G.P.map(p=>{const s=p.stats;return `<tr><td><span style="color:${G.teams[p.t].c1==='#14245a'?'#5fb8ff':G.teams[p.t].c1}">■</span> ${p.d.n}</td><td>${s.pts}</td><td>${s.fgm}/${s.fga}</td><td>${s.tpm}/${s.tpa}</td><td>${s.dnk}</td><td>${s.reb}</td><td>${s.stl}</td><td>${s.blk}</td><td>${s.shv}</td></tr>`}).join('');
-  const bb=$('bkBtns'); bb.innerHTML='';
+  const bb=$('bkBtns'); bb.innerHTML=''; rmXp();
   if(final){
     const win=G.score[0]>G.score[1]; if(win)REC.w++;else REC.l++; try{localStorage.setItem('rr_rec',JSON.stringify(REC))}catch(e){}
     if(G.hintsOn){SET.hintGames++;saveSet()}
-    if(G.career){ careerResult(win); return }
+    const recL=recordGame(win);
+    if(G.career){ careerResult(win,recL); return }
     $('bkT').textContent=(win?'You Win! ':'You Lose. ')+$('bkT').textContent;
     say(win?'what a win!':'tough loss');
+    showRecLines(recL.concat(trophyLines())); saveStat();
     mkBtn(bb,'Rematch','hot',()=>{hideAll();startGame()}); mkBtn(bb,'New Teams','',()=>{hideAll();openSel()}); mkBtn(bb,'Menu','',()=>toTitle());
   } else {
     mkBtn(bb,q>=4?'Start Overtime':'Next Quarter','hot',()=>{ hideAll(); G.q++; if(G.q>4)G.clock=60;else G.clock=SET.len; G.mode='play'; startQuarter(G.q%2===1?0:1); showHUD(true); applyVol() });
@@ -1639,7 +1663,17 @@ function drawHead(lk,skin,mouth,T){
   // jaw
   cx.beginPath(); cx.ellipse(.35,hy+.55,.72,.55,0,0,7); cx.fill();
   // beard
-  if(lk.beard){cx.fillStyle=hc;cx.globalAlpha=.85;cx.beginPath();cx.ellipse(.4,hy+.72,.66,.4,0,0,Math.PI);cx.fill();cx.beginPath();cx.ellipse(-.15,hy+.3,.2,.45,0,0,7);cx.fill();cx.globalAlpha=1}
+  // beard (flat fallback): a short boxed beard that follows the jaw like the rendered sprites: sideburn in front of the ear,
+  // cheek line sloping to the mouth corner, moustache over the top lip, lips left clear, darker under the chin
+  if(lk.beard){ const h6=hc.length===4?'#'+hc[1]+hc[1]+hc[2]+hc[2]+hc[3]+hc[3]:hc, n=parseInt(h6.slice(1),16), lum=((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)/255;
+    const bc=shadeHex(h6,lum>.55?.72:.95);
+    cx.save(); cx.fillStyle=bc; cx.globalAlpha=.8;
+    cx.beginPath(); cx.moveTo(-.02,hy-.3); cx.lineTo(.14,hy-.3); cx.quadraticCurveTo(.16,hy+.12,.5,hy+.44);
+    cx.lineTo(.52,hy+.76); cx.lineTo(.98,hy+.74); cx.quadraticCurveTo(1.1,hy+.86,.96,hy+1.04);
+    cx.quadraticCurveTo(.4,hy+1.24,-.12,hy+.82); cx.quadraticCurveTo(-.16,hy+.24,-.04,hy-.34); cx.closePath(); cx.fill();
+    cx.clip(); cx.globalAlpha=.35; cx.fillStyle='#000'; cx.beginPath(); cx.ellipse(.32,hy+1.12,.75,.24,0,0,7); cx.fill(); cx.restore();
+    cx.save(); cx.fillStyle=bc; cx.globalAlpha=.88; cx.beginPath(); cx.moveTo(.52,hy+.45); cx.quadraticCurveTo(.8,hy+.36,1.07,hy+.44);
+    cx.lineTo(1.04,hy+.52); cx.quadraticCurveTo(.8,hy+.47,.54,hy+.55); cx.closePath(); cx.fill(); cx.restore() }
   // eyes
   const ey=hy-.12;
   for(const [ex,s] of [[.45,1],[.95,.8]]){ cx.fillStyle='#fff'; cx.beginPath(); cx.ellipse(ex,ey,.17*s,.21,0,0,7); cx.fill(); cx.fillStyle='#1a1410'; cx.beginPath(); cx.arc(ex+.06*s,ey+.02,.1*s,0,7); cx.fill(); cx.fillStyle='#fff'; cx.beginPath(); cx.arc(ex+.09*s,ey-.04,.035,0,7); cx.fill() }
@@ -1827,13 +1861,13 @@ function updHUD(){
 }
 
 // ---------- screens ----------
-const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS'];
-const VERSION='0.9.3'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
+const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS','troS'];
+const VERSION='0.9.4'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
 function show(id){ for(const s of SCR)$(s).classList.toggle('on',s===id) }
 function hideAll(){ for(const s of SCR)$(s).classList.remove('on') }
 function mkBtn(par,txt,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{sfx('click');fn()};par.appendChild(b);return b}
 function showHUD(on){ $('hud').classList.toggle('on',on); $('pause').classList.toggle('on',on); showTouch() }
-function toTitle(){ G.mode='title'; hideAll(); show('title'); showHUD(false); setupGame(true); applyVol(); $('rec').textContent=REC.w+REC.l?`Record: ${REC.w} Wins, ${REC.l} Losses`:'' }
+function toTitle(){ G.mode='title'; hideAll(); show('title'); showHUD(false); setupGame(true); applyVol(); $('rec').textContent=REC.w+REC.l?`Record: ${REC.w} Win${REC.w===1?"":"s"}, ${REC.l} Loss${REC.l===1?"":"es"}`:''; saveStat(); trophyChip() }
 function openSel(){ G.mode='sel'; show('sel'); renderSel(); }
 
 // arcade matchup screen before tip-off (team ratings, faces, the big VS)
@@ -1851,6 +1885,7 @@ function vsScreen(ids){
 }
 async function startGame(skipAsk){
   if(!skipAsk&&SET.hints&&SET.hintGames>=1){ G.pendingStart=true; show('askS'); return }
+  if(G.career&&CAR)TEAMS[8]=myTeamObj(); // your Career team must exist before the matchup screen (it was only made in setupGame, so a fresh load hung on Lacing Up)
   if(!G.career){ G.cpuPick=SET.t1>=0?SET.t1:(()=>{let v;do{v=(Math.random()*8)|0}while(v===SET.t0);return v})() }
   G.mode='loading'; hideAll(); $('load').classList.add('on'); $('ltip').textContent='Lacing Up…';
   const want=G.career?[8,CAR.opp[Math.min(CAR.idx,8)]]:[SET.t0,G.cpuPick]; await ensureSprites(want.flatMap(t=>['p'+t+'0','p'+t+'1'])); $('load').classList.remove('on'); await vsScreen(want);
@@ -1984,7 +2019,8 @@ function defaultTeam(){ return {city:'Vaughan',name:'Ballers',ab:'BAL',c1:'#d726
   pl:[mkCP('Player One',7,'slash',{s:3,h:'fade',hc:'#111111',beard:0,band:1}),mkCP('Player Two',23,'big',{s:1,h:'buzz',hc:'#2b1a10',beard:1,band:0})]} }
 function mkCP(n,num,arch,lk){ return Object.assign({n,num,arch,xp:0,sp:0,lvl:1,lk,st:{g:0,pts:0,dnk:0,reb:0,stl:0,blk:0,hi:0}},ARCH[arch][1]) }
 function newCareer(team){ const opp=[...Array(8).keys()].sort((a,b)=>teamPow(a)-teamPow(b)); opp.push(opp[7-((Math.random()*2)|0)]);
-  CAR={v:3,team,opp,idx:0,w:0,l:0,champs:0,season:1,rev:Date.now()}; saveCar() }
+  CAR={v:3,team,opp,idx:0,w:0,l:0,champs:0,season:1,rev:Date.now()};
+  if(typeof STAT!=='undefined'&&STAT&&STAT.bank){ team.pl.forEach(p=>p.sp+=STAT.bank); STAT.bank=0; saveStat() } saveCar() }
 function myTeamObj(){ const T=CAR.team;
   return {city:T.city,name:T.name,ab:T.ab,c1:T.c1,c2:T.c2==='#f2f2f2'?'#1a1a1a':T.c2,c3:T.c2,shoe:T.shoe,band:T.band,custom:true,
     pl:T.pl.map(p=>({n:p.n,k:ARCH[p.arch][0],num:p.num,spd:p.spd,thr:p.thr,dnk:p.dnk,def:p.def,lk:{s:p.lk.s,h:p.lk.h,hc:p.lk.hc,beard:p.lk.beard,band:p.lk.band?T.band:null}}))} }
@@ -2091,24 +2127,111 @@ function openLocker(){
   mkBtn(btns,'Back To Career','hot',()=>openCareer());
   show('carS');
 }
-function careerResult(win){
+function careerResult(win,recL){
   const bb=$('bkBtns'); bb.innerHTML=''; const T=CAR.team; const lines=[];
   team(0).forEach((gp,i)=>{ const p=T.pl[i], s=gp.stats; if(!p)return;
     const xp=40+(win?40:0)+s.pts*2+(s.dnk+s.stl+s.blk)*4; const before=Math.floor(p.xp/100); p.xp+=xp; const ups=Math.floor(p.xp/100)-before; p.sp+=ups; p.lvl+=ups;
     p.st.g++; p.st.pts+=s.pts; p.st.dnk+=s.dnk; p.st.reb+=s.reb; p.st.stl+=s.stl; p.st.blk+=s.blk; p.st.hi=Math.max(p.st.hi,s.pts);
     lines.push(`${esc(p.n)} +${xp} XP${ups?` · <b style="color:var(--gold)">Level Up! +${ups} Skill Point${ups>1?'s':''}</b>`:''}`) });
   const wasW=CAR.w;
-  if(win){ CAR.w++; const was=CAR.idx; CAR.idx++; if(was===8){CAR.champs++; $('bkT').textContent='🏆 Champions! '+$('bkT').textContent.replace('You Win! ',''); say('champions!'); sfx('horn',.8)} } else CAR.l++;
+  if(win){ CAR.w++; const was=CAR.idx; CAR.idx++; if(was===8){CAR.champs++; STAT.champs=(STAT.champs||0)+1; $('bkT').textContent='🏆 Champions! '+$('bkT').textContent.replace('You Win! ',''); say('champions!'); sfx('horn',.8)} } else CAR.l++;
   const newC=PAL.filter(([c,n])=>n!=='champ'&&n>wasW&&n<=CAR.w).length+(win&&CAR.idx===9?1:0);
   if(newC)lines.push(`<b style="color:var(--gold)">New colour${newC>1?'s':''} unlocked in the Locker Room</b>`);
-  saveCar();
-  $('bkB').insertAdjacentHTML('afterend',`<div id="xpL" style="margin-top:1vmin;text-align:center;font-weight:700;line-height:1.5">${lines.join('<br>')}</div>`);
+  saveCar(); recL=(recL||[]).concat(trophyLines()); saveStat();
+  $('bkB').insertAdjacentHTML('afterend',`<div id="xpL" style="margin-top:1vmin;text-align:center;font-weight:700;line-height:1.5">${lines.concat(recL||[]).join('<br>')}</div>`);
   if(win) mkBtn(bb,CAR.idx>=9?'Back To Career':'Next Game','hot',()=>{rmXp();openCareer()});
   else { mkBtn(bb,'Try Again','hot',()=>{rmXp();hideAll();G.career=true;startGame()}); mkBtn(bb,'Career','',()=>{rmXp();openCareer()}) }
   mkBtn(bb,'Locker Room','',()=>{rmXp();openLocker()});
   show('breakS');
 }
 const rmXp=()=>{const e=$('xpL'); if(e)e.remove()};
+
+// ---------- records and trophies (the Scrap Dome / Wreck Rally system, built on Slam Squad's own stats) ----------
+// Title > Trophies opens two tabs: Trophies (goals you reach just by playing, each pays Skill Points to your Career
+// team once you claim it) and Records (lifetime stats and play time). Every finished game, Quick or Career, counts.
+let STAT=null; try{ STAT=JSON.parse(localStorage.getItem('ss_stats')||'null') }catch(e){}
+if(!STAT||typeof STAT!=='object')STAT={g:REC.w+REC.l,w:REC.w,l:REC.l};
+STAT=Object.assign({g:0,w:0,l:0,pts:0,dnk:0,tpm:0,oop:0,stl:0,blk:0,shv:0,reb:0,fire:0,hiTeam:0,hiPl:0,hiPlN:'',marg:0,stk:0,bstk:0,pt:0,beat:[],leg:0,champs:0,troph:[],ann:[],bank:0},STAT);
+const saveStat=()=>{try{localStorage.setItem('ss_stats',JSON.stringify(STAT))}catch(e){}};
+const hm=sec=>{sec=Math.round(sec||0); const h=Math.floor(sec/3600), m=Math.floor(sec/60)%60; return h?h+'h '+m+'m':m+'m'};
+const n2=(v,n)=>Math.min(Math.floor(v||0),n).toLocaleString('en-CA')+' / '+n.toLocaleString('en-CA');
+const topLvl=()=>CAR&&CAR.team?Math.max(...CAR.team.pl.map(p=>p.lvl||1)):0;
+// [id, name, goal, done(), Skill Points, progress()]
+const TROPH=[
+ ['w1','First Bucket','Win a game.',()=>STAT.w>=1,1,()=>n2(STAT.w,1)],
+ ['w10','Regular','Win 10 games.',()=>STAT.w>=10,2,()=>n2(STAT.w,10)],
+ ['w50','Veteran','Win 50 games.',()=>STAT.w>=50,3,()=>n2(STAT.w,50)],
+ ['g25','Gym Rat','Play 25 games.',()=>STAT.g>=25,2,()=>n2(STAT.g,25)],
+ ['p500','Buckets','Score 500 points.',()=>STAT.pts>=500,1,()=>n2(STAT.pts,500)],
+ ['p3k','Bucket Getter','Score 3,000 points.',()=>STAT.pts>=3000,3,()=>n2(STAT.pts,3000)],
+ ['d50','Slam Happy','Throw down 50 dunks.',()=>STAT.dnk>=50,1,()=>n2(STAT.dnk,50)],
+ ['d300','Rim Wrecker','Throw down 300 dunks.',()=>STAT.dnk>=300,3,()=>n2(STAT.dnk,300)],
+ ['t25','Range Finder','Hit 25 threes.',()=>STAT.tpm>=25,1,()=>n2(STAT.tpm,25)],
+ ['t150','Downtown','Hit 150 threes.',()=>STAT.tpm>=150,2,()=>n2(STAT.tpm,150)],
+ ['o5','Up And Over','Finish 5 alley-oops.',()=>STAT.oop>=5,1,()=>n2(STAT.oop,5)],
+ ['o50','Sky Mail','Finish 50 alley-oops.',()=>STAT.oop>=50,2,()=>n2(STAT.oop,50)],
+ ['f1','Red Hot','Catch fire.',()=>STAT.fire>=1,1,()=>n2(STAT.fire,1)],
+ ['f25','Bonfire','Catch fire 25 times.',()=>STAT.fire>=25,2,()=>n2(STAT.fire,25)],
+ ['s50','Pickpocket','Make 50 steals.',()=>STAT.stl>=50,1,()=>n2(STAT.stl,50)],
+ ['b25','Swat Team','Block 25 shots.',()=>STAT.blk>=25,1,()=>n2(STAT.blk,25)],
+ ['h50','No Flags','Shove 50 players.',()=>STAT.shv>=50,1,()=>n2(STAT.shv,50)],
+ ['m15','Blowout','Win a game by 15 or more.',()=>STAT.marg>=15,2,()=>n2(Math.max(0,STAT.marg),15)],
+ ['pl25','Takeover','Score 25 with one player in a game.',()=>STAT.hiPl>=25,2,()=>n2(STAT.hiPl,25)],
+ ['k5','Streaking','Win 5 games in a row.',()=>STAT.bstk>=5,2,()=>n2(STAT.bstk,5)],
+ ['all8','Every Gym','Beat all 8 teams.',()=>STAT.beat.length>=8,3,()=>n2(STAT.beat.length,8)],
+ ['leg','Legend Slayer','Win a game on Legend.',()=>STAT.leg>=1,2,()=>n2(STAT.leg,1)],
+ ['lv5','Franchise Player','Get a Career player to Level 5.',()=>topLvl()>=5,2,()=>n2(topLvl(),5)],
+ ['c1','Champions','Win a Career championship.',()=>STAT.champs>=1,3,()=>n2(STAT.champs,1)],
+ ['c3','Dynasty','Win 3 Career championships.',()=>STAT.champs>=3,3,()=>n2(STAT.champs,3)],
+ ['hr','Time Well Wasted','Play for 5 hours.',()=>STAT.pt>=18000,3,()=>hm(Math.min(STAT.pt,18000))+' / 5h']];
+const trReady=()=>TROPH.filter(t=>!STAT.troph.includes(t[0])&&t[3]()).length;
+function recordGame(win){ // add a finished game to the lifetime records; returns the new-best lines for the results screen
+  const me=team(0), pts=G.score[0], marg=G.score[0]-G.score[1], L=[];
+  const sum=k=>me.reduce((a,p)=>a+(p.stats[k]||0),0);
+  STAT.g++; if(win){STAT.w++;STAT.stk++;STAT.bstk=Math.max(STAT.bstk,STAT.stk)}else{STAT.l++;STAT.stk=0}
+  for(const k of ['pts','dnk','tpm','stl','blk','shv','reb'])STAT[k]+=sum(k);
+  STAT.oop+=G.gs?G.gs.oop:0; STAT.fire+=G.gs?G.gs.fire:0;
+  if(win){ const o=G.teams[1]._i; if(o<8&&!STAT.beat.includes(o))STAT.beat.push(o); if(G.diff>=2)STAT.leg++ }
+  if(STAT.g>1&&pts>STAT.hiTeam)L.push(`New Best: ${pts} Points In A Game`); STAT.hiTeam=Math.max(STAT.hiTeam,pts);
+  const top=me.reduce((a,p)=>p.stats.pts>a.stats.pts?p:a);
+  if(top.stats.pts>STAT.hiPl){ if(STAT.g>1)L.push(`New Best: ${esc(top.d.n)} Scores ${top.stats.pts}`); STAT.hiPl=top.stats.pts; STAT.hiPlN=top.d.n }
+  if(win&&marg>STAT.marg){ if(STAT.g>1&&STAT.marg>0)L.push(`New Best: Won By ${marg}`); STAT.marg=marg }
+  if(win&&STAT.stk>=3)L.push(`${STAT.stk} Wins In A Row`);
+  saveStat(); return L.map(t=>`<span style="color:var(--gold)">${t}</span>`)
+}
+function trophyLines(){ // trophies that just became ready: told once on the results screen
+  const L=[]; for(const t of TROPH){ if(!STAT.troph.includes(t[0])&&!STAT.ann.includes(t[0])&&t[3]()){ STAT.ann.push(t[0]); L.push(`🏆 Trophy: ${t[1]}`) } }
+  if(L.length){ setTimeout(()=>sfx('coin'),500); return [L.length>2?`🏆 ${L.length} Trophies To Claim`:L.join(' · ')] }
+  const next=TROPH.filter(t=>!t[3]()).map(t=>{const m=String(t[5]()).match(/([\d,]+) \/ ([\d,]+)/); return m?[t,+m[1].replace(/,/g,'')/+m[2].replace(/,/g,'')]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1])[0];
+  return next?[`<span style="opacity:.8">Next Trophy: ${next[0][1]} · ${next[0][5]()}</span>`]:[]
+}
+function showRecLines(L){ rmXp(); if(L.length)$('bkB').insertAdjacentHTML('afterend',`<div id="xpL" style="margin-top:1vmin;text-align:center;font-weight:700;line-height:1.5">${L.join('<br>')}</div>`) }
+function giveSP(n){ if(CAR&&CAR.team){ CAR.team.pl.forEach(p=>p.sp+=n); saveCar() } else STAT.bank+=n }
+function trophyChip(){ const n=trReady(); $('goTro').innerHTML='Trophies'+(n?` <em class="tdot">${n}</em>`:'') }
+let rtab='tro';
+function recordsHTML(){
+  const wr=STAT.g?Math.round(STAT.w/STAT.g*100):0;
+  const R1=[['Play Time',hm(STAT.pt)],['Games',STAT.g],['Wins',STAT.w+' ('+wr+'%)'],['Best Win Streak',STAT.bstk],['Points',STAT.pts.toLocaleString('en-CA')],['Dunks',STAT.dnk],['Threes',STAT.tpm],['Alley-Oops',STAT.oop]];
+  const R2=[['Steals',STAT.stl],['Blocks',STAT.blk],['Shoves',STAT.shv],['Times On Fire',STAT.fire],['Most Points In A Game',STAT.hiTeam],['Best Player Game',STAT.hiPl?STAT.hiPl+' · '+esc(STAT.hiPlN):'–'],['Biggest Win',STAT.marg>0?'+'+STAT.marg:'–'],['Teams Beaten',STAT.beat.length+' / 8'],['Championships',STAT.champs],['Trophies',STAT.troph.length+' / '+TROPH.length]];
+  const col=r=>r.map(q=>`<div class="rrow"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('');
+  const gyms=`<div class="gyms">`+[...Array(8).keys()].map(i=>{const T=TEAMS[i], ok=STAT.beat.includes(i); return `<span class="${ok?'ok':''}" style="${ok?`background:${T.c1};color:${pickTextCol(T.c1)}`:''}">${ok?'✓ ':''}${T.ab}</span>`}).join('')+`</div>`;
+  return `<p class="tsum">Beat Every Team</p>${gyms}<div class="recs"><div class="rcol">${col(R1)}</div><div class="rcol">${col(R2)}</div></div>` }
+function trophyHTML(){
+  const got=STAT.troph, ord=[...TROPH].sort((a,b)=>{const r=t=>got.includes(t[0])?2:t[3]()?0:1; return r(a)-r(b)});
+  const sp=n=>`+${n} Skill Point${n>1?'s':''}`;
+  const rows=ord.map(t=>{const has=got.includes(t[0]), rdy=!has&&t[3]();
+    return `<div class="trow${has?' got':rdy?' rdy':''}"><div class="tic">${has?'★':rdy?'!':'☆'}</div><div class="ttx"><b>${t[1]}</b><span>${t[2]}</span></div><div class="tpr">${has?'<span class="mut">Claimed</span>':rdy?`<button class="btn sm" data-tr="${t[0]}">Claim ${sp(t[4])}</button>`:`<span class="mut">${t[5]()}</span><span class="tsp">${sp(t[4])}</span>`}</div></div>`}).join('');
+  const nr=trReady();
+  return `<p class="tsum"><b>${got.length} / ${TROPH.length}</b> Claimed${nr?` · <b class="trdy">${nr} Ready To Claim</b>`:''} · <span class="mut">${CAR?'Skill Points go to both Career players':'Skill Points wait for your Career team'}${STAT.bank&&!CAR?' ('+STAT.bank+' Saved)':''}</span></p><div class="tlist">${rows}</div>` }
+function openTrophies(keep){
+  const n=trReady(), B=$('troB'), top=keep?B.scrollTop:0;
+  $('troTabs').innerHTML=[['tro','Trophies'+(n?` <em class="tdot">${n}</em>`:'')],['rec','Records']].map(q=>`<button data-rtab="${q[0]}" class="${rtab===q[0]?'on':''}">${q[1]}</button>`).join('');
+  B.innerHTML=rtab==='rec'?recordsHTML():trophyHTML(); B.scrollTop=top; show('troS') }
+$('troTabs').addEventListener('click',e=>{const t=e.target.closest('[data-rtab]'); if(!t)return; sfx('click'); rtab=t.dataset.rtab; openTrophies()});
+$('troB').addEventListener('click',e=>{const b=e.target.closest('[data-tr]'); if(!b)return; const T=TROPH.find(x=>x[0]===b.dataset.tr);
+  if(!T||STAT.troph.includes(T[0])||!T[3]())return; STAT.troph.push(T[0]); giveSP(T[4]); saveStat(); sfx('coin'); APP_NATIVE.haptic(); openTrophies(true); trophyChip() });
+$('goTro').onclick=()=>{sfx('click'); rtab=trReady()?'tro':rtab; openTrophies()};
+$('troDone').onclick=()=>{sfx('click'); toTitle()};
 
 // ---------- main loop ----------
 let last=0, acc=0, ftimes=[];
@@ -2128,6 +2251,7 @@ function frameBody(dt){
   }
   if(G.mode==='sel'||G.mode==='pause'||G.mode==='break'||G.mode==='setS'){ if(G.mode!=='sel'&&(G.tick|0)%1){} }
   render();
+  if(G.mode==='play'&&!G.demo)STAT.pt=(STAT.pt||0)+dt;
   if(G.mode==='play'){ hudT+=dt; if(hudT>.1){hudT=0;updHUD()} HINT.tick(dt) } else { HINT.hide(); if($('kmap').classList.contains('on'))updKeymap(true) }
   if(G.hype&&AC&&crowdBus&&G.mode==='play'&&SET.sound){ crowdBus.gain.setTargetAtTime(.22+.3*G.hype,AC.currentTime,.4) }
 }

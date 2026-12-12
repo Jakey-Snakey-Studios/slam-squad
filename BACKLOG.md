@@ -28,4 +28,11 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [ ] More Meshy use: a playable team needs dribble/shoot/dunk/pass animations retargeted onto the Meshy rig before it can replace sprite players
 
 ## P3: Polish
-- [ ] Records and trophies like Scrap Dome and Wreck Rally
+- [x] Records and trophies like Scrap Dome and Wreck Rally (0.9.4)
+- [x] Flat fallback player beard follows the jaw (0.9.4)
+- [x] Career game hung on loading after a fresh launch (0.9.4)
+
+## Proposals (Jacob To Decide)
+- **Secret Players (NBA Jam style):** big trophies (Every Gym, Legend Slayer, Champions, Dynasty) each unlock a hidden player or team for Quick Game, shown as a locked "?" card in team select. This is the strongest "one more game" hook in arcade sports games, much more than stat points. Size: medium. 2 to 4 new sprite sheets (Meshy or builder renders), unlock flags and a select-screen slot. Needs Jacob's pick of who the secret players are.
+- **Initials And Rivalry Records:** enter 3 initials per family player (Jacob, Jakey, Nicky) so each has separate records, a head-to-head record and a "Beat Every Team" grid on the same iPad, like NBA Jam and Blitz kept records under your initials. Size: medium. The records data already supports it; the work is a profile picker and per-profile saves.
+- **Tournament Ladder Mode:** a Quick Game ladder that steps through all 8 teams in a row with rising difficulty, and a gold trophy when you clear it with no losses. It gives Quick Game its own long goal apart from Career. Size: small to medium.

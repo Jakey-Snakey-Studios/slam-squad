@@ -1,5 +1,13 @@
 # Slam Squad Changelog
 
+## 0.9.4 — 2026-12-12 · Records And Trophies
+- New Trophies button on the title screen (with a badge when trophies are ready). It opens Records And Trophies, built the same way as Scrap Dome's and Wreck Rally's:
+  - Trophies: 26 goals you reach just by playing (wins, points, dunks, threes, alley-oops, catching fire, steals, blocks, shoves, a 15-point blowout, a 25-point player game, a 5-game win streak, beating all 8 teams, a win on Legend, a Level 5 Career player, championships, 5 hours played). Each pays 1 to 3 Skill Points to both Career players when you claim it. With no Career team yet, the points are saved and handed over when you build one.
+  - Records: lifetime stats from every Quick and Career game, play time, bests (most points, best player game, biggest win, best win streak) and a Beat Every Team checklist in team colours.
+- After every game the results screen shows new bests, win streaks and trophies you just earned, or how close you are to the next one.
+- Fix: starting a Career game right after opening the game could hang on the loading screen (your team was only set up after the matchup screen needed it).
+- Flat fallback players (when a device can't run the 3D arena, or `?flat`): the beard now follows the jaw like the rendered players, with sideburns, a moustache, clear lips and a darker underside. It is no longer the old oval.
+- Title record line now says "1 Win" and "1 Loss" in the singular.
 ## 0.9.3 — 2026-12-12 · Bench Crew
 - The empty far sideline now has a bench crew: four 3D subs (made with Meshy, rigged and animated) stand in front of the ad boards, two for each team, in front of their team's half. Their kits take the two teams' colours every game, and the jersey prints, numbers and the old purple-and-orange look from the source models are gone, so they read as Slam Squad originals.
 - They idle and turn to follow the ball, and the scoring team's subs jump and celebrate after every basket.
