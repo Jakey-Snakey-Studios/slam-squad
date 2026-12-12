@@ -24,5 +24,8 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [ ] Jacob: create the app in App Store Connect, put its Apple ID in codemagic.yaml, run the first TestFlight build, pick the price tier
 - [ ] Real-device pass on the iPad mini and iPhone: 30 minutes for heat, memory and frame drops
 
+- [x] Meshy bench crew: four subs on the far sideline in team colours, cheering on baskets; NBA-style purple/orange look and jersey text removed (0.9.3)
+- [ ] More Meshy use: a playable team needs dribble/shoot/dunk/pass animations retargeted onto the Meshy rig before it can replace sprite players
+
 ## P3: Polish
 - [ ] Records and trophies like Scrap Dome and Wreck Rally

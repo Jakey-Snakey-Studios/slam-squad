@@ -140,6 +140,7 @@ export async function createArena(canvas,opts={}){
     adTex.needsUpdate=true;
     sg.fillStyle='#0c0e18'; sg.fillRect(0,0,1024,128); const gg=sg.createLinearGradient(0,0,1024,0); gg.addColorStop(0,T1.c1); gg.addColorStop(.5,'#0c0e18'); gg.addColorStop(1,T0.c1); sg.fillStyle=gg; sg.globalAlpha=.65; sg.fillRect(0,0,1024,128); sg.globalAlpha=1;
     sg.fillStyle='#fff'; sg.font='64px Bungee'; sg.textAlign='center'; sg.textBaseline='middle'; sg.fillText('SLAM SQUAD',512,68); skirtTex.needsUpdate=true;
+    if(typeof setBenchColors==='function') setBenchColors(T0,T1);
     padMat[0].color.set(T0.c1); padMat[1].color.set(T1.c1);
     // seats: team-colour sections either side of centre, dark elsewhere
     const c0=new THREE.Color(T0.c1).multiplyScalar(.45), c1=new THREE.Color(T1.c1).multiplyScalar(.45), dk=new THREE.Color(0x1d2033);
@@ -168,7 +169,7 @@ export async function createArena(canvas,opts={}){
     const ch=fanU.hype.value; if(Math.abs(s.hype-ch)>.12) fanU.hype.value=Math.round(s.hype*8)/8; fanU.time.value=s.time; fanU.flash.value=0;
     adTex.offset.x=(s.time*.02)%1;
     for(let t=0;t<2;t++){ const h=hoops[t]; h.glass.visible=!(s.glassT&&s.glassT[t]>0) }
-    fires(s.fire);
+    fires(s.fire); benchUpdate(s);
     R.render(scene,cam);
   }
   // ---------- 3D players (test): a skinned Mixamo character with blended moves ----------
@@ -199,5 +200,39 @@ export async function createArena(canvas,opts={}){
       hand(left){ (left?lhand:hand).getWorldPosition(v); return v },
       set visible(b){ root.visible=b }, get visible(){ return root.visible } };
   }
-  return {resize,render,paintCourt,addActor,scene,renderer:R};
+
+  // ---------- bench crew: four rigged subs on the far sideline (Meshy models), kits tinted to the two teams, cheer when their team scores ----------
+  const bench={list:[],ready:false,tSeen:0};
+  const kitU=[{value:new THREE.Color(0xffffff)},{value:new THREE.Color(0xffffff)}], trimU=[{value:new THREE.Color(0x222222)},{value:new THREE.Color(0x222222)}];
+  function kitMaterial(m,t){ // kit pixels carry low alpha (~0.19, non-zero so WebP keeps their colour) and a neutral grey in the base colour; recolour them to the team's colours by brightness
+    m.onBeforeCompile=sh=>{ sh.uniforms.kitC=kitU[t]; sh.uniforms.kitT=trimU[t];
+      sh.fragmentShader='uniform vec3 kitC; uniform vec3 kitT;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\n float kitL=dot(sampledDiffuseColor.rgb,vec3(.3,.59,.11)); vec3 kitCol=mix(kitT,kitC,smoothstep(.06,.2,kitL))*clamp(kitL*4.2,.25,1.6);\n float kitK=1.-smoothstep(.35,.7,sampledDiffuseColor.a); diffuseColor.rgb=mix(diffuseColor.rgb,kitCol,kitK); diffuseColor.a=1.0;') };
+    m.customProgramCacheKey=()=>'kit'+t; m.transparent=false; m.alphaTest=0; m.needsUpdate=true }
+  async function loadBench(){
+    try{
+      const {GLTFLoader}=await import('../builder/jsm/loaders/GLTFLoader.js'); const L=new GLTFLoader();
+      const spots=[['guard',0,31.5,-2.6],['tall',0,35,-3.1],['rival_big',1,59,-3.1],['rival_wing',1,62.5,-2.6]];
+      await Promise.all(spots.map(async([n,t,x,z],i)=>{
+        const g=await L.loadAsync('bench/'+n+'.glb'), root=g.scene;
+        root.traverse(o=>{ if(o.isMesh){ o.frustumCulled=false; const m=new THREE.MeshLambertMaterial({map:o.material.map}); o.material.dispose(); o.material=m; kitMaterial(m,t) } }); // Lambert: they're ~100 px tall, so cheap shading is enough
+        const box=new THREE.Box3().setFromObject(root); root.scale.multiplyScalar(6.6/(box.max.y-box.min.y));
+        root.position.set(x,0,z); scene.add(root);
+        const mx=new THREE.AnimationMixer(root), acts={}; for(const c of g.animations) acts[c.name]=mx.clipAction(c);
+        const idle=acts.Idle; idle.play(); idle.time=i*.37; mx.update(0);
+        bench.list.push({t,x,z,root,mx,acts,cur:idle,cheerT:0,ph:i}) }));
+      bench.ready=true;
+    }catch(e){ console.warn('bench crew unavailable',e) }
+  }
+  function playB(b,a,fade=.25){ if(!a||b.cur===a)return; a.reset(); a.play(); b.cur.crossFadeTo(a,fade,false); b.cur=a }
+  bench.cheer=t=>{ for(const b of bench.list) if(b.t===t){ b.cheerT=1.6+b.ph*.12; const j=b.acts['happy jump m']; if(j){ j.setLoop(THREE.LoopRepeat,Infinity); playB(b,j,.15) } } };
+  function benchUpdate(s){
+    if(!bench.ready)return; const dt=Math.min(.1,Math.max(0,s.time-bench.tSeen)); bench.tSeen=s.time;
+    for(const b of bench.list){
+      if(b.cheerT>0){ b.cheerT-=dt; if(b.cheerT<=0) playB(b,b.acts.Idle,.35) }
+      const bx=s.ballX==null?47:s.ballX, yaw=Math.atan2(bx-b.x,18-b.z); b.root.rotation.y+=(Math.max(-.9,Math.min(.9,yaw))-b.root.rotation.y)*Math.min(1,dt*3);
+      b.mx.update(dt) } }
+  if(opts.bench!==false) loadBench();
+  function setBenchColors(T0,T1){ for(const [t,T] of [[0,T0],[1,T1]]){ kitU[t].value.set(T.c1); trimU[t].value.set(T.c2||'#222') } }
+  return {resize,render,paintCourt,addActor,scene,renderer:R,bench};
 }

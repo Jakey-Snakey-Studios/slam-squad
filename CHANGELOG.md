@@ -1,5 +1,10 @@
 # Slam Squad Changelog
 
+## 0.9.3 — 2026-12-12 · Bench Crew
+- The empty far sideline now has a bench crew: four 3D subs (made with Meshy, rigged and animated) stand in front of the ad boards, two for each team, in front of their team's half. Their kits take the two teams' colours every game, and the jersey prints, numbers and the old purple-and-orange look from the source models are gone, so they read as Slam Squad originals.
+- They idle and turn to follow the ball, and the scoring team's subs jump and celebrate after every basket.
+- Built light for the iPad mini: about 3,300 triangles each, one 512 px texture each (no normal maps at that size), simple shading, and only the two moves they use are shipped (about 0.5 MB per player). Add `?nobench` to the link to turn them off for testing.
+- Performance check (iPad mini profile, CPU-vs-CPU attract game): draw calls 24 to 28, triangles 19.5k to 32.7k, about 5.6 MB more texture memory, frame time within 6% in the software-rendered test.
 ## 0.9.2 — 2026-12-12 · Real Beards And Softer Shadows
 - Beards (Jacob's note: "weird beard"): the beard was painted below a straight line across the face, so it read as a dark mask with a hard edge under the eyes and a skin-coloured box over the nose. It is now a short boxed beard that follows the face: sideburns run down from the hairline in front of the ears, the cheek line slopes down to a moustache over the top lip, the lips stay clear, the edges are soft and stubbly, it fades on the neck and is a little darker under the chin. Blond beards are a shade darker than the hair so they don't look like a yellow mask.
 - All 8 bearded players are re-rendered with the new beard (Luca Ferraro, Owen Mercer, Marco Reyes, Jabari Stone, Bo Whitaker, Isaiah Grant, Hank Kowalski, Chris Duval), and their team select pictures match. Custom players with a beard get it the next time their team is rendered.
