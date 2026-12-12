@@ -1,6 +1,6 @@
 {
   "name": "slam-squad-app",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "private": true,
   "description": "App Store build of Slam Squad (Capacitor wrapper)",
   "scripts": {

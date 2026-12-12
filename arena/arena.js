@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from '../builder/jsm/environments/RoomEnvironment.js';
 
-const CL=94, CWD=50, CH=26, CZ=118, PITCH=Math.atan2(26,93), SA=Math.sin(PITCH), CA=Math.cos(PITCH);
+const CL=94, CWD=50, CH=34, CZ=118, PITCH=Math.atan2(34,93), SA=Math.sin(PITCH), CA=Math.cos(PITCH);
 const HX=[88.75,5.25], DIRX=[1,-1];
 const loadImg=src=>new Promise((res,rej)=>{const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src});
 

@@ -7,6 +7,7 @@ Version numbers already went past 1.0 during development (1.4.4 on Dec 10). The 
 P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 
 ## P1: Before 1.0
+- [x] Camera way too close, cuts off the court (Jacob, Dec 12, iPad): wider zoom, slightly higher camera, leads toward the rim — 0.9.5
 - [x] In-game Credits page (Settings > Credits) with every CC BY music track and the announcer voice — 1.5.0
 - [x] Version shown in the game (Credits page) — 1.5.0
 - [x] App Store kit: Capacitor project `com.jakeysnakeystudios.slamsquad`, copy script, codemagic.yaml, listing, privacy page — 1.5.0

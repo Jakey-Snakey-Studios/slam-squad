@@ -1,5 +1,10 @@
 # Slam Squad Changelog
 
+## 0.9.5 — 2026-12-12 · Wider Camera
+- Jacob (iPad): "camera is way too close and cuts off the court." The game camera was zoomed in 35% past the court fit, so on the iPad mini you saw about a quarter of the court, no rims, and the crowd filled half the screen.
+- Zoom now sits just outside the court fit (1.35 to 0.9), and the camera is a little higher (26 to 34 ft, so it looks down about 20° instead of 16°). More floor and less crowd fill the screen, and the 3D arena and sprite players still line up (same change in `arena/arena.js`).
+- The camera leads further toward the rim you're attacking (30% to 45% of the way), and can slide 13 ft past the baseline instead of 9, so the backboard isn't pinned to the screen edge.
+- Checked at iPad mini 1133×744 and 1133×690, iPad 1180×820 and iPhone 844×390 with touch, in play, the flat fallback and the Showcase demo. No errors.
 ## 0.9.4 — 2026-12-12 · Records And Trophies
 - New Trophies button on the title screen (with a badge when trophies are ready). It opens Records And Trophies, built the same way as Scrap Dome's and Wreck Rally's:
   - Trophies: 26 goals you reach just by playing (wins, points, dunks, threes, alley-oops, catching fire, steals, blocks, shoves, a 15-point blowout, a 25-point player game, a 5-game win streak, beating all 8 teams, a win on Legend, a Level 5 Career player, championships, 5 hours played). Each pays 1 to 3 Skill Points to both Career players when you claim it. With no Career team yet, the points are saved and handed over when you build one.
