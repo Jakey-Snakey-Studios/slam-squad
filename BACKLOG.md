@@ -7,6 +7,13 @@ Version numbers already went past 1.0 during development (1.4.4 on Dec 10). The 
 P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 
 ## P1: Before 1.0
+- [x] Camera loses your player when the other team breaks away (Jacob, Dec 12): frames you and the ball, pulls back, off-screen arrow — 0.9.6
+- [x] More assistive controls (Jacob, Dec 12): Control Assist (auto-guard, auto turbo, easier steals, auto-switch) — 0.9.6
+- [x] Xbox controller feel and Y button; keyboard arrows and a cleaner layout; Timeout key map (Jacob, Dec 12) — 0.9.6
+- [x] CPU too hard and not NBA Jam-like (Jacob, Dec 12): lower Pro steal/block, catch-up all game — 0.9.6
+- [x] Smoother player animation (Jacob, Dec 12): smooth turns and pose blends — 0.9.6
+- [ ] Player textures and animation, the rest of Jacob's Dec 12 note: sharper, smoother sprites need a re-render of the sheets (more in-between frames, 2x for tablets) on a computer with 3D graphics, or the move to live 3D players (`?p3d`). Needs Jacob's call on `?p3d` first
+- [ ] Touch: a Switch Player button (touch players get auto-switch only for now)
 - [x] Camera way too close, cuts off the court (Jacob, Dec 12, iPad): wider zoom, slightly higher camera, leads toward the rim — 0.9.5
 - [x] In-game Credits page (Settings > Credits) with every CC BY music track and the announcer voice — 1.5.0
 - [x] Version shown in the game (Credits page) — 1.5.0

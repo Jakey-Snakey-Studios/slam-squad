@@ -229,8 +229,10 @@ body.km #hint{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);}
 #kmap.on{display:flex}
 #kmap span{display:inline-flex;align-items:center;gap:3px;opacity:.55;transition:opacity .2s}
 #kmap span.now{opacity:1}
-.pkm{display:grid;grid-template-columns:repeat(3,auto);gap:6px 18px;margin:0 0 1.2vmin;font-weight:700;font-size:clamp(12px,1.9vmin,15px);align-items:center}
+.pkm{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;text-align:left;gap:8px 22px;margin:0 0 1.2vmin;font-weight:700;font-size:clamp(12px,1.9vmin,15px);align-items:center}
 .pkm div{display:flex;align-items:center;gap:6px}
+.pkm .asn{grid-column:1/-1;display:block;font-weight:600;opacity:.8;max-width:34em;margin:2px auto 0;text-align:center}
+.or{opacity:.6;margin:0 2px;font-weight:700}
 .tbt.hl{animation:hl 1s ease-in-out infinite}
 @keyframes hl{0%,100%{box-shadow:0 0 0 0 rgba(255,210,61,.9),0 6px 16px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 10px rgba(255,210,61,0),0 6px 16px rgba(0,0,0,.45)}}
 /* records and trophies */
@@ -387,7 +389,7 @@ body.tab #vs .st{font-size:15px}body.tab #vs .tc{font-size:18px}body.tab #vs .pn
 
 <div class="scr" id="pauseS"><div class="panel"><h2>Timeout</h2><div class="pkm" id="pkm"></div><div class="btns"><button class="btn hot" id="pRes">Resume</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pQuit">Quit Game</button></div></div></div>
 <div class="scr" id="setS"><div class="panel"><h2>Settings</h2><div class="set" id="setG"></div><div class="btns"><button class="btn" id="sMus">Pick Music</button><button class="btn" id="sCred">Credits</button><button class="btn hot" id="sDone">Done</button></div></div></div>
-<div class="scr" id="crS"><div class="panel mpanel"><h2>Credits</h2><p class="mnote">Slam Squad by Jakey Snakey Studios · Version <span class="verN"></span></p><div class="crtx"><h3>What's New In 0.9.5</h3><p>Wider camera: you see much more of the court, side to side and end to end, and the camera leads toward the rim you're attacking so the hoop stays in view.</p><h3>0.9.4</h3><p>Records And Trophies: 26 trophies that pay Skill Points to your Career team, and lifetime records with play time (title screen, Trophies). New bests and trophies show after every game.</p><p>Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines are made up for this game.</p><h3>Art</h3><p>Player bodies and textures: Quaternius, Universal Base Characters (CC0)</p><p>Player animations: Quaternius, Universal Animation Library (CC0)</p><p>Rendering: three.js (MIT). Heads, hair, uniforms and poses made for this game.</p><p>Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans</p><p>Court wood: ambientCG WoodFloor064 (CC0)</p><p>3D arena (court, hoops, stands, ad boards) built in three.js for this game</p><p>Basketball rendered in Blender for this game</p><p>Bench players: made for this game with Meshy (3D models, rigging and animation), team colours applied in the game</p><h3>Music (CC BY, via ccMixter)</h3><p>Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).</p><p>"Danger!" by slumberlords — ccmixter.org/files/slumberlords/14081</p><p>"Summer Trip" by Tigoolio — ccmixter.org/files/Tigoolio/46263</p><p>"Mr. Wozzie" by Robbero — ccmixter.org/files/Robbero/51883</p><p>"Spheres (Hip Hop Instrumental)" by Robbero — ccmixter.org/files/Robbero/43483</p><p>"Elephant in the room" by djlang59 (CC BY 2.5) — ccmixter.org/files/djlang59/70195</p><p>"Fatality" by Tigoolio — ccmixter.org/files/Tigoolio/45377</p><p>"Drive (Original RumbleStep Mix)" by cdk — ccmixter.org/files/cdk/43076</p><p>"slumlord" by lotagblanco (CC BY 2.5) — ccmixter.org/files/lotagblanco/4938</p><p>"Return of the Gucci Ghost" by donnieozone — ccmixter.org/files/donnieozone/56686</p><p>"Parametaphoriquement" by gmz — ccmixter.org/files/gmz/19367</p><h3>Sound Effects (CC0)</h3><p>Recorded sounds collected by Free SFX Download (github.com/mydevspace2/free-sfx-download): BigSoundBank (Joseph Sardin), Kenney and OpenGameArt CC0 packs</p><h3>Fonts (SIL Open Font License)</h3><p>Bungee by David Jonathan Ross</p><p>Saira Semi Condensed by Omnibus-Type</p><p>DSEG7 by keshikan</p><h3>Announcer</h3><p>Marv Swish is voiced with Kokoro text-to-speech (Apache 2.0, voice am_michael). The character and his lines are made up for this game.</p></div><div class="btns"><button class="btn hot" id="crDone">Done</button></div></div></div>
+<div class="scr" id="crS"><div class="panel mpanel"><h2>Credits</h2><p class="mnote">Slam Squad by Jakey Snakey Studios · Version <span class="verN"></span></p><div class="crtx"><h3>What's New In 0.9.6</h3><p>Camera keeps your player in the picture: it frames you and the ball together and pulls back when you're far apart, and a yellow arrow on the screen edge points to you if you're still off screen.</p><p>Control Assist (Settings, on by default): let go of the stick on defence and your player guards the ball handler, sprints back when he's beaten, steals reach a little farther, and control switches to the teammate closer to the ball.</p><p>Xbox controller: A Shoot, B Pass / Steal, X Shove / Elbows, Y Switch Player, bumpers or triggers Turbo, rumble on dunks and hits. Keyboard: WASD or Arrows, J / Z Shoot, K / X Pass, L / C Shove, I / V Switch, Shift / Space Turbo. The Timeout menu shows the full map.</p><p>Easier Pro level and NBA Jam-style catch-up all game long. Smoother player turns and run-to-stand changes.</p><h3>0.9.5</h3><p>Wider camera: you see much more of the court, side to side and end to end, and the camera leads toward the rim you're attacking so the hoop stays in view.</p><h3>0.9.4</h3><p>Records And Trophies: 26 trophies that pay Skill Points to your Career team, and lifetime records with play time (title screen, Trophies). New bests and trophies show after every game.</p><p>Original 2 on 2 arcade hoops game. All teams, players, names and announcer lines are made up for this game.</p><h3>Art</h3><p>Player bodies and textures: Quaternius, Universal Base Characters (CC0)</p><p>Player animations: Quaternius, Universal Animation Library (CC0)</p><p>Rendering: three.js (MIT). Heads, hair, uniforms and poses made for this game.</p><p>Crowd: the same Quaternius bodies and animations (Sitting Idle, Jump), rendered as seated and cheering fans</p><p>Court wood: ambientCG WoodFloor064 (CC0)</p><p>3D arena (court, hoops, stands, ad boards) built in three.js for this game</p><p>Basketball rendered in Blender for this game</p><p>Bench players: made for this game with Meshy (3D models, rigging and animation), team colours applied in the game</p><h3>Music (CC BY, via ccMixter)</h3><p>Trimmed to 90-second loops with fades and evened-out loudness for the game. Licences: creativecommons.org/licenses/by/3.0 (or 2.5 where marked).</p><p>"Danger!" by slumberlords — ccmixter.org/files/slumberlords/14081</p><p>"Summer Trip" by Tigoolio — ccmixter.org/files/Tigoolio/46263</p><p>"Mr. Wozzie" by Robbero — ccmixter.org/files/Robbero/51883</p><p>"Spheres (Hip Hop Instrumental)" by Robbero — ccmixter.org/files/Robbero/43483</p><p>"Elephant in the room" by djlang59 (CC BY 2.5) — ccmixter.org/files/djlang59/70195</p><p>"Fatality" by Tigoolio — ccmixter.org/files/Tigoolio/45377</p><p>"Drive (Original RumbleStep Mix)" by cdk — ccmixter.org/files/cdk/43076</p><p>"slumlord" by lotagblanco (CC BY 2.5) — ccmixter.org/files/lotagblanco/4938</p><p>"Return of the Gucci Ghost" by donnieozone — ccmixter.org/files/donnieozone/56686</p><p>"Parametaphoriquement" by gmz — ccmixter.org/files/gmz/19367</p><h3>Sound Effects (CC0)</h3><p>Recorded sounds collected by Free SFX Download (github.com/mydevspace2/free-sfx-download): BigSoundBank (Joseph Sardin), Kenney and OpenGameArt CC0 packs</p><h3>Fonts (SIL Open Font License)</h3><p>Bungee by David Jonathan Ross</p><p>Saira Semi Condensed by Omnibus-Type</p><p>DSEG7 by keshikan</p><h3>Announcer</h3><p>Marv Swish is voiced with Kokoro text-to-speech (Apache 2.0, voice am_michael). The character and his lines are made up for this game.</p></div><div class="btns"><button class="btn hot" id="crDone">Done</button></div></div></div>
 <div class="scr" id="musS"><div class="panel mpanel"><h2>Music</h2><p class="mnote" id="musN"></p><div id="musL"></div><div class="btns"><button class="btn hot" id="mDone">Done</button></div></div></div>
 <div class="scr" id="howS"><div class="panel"><h2>How To Play</h2><div class="how">
   <div><b>Move</b>Drag anywhere on the left side. Keys: WASD or arrows. Controller: left stick.</div>
@@ -444,13 +446,13 @@ addEventListener('resize',layout); addEventListener('orientationchange',()=>setT
 if(window.visualViewport) visualViewport.addEventListener('resize',layout);
 
 // ---------- settings ----------
-const SET=Object.assign({plays:true,late:true,crt:false,sound:true,music:true,voice:true,shake:true,haptics:true,catchup:true,diff:1,len:120,t0:0,t1:-1,hints:true,hintGames:0,keymap:true,calm:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)},JSON.parse(localStorage.getItem('rr_set')||'{}'));
+const SET=Object.assign({plays:true,late:true,crt:false,sound:true,music:true,voice:true,shake:true,haptics:true,catchup:true,assist:true,diff:1,len:120,t0:0,t1:-1,hints:true,hintGames:0,keymap:true,calm:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)},JSON.parse(localStorage.getItem('rr_set')||'{}'));
 if(!SET.v2){SET.t1=-1;SET.v2=1;try{localStorage.setItem('rr_set',JSON.stringify(SET))}catch(e){}}
 const saveSet=()=>{try{localStorage.setItem('rr_set',JSON.stringify(SET))}catch(e){}; document.body.classList.toggle('crt',!!SET.crt)};
 document.addEventListener('DOMContentLoaded',()=>document.body.classList.toggle('crt',!!SET.crt)); setTimeout(()=>document.body.classList.toggle('crt',!!SET.crt),0);
 const REC=Object.assign({w:0,l:0},JSON.parse(localStorage.getItem('rr_rec')||'{}'));
 let userActed=false; ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{userActed=true},{capture:true,once:true}));
-window.APP_NATIVE=window.APP_NATIVE||{haptic(k){if(!SET.haptics||!userActed)return;try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H){H.impact({style:k==='heavy'?'HEAVY':'LIGHT'});return}if(navigator.vibrate)navigator.vibrate(k==='heavy'?40:15)}catch(e){}}};
+window.APP_NATIVE=window.APP_NATIVE||{haptic(k){if(!SET.haptics||!userActed)return;try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H){H.impact({style:k==='heavy'?'HEAVY':'LIGHT'});return}const gp=typeof IN!=='undefined'&&IN.src==='pad'&&IN.pad, va=gp&&gp.vibrationActuator; if(va&&va.playEffect){va.playEffect('dual-rumble',{duration:k==='heavy'?160:70,strongMagnitude:k==='heavy'?.8:.25,weakMagnitude:k==='heavy'?.5:.45}).catch(()=>{});return} if(navigator.vibrate)navigator.vibrate(k==='heavy'?40:15)}catch(e){}}};
 
 // ---------- audio ----------
 let AC=null, BUF={}, master, sfxBus, musBus, crowdBus, musSrc=null, crowdSrc=null;
@@ -608,7 +610,7 @@ const GRAV=36, BGRAV=32, REACH=8.5;
 const atk=t=>({x:HX[t],d:DIRX[t]});
 
 // ---------- camera ----------
-const cam={x:47,tx:47,vx:0,F:1000,OY:200,kick:0,trauma:0,shx:0,shy:0,Z:0.9,oy:200,voy:0};
+const cam={x:47,tx:47,vx:0,F:1000,OY:200,kick:0,trauma:0,shx:0,shy:0,Z:0.9,Z0:0.9,oy:200,voy:0};
 const CH=34, CZ=118, PITCH=Math.atan2(34,93), SA=Math.sin(PITCH), CA=Math.cos(PITCH);
 function rawUD(y,z){const dy=y-CH,dz=z-CZ;return [dy*CA-dz*SA,-dy*SA-dz*CA]}
 function setupCam(){
@@ -706,7 +708,7 @@ const LATCH={};
 addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=0});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button'); if(b)setTimeout(()=>b.blur(),0)},true);
 addEventListener('keydown',e=>{
-  if(G.mode==='play'&&['Space','Enter','KeyJ','KeyK','KeyL','ShiftLeft','ShiftRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){e.preventDefault(); if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+  if(G.mode==='play'&&['Space','Enter','KeyJ','KeyK','KeyL','KeyI','KeyZ','KeyX','KeyC','KeyV','ShiftLeft','ShiftRight','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault(); if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
   if(e.repeat)return; KEYS[e.code]=1; LATCH[e.code]=1; if(IN.src!=='key'){IN.src='key'; showTouch(); updKeymap(true)}
   if(e.code==='Escape'||e.code==='KeyP'){if(G.mode==='play')pauseGame();else if(G.mode==='pause')resume()}
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
@@ -714,25 +716,32 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{KEYS[e.code]=0});
 let padPrev={};
 function pollInput(){
-  let mx=0,mz=0,tb=false,sh=false,ps=false;
+  let mx=0,mz=0,tb=false,sh=false,ps=false,sv=false,sw=false;
+  // keyboard: move with WASD or the arrow keys. Right hand on J K L I (with WASD) or left hand on Z X C V (with the arrows).
   if(KEYS.KeyA||KEYS.ArrowLeft)mx-=1; if(KEYS.KeyD||KEYS.ArrowRight)mx+=1;
   if(KEYS.KeyW||KEYS.ArrowUp)mz-=1; if(KEYS.KeyS||KEYS.ArrowDown)mz+=1;
-  tb=!!(KEYS.ShiftLeft||KEYS.ShiftRight||KEYS.KeyL); sh=!!(KEYS.KeyJ||KEYS.Space||LATCH.KeyJ||LATCH.Space); ps=!!(KEYS.KeyK||LATCH.KeyK); for(const k in LATCH)delete LATCH[k];
+  const kd=c=>!!(KEYS[c]||LATCH[c]);
+  tb=!!(KEYS.ShiftLeft||KEYS.ShiftRight||KEYS.Space); sh=kd('KeyJ')||kd('KeyZ'); ps=kd('KeyK')||kd('KeyX'); sv=kd('KeyL')||kd('KeyC'); sw=kd('KeyI')||kd('KeyV'); for(const k in LATCH)delete LATCH[k];
   const pads=navigator.getGamepads?navigator.getGamepads():[];
-  for(const gp of pads){ if(!gp)continue;
-    const ax=gp.axes[0]||0, ay=gp.axes[1]||0;
-    if(Math.hypot(ax,ay)>.2){mx=ax;mz=ay;if(IN.src!=='pad'){IN.src='pad';showTouch();updKeymap(true)}}
-    const bt=i=>gp.buttons[i]&&gp.buttons[i].pressed;
+  for(const gp of pads){ if(!gp||!gp.connected)continue;
+    const toPad=()=>{ if(IN.src!=='pad'){IN.src='pad';showTouch();updKeymap(true)} };
+    // radial dead zone with a rescale, so small stick moves are precise and full tilt is full speed
+    let ax=gp.axes[0]||0, ay=gp.axes[1]||0; const m=Math.hypot(ax,ay);
+    if(m>.18){ const k=Math.min(1,(m-.18)/.72)/m; mx=ax*k; mz=ay*k; toPad() }
+    const bt=i=>!!(gp.buttons[i]&&(gp.buttons[i].pressed||gp.buttons[i].value>.35));
     if(bt(14))mx=-1; if(bt(15))mx=1; if(bt(12))mz=-1; if(bt(13))mz=1;
-    if(bt(0)){sh=true;if(IN.src!=='pad'){IN.src='pad';showTouch();updKeymap(true)}} if(bt(1)||bt(2)){ps=true;IN.src='pad'} if(bt(4)||bt(5)||bt(6)||bt(7))tb=true;
-    if(bt(9)&&!padPrev.st){if(G.mode==='play')pauseGame();else if(G.mode==='pause')resume()}
-    padPrev.st=bt(9);
+    // Xbox layout: A Shoot / Jump, B Pass / Steal, X Shove / Elbows, Y Switch Player (passes when you have the ball), any bumper or trigger Turbo
+    if(bt(0))sh=true; if(bt(1))ps=true; if(bt(2))sv=true; if(bt(3))sw=true; if(bt(4)||bt(5)||bt(6)||bt(7))tb=true;
+    if(bt(0)||bt(1)||bt(2)||bt(3))toPad();
+    const st=bt(9)||bt(8); if(st&&!padPrev.st){if(G.mode==='play')pauseGame();else if(G.mode==='pause')resume()}
+    padPrev.st=st; IN.pad=gp;
   }
   if(IN.src!=='touch'){ IN.mx=mx; IN.mz=mz; }
   else { IN.mx=T.mx+mx; IN.mz=T.mz+mz; }
   const S=sh||T.shoot, Pp=ps||T.pass, Tb=tb||T.turbo;
   IN.shootE=S&&!IN.shoot; IN.shootR=!S&&IN.shoot; IN.shoot=S;
   IN.passE=Pp&&!IN.pass; IN.pass=Pp; IN.turboE=Tb&&!IN.turbo; IN.turbo=Tb;
+  IN.shoveE=sv&&!IN.shove; IN.shove=sv; IN.swE=sw&&!IN.sw; IN.sw=sw;
   const m=Math.hypot(IN.mx,IN.mz); if(m>1){IN.mx/=m;IN.mz/=m}
 }
 // touch
@@ -768,10 +777,15 @@ function pressBtn(id,on){ $(id).classList.toggle('dn',on); if(id==='bS')T.shoot=
 function hd(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
 function rate(p,k){return p.d[k]}
 function isCPU(p){return G.demo||p.t===1||p!==G.ctrl}
-const DIFF=[{st:.35,sv:.07,re:.3,bt:.35,er:.42,sp:.93,acc:-.05},{st:.6,sv:.16,re:.2,bt:.55,er:.27,sp:1,acc:0},{st:.95,sv:.28,re:.12,bt:.8,er:.15,sp:1.05,acc:.04}];
+const DIFF=[{st:.22,sv:.05,re:.32,bt:.28,er:.45,sp:.93,acc:-.06},{st:.36,sv:.1,re:.25,bt:.38,er:.32,sp:.98,acc:-.02},{st:.95,sv:.28,re:.12,bt:.8,er:.15,sp:1.05,acc:.04}];
 const MATE={st:.55,sv:.12,re:.2,bt:.55,er:.25,sp:1,acc:0};
-function dif(p){return (p.t===1&&!G.demo)?DIFF[G.diff]:MATE}
-function catchUp(t){ if(!SET.catchup||G.demo)return 0; const diff=G.score[1-t]-G.score[t]; return (G.q>=3&&diff>=7)?1:0 }
+function dif(p){ if(p.t!==1||G.demo)return MATE; const D=DIFF[G.diff], k=catchUp(0); if(!k)return D;
+  // rubber band (NBA Jam style): a CPU team in the lead eases off on defence and shoots a little worse
+  return {st:D.st*(1-.45*k),sv:D.sv*(1-.45*k),re:D.re+.1*k,bt:D.bt*(1-.45*k),er:D.er+.1*k,sp:D.sp*(1-.03*k),acc:D.acc-.04*k} }
+// catch-up (rubber band) all game long, NBA Jam style: 0 when it's close, growing to 1 at a 12-point gap (sooner in the 4th).
+// The trailing human team gets the full help; a trailing CPU team gets a lighter version so comebacks stay yours.
+function catchUp(t){ if(!SET.catchup||G.demo)return 0; const d=G.score[1-t]-G.score[t]; if(d<3)return 0;
+  let k=Math.min(1,(d-2)/10); if(G.q>=4)k=Math.min(1,k*1.35); return t===1?k*.55:k }
 function holder(){return G.ball.st==='held'?G.ball.holder:null}
 function offTeam(){const b=G.ball; if(b.st==='held')return b.holder.t; if(b.st==='pass'||b.st==='shot'||b.st==='dunk')return b.from?b.from.t:-1; return -1}
 
@@ -949,9 +963,10 @@ function dunkY(dk,u){ const yEnd=RIM+.2-REACH; return lerp(0,yEnd,u)+4*dk.peak*u
 function trySteal(p){
   if(p.cool>0)return; p.act='swipe'; p.actT=.28; p.cool=.5; sfx('swipe',.5,rnd(.9,1.2));
   const h=holder(); if(!h||h.t===p.t||G.protect>0||h.elbT>0)return;
-  const d=hd(p,h); if(d>3.8||h.st!=='run')return;
+  const d=hd(p,h), reachS=(p.t===0&&!G.demo&&p===G.ctrl&&SET.assist)?4.8:3.8; if(d>reachS||h.st!=='run')return;
+  if(d>3.8){ const k=(d-3.4)/d; p.vx+=(h.x-p.x)*k*9; p.vz+=(h.z-p.z)*k*9 } // assist: lunge at a handler just out of reach
   let ch=.1+rate(p,'def')*.02-(h.wt?.04:0)+(Math.hypot(h.vx,h.vz)<3?.1:0);
-  if(p.t===0&&!G.demo&&p===G.ctrl)ch+=.06;
+  if(p.t===0&&!G.demo&&p===G.ctrl)ch+=.06+(SET.assist?.06:0)+.06*catchUp(0);
   if(Math.random()<ch){ p.stats.stl++; giveBall(p); G.protect=.5; sfx('swipe',.9,1.4); burst(p.x+p.face,3,p.z,8,'spark',['#fff','#9fe8ff'],5,.15,.35);
     callout(pick(['PICKPOCKET!','STOLEN!','SNATCHED!']),p.d.n,'b',true); G.hype=Math.min(1,G.hype+.2) }
 }
@@ -1138,10 +1153,31 @@ function aiHandler(p,dt){
 function canDunkAI(p){ const save=p.wt; p.wt=p.turbo>.15; const r=canDunk(p); p.wt=save; return r }
 
 // ---------- human control ----------
+function switchCtrl(o){ if(!o||G.demo||o===G.ctrl)return; G.ctrl=o; G.swT=1.2; o._swF=G.tick; IN.bS=IN.bP=0 }
+// Control Assist (on by default, Settings): helps the flow without taking the stick away.
+// Stick at rest on defence: your player shadows the ball handler goal-side. Pushing roughly toward him: a gentle pull onto him.
+// Auto turbo when you're beaten down the floor or have an open fast break. Loose ball with the stick at rest: drift to it.
+function assistMove(p){
+  let sx=IN.mx, sz=IN.mz, tb=IN.turbo; if(!SET.assist||G.demo)return [sx,sz,tb];
+  const b=G.ball, h=holder(), mag=Math.hypot(sx,sz);
+  if(h&&h.t!==p.t){
+    const a=atk(h.t), rx=a.x-h.x, rz=25-h.z, rd=Math.hypot(rx,rz)||1;
+    const gx=h.x+rx/rd*2.4, gz=h.z+rz/rd*2.4, dx=gx-p.x, dz=gz-p.z, d=Math.hypot(dx,dz)||1;
+    if(mag<.15){ if(d>.9){ const k=Math.min(1,d/3)*.9; sx=dx/d*k; sz=dz/d*k } }
+    else { const dot=(sx*dx+sz*dz)/(mag*d); if(dot>.3&&d<28){ const w=.35*Math.min(1,dot+.2); sx=lerp(sx,dx/d*mag,w); sz=lerp(sz,dz/d*mag,w) } }
+    if(!tb&&p.turbo>.2&&(mag>.3||mag<.15)&&d>8&&(h.x-p.x)*a.d>1.5) tb=true; // he's past you: sprint back
+  } else if(h===p){
+    const a=atk(p.t), d=Math.hypot(a.x-p.x,25-p.z), open=opps(p).every(o=>o.st==='down'||(o.x-p.x)*a.d<1);
+    if(!tb&&mag>.3&&sx*a.d>.3&&d>9&&open&&p.turbo>.2) tb=true; // open floor ahead: fast break
+  } else if(b.st==='loose'&&mag<.15){ const dx=b.x-p.x, dz=b.z-p.z, d=Math.hypot(dx,dz)||1; if(d>1.5&&d<24){ sx=dx/d*.85; sz=dz/d*.85 } }
+  return [sx,sz,tb];
+}
 function human(p,dt){
-  const sx=IN.mx, sz=IN.mz;
-  p.wx=sx; p.wz=sz; p.wt=IN.turbo;
+  const [sx,sz,atb]=assistMove(p);
+  p.wx=sx; p.wz=sz; p.wt=atb;
   const b=G.ball;
+  if(IN.swE){ IN.swE=false; if(b.holder===p){ if(p.st==='run'){doPass(p);HINT.done('pass')} } else switchCtrl(mate(p)) }
+  if(IN.shoveE&&p.st==='run'){ IN.shoveE=false; if(b.holder===p){ if(tryElbows(p))HINT.done('elbow') } else { tryShove(p); HINT.done('shove') } }
   // a press up to 0.15 s early still counts (catching a pass, landing, getting up), so inputs never feel eaten
   IN.bS=IN.shootE?.15:Math.max(0,(IN.bS||0)-dt); IN.bP=IN.passE?.15:Math.max(0,(IN.bP||0)-dt); const sE=IN.bS>0, pE=IN.bP>0;
   if(p.st==='run'&&(sx||sz)&&Math.abs(sx)>.15)p.face=sx>0?1:-1;
@@ -1174,6 +1210,8 @@ function step(dt){
   if(G.protect>0)G.protect-=dt;
   // control: switch to nearest on loose balls
   if(!G.demo&&b.st==='loose'){ const tm=team(0), o=mate(G.ctrl); if(o&&hd(o,b)+6<hd(G.ctrl,b)&&(G.swT||0)<=0){G.ctrl=o;G.swT=.7} }
+  // Control Assist: beaten on defence and your teammate is much closer to the ball handler? Take over the closer player
+  if(!G.demo&&SET.assist&&G.ctrl&&(G.swT||0)<=0){ const h=holder(), o=mate(G.ctrl); if(h&&h.t===1&&o&&o.st==='run'){ const dm=hd(G.ctrl,h), dO=hd(o,h); if(dm>15&&dO+8<dm)switchCtrl(o) } }
   if(G.swT>0)G.swT-=dt;
   if(G.tip) tipStep(dt);
   else for(const p of G.P){ if(!G.demo&&p===G.ctrl) human(p,dt); else ai(p,dt) }
@@ -1197,7 +1235,7 @@ function step(dt){
 function movePlayer(p,dt){
   if(p.screenT>0){ p.screenT-=dt; p.wx*=.15; p.wz*=.15; p.wt=false }
   if(p.relT>0)p.relT-=dt; if(p.cool>0)p.cool-=dt; if(p.elbT>0)p.elbT-=dt; if(p.elbCD>0)p.elbCD-=dt; if(p.actT>0){p.actT-=dt;if(p.actT<=0)p.act=''}
-  const D=dif(p), cu=catchUp(p.t)?1.05:1;
+  const D=dif(p), cu=1+.05*catchUp(p.t);
   if(p.st==='down'){
     p.downT-=dt; p.x+=p.vx*dt; p.z+=p.vz*dt; p.vx*=Math.exp(-dt*5); p.vz*=Math.exp(-dt*5);
     if(p.y>0||p.vy>0){p.vy-=GRAV*(p.vy<0?1.8:1.3)*dt;p.y=Math.max(0,p.y+p.vy*dt)
@@ -1253,7 +1291,7 @@ function stepBall(dt){
     b.t+=dt; const u=b.t/b.T;
     b.x=b.sx+b.vx*b.t; b.z=b.sz+b.vz*b.t; b.y=b.sy+b.vy*b.t-.5*BGRAV*.35*b.t*b.t;
     // interceptions
-    for(const o of opps(b.from)){ if(b.rolled.has(o)||o.st==='down')continue; if(hd(o,b)<1.9&&b.y<o.y+REACH){ b.rolled.add(o); const ch=(isCPU(o)?dif(o).st*.16:.14)+rate(o,'def')*.012; if(Math.random()<ch){o.stats.stl++; giveBall(o); G.protect=.4; callout('PICKED OFF!',o.d.n,'b',true); sfx('swipe',.9,1.4); return} } }
+    for(const o of opps(b.from)){ if(b.rolled.has(o)||o.st==='down')continue; if(hd(o,b)<1.9&&b.y<o.y+REACH){ b.rolled.add(o); const asH=SET.assist&&!G.demo, ch=(isCPU(o)?dif(o).st*.16*(asH&&o.t===1?.6:1):.14+(asH&&o===G.ctrl?.06:0))+rate(o,'def')*.012; if(Math.random()<ch){o.stats.stl++; giveBall(o); G.protect=.4; callout('PICKED OFF!',o.d.n,'b',true); sfx('swipe',.9,1.4); return} } }
     if(u>=1){ const to=b.to;
       if(b.oop){ if(to.st==='dunk'&&to.dk){ giveBall(to,true); b.st='held'; b.from.stats.ast=(b.from.stats.ast||0)+1; sfx('bounce',.4,1.3) } else { b.st='loose'; b.vx*=.4;b.vz*=.4;b.vy=2 } }
       else if(hd(to,b)<4.6&&to.st!=='down'){ giveBall(to,true); sfx('bounce',.35,1.2) }
@@ -1402,6 +1440,8 @@ function sprSquash(p){
   const lt=now-(p._ldT??-9); if(!air&&lt<.14){ const u=1-lt/.14, a=.14*p._ldK*u*u; sx=1+a; sy=1-a*.85 }
   let lean=0; if(p.act&&p.actT>0){ const T=p.act==='pass'?.25:p.act==='swipe'?.28:.3, u=1-p.actT/T, w=Math.sin(Math.min(1,u*1.6)*Math.PI); sx*=1+.05*w; lean=(p.act==='shove'?.12:.07)*w }
   return [sx,sy,lean] }
+const BLENDC=new Set(['idle','run','dribI','dribR']);
+function sprClip(f){ let best='', bi=-1; for(const n in FI){ if(FI[n]<=f&&FI[n]>bi){bi=FI[n];best=n} } return best }
 function drawSprite(p,sx,sy,k,fx,rot){
   const S=SPR['p'+G.teams[p.t]._i+p.i]; if(!S||!S.m)return false;
   const f=sprFrame(p), m=S.m[f]; if(!m)return false;
@@ -1410,6 +1450,9 @@ function drawSprite(p,sx,sy,k,fx,rot){
   const Q=p.st==='down'?[1,1,0]:sprSquash(p); if(Q[2]) cx.rotate(Q[2]*Math.sign(fx));
   cx.scale(fx*Q[0],Q[1]); const dy=SPR_DY[f]||0;
   cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality='high'; cx.drawImage(S.im,m.x,m.y,m.w,m.h,(m.ox-SPR_CX)*k,(m.oy+dy-SPR_FY)*k,m.w*k,m.h*k);
+  // blend (0.9.6): when a player goes between standing, running and dribbling, the last pose fades out over 0.1 s instead of popping
+  const cl=sprClip(f); if(p._clip!==undefined&&cl!==p._clip&&BLENDC.has(cl)&&BLENDC.has(p._clip)&&!SET.calm)p._xf={f:p._lf,t:G.tick}; p._clip=cl; p._lf=f;
+  if(p._xf){ const u=(G.tick-p._xf.t)/.1, o=S.m[p._xf.f]; if(u>=1||u<0||!o||!BLENDC.has(cl))p._xf=null; else { const od=SPR_DY[p._xf.f]||0; cx.globalAlpha=(1-u)*.5; cx.drawImage(S.im,o.x,o.y,o.w,o.h,(o.ox-SPR_CX)*k,(o.oy+od-SPR_FY)*k,o.w*k,o.h*k); cx.globalAlpha=1 } }
   cx.restore();
   // hand positions (screen) for the ball
   const _dy=SPR_DY[f]||0, hx=h=>sx+(h[0]-SPR_CX)*k*fx, hy=h=>sy+(h[1]+_dy-SPR_FY)*k;
@@ -1754,6 +1797,8 @@ function drawPlayer(p){
   if(p.st==='dunk'&&p.dk){ const u=p.dk.t/p.dk.T; if(p.dk.style===2){ fx=p.face*Math.cos(u*Math.PI*2); if(Math.abs(fx)<.18)fx=.18*Math.sign(fx||1) } if(p.dk.style===3){ rot=p.face*u*Math.PI*2 } if(p.dk.style===5&&u>.5){ fx=-p.face } }
   if(p.st==='down'){ const k=Math.min(1,(1.25-p.downT)/.25); rot=-p.face*Math.PI/2*k*(p.downT>.25?1:p.downT/.25) }
   const b=G.ball; const k=s*3.2808/SPR_PPM*1.28;
+  // smooth turns (0.9.6): the sprite pivots through a narrow side view over about 0.1 s instead of flipping in one frame
+  if(p.st!=='dunk'&&p.st!=='down'&&!SET.calm){ const dT=Math.min(.05,Math.max(0,G.tick-(p._fxT??G.tick))); p._fxT=G.tick; if(p._fx===undefined)p._fx=p.face; p._fx+=clamp(p.face-p._fx,-dT*20,dT*20); fx=Math.sign(p._fx||p.face)*Math.max(.28,Math.abs(p._fx)) } else { p._fx=p.face; p._fxT=G.tick }
   cx.restore();
   if(p._3d){ /* drawn as a 3D model by the arena (?p3d test) */ } else if(drawSprite(p,sx,sy,k,fx,p.st==='down'?(p._koY>.6&&!p._ldT?-Math.sign(p.face||1)*(.15+.75*Math.min(1,Math.max(0,1-p.y/p._koY))**1.4+.06*Math.sin(G.tick*31)):0):rot)){
     if(b.holder===p&&(b.up||p.st==='dunk')){ const f=p._f; let h=p._hR; if(f>=FI.shoot&&f<=FI.shoot+(FN.shoot>4?4:2)||f===FI.dunk+FN.dunk-1||f<=FI.dunk+(FN.dunk>4?2:0)&&f>=FI.dunk)h=[(p._hR[0]+p._hL[0])/2,(p._hR[1]+p._hL[1])/2-.25*s]; cx.save(); cx.translate(h[0],h[1]-.2*s); cx.scale(s,s); ballShape(.62,b.spin); cx.restore() }
@@ -1825,18 +1870,41 @@ function render(){
   drawParts();
   // vignette
   const vg=cx.createRadialGradient(W/2,H*.55,H*.4,W/2,H*.55,W*.75); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.45)'); cx.fillStyle=vg; cx.fillRect(0,0,W,H);
+  offArrow();
   if(G.mode==='play'&&!G.demo&&G.clock<10&&G.clock>0&&!G.endPending){ cx.fillStyle='rgba(255,60,30,.9)'; cx.font=`${H*.09|0}px 'Bungee'`; cx.textAlign='center'; cx.globalAlpha=.25+.2*Math.sin(G.tick*6); cx.fillText(Math.ceil(G.clock),W/2,H*.55); cx.globalAlpha=1 }
+}
+// off-screen marker: when your player is outside the picture, a yellow arrow on the screen edge points at him, with his name
+function offArrow(){
+  const me=G.ctrl; if(G.demo||G.mode!=='play'||!me)return;
+  proj(me.x,me.y+3.4,me.z,_r); const m=Math.max(26,Math.min(W,H)*.06), x=_r[0], y=_r[1];
+  const top=H*.14, bot=H-m*.9;
+  if(x>=-6&&x<=W+6&&y>=top-30&&y<=H+40)return;
+  const ex=clamp(x,m,W-m), ey=clamp(y,top+m*.5,bot), ang=Math.atan2(y-ey,x-ex), s=m*.62, pul=1+.08*Math.sin(G.tick*9);
+  cx.save(); cx.translate(ex,ey);
+  cx.fillStyle='rgba(10,12,30,.72)'; cx.beginPath(); cx.arc(0,0,s*1.05,0,7); cx.fill();
+  cx.rotate(ang); cx.scale(pul,pul); cx.fillStyle='#ffd23d'; cx.strokeStyle='#111'; cx.lineWidth=2;
+  cx.beginPath(); cx.moveTo(s*1.25,0); cx.lineTo(s*.1,-s*.72); cx.lineTo(s*.1,-s*.28); cx.lineTo(-s*.75,-s*.28); cx.lineTo(-s*.75,s*.28); cx.lineTo(s*.1,s*.28); cx.lineTo(s*.1,s*.72); cx.closePath(); cx.fill(); cx.stroke();
+  cx.restore();
+  const nm=me.d.n.split(' ').slice(-1)[0]; cx.font=`${Math.max(13,s*.55)|0}px 'Bungee'`; cx.textAlign='center'; cx.lineWidth=4; cx.strokeStyle='rgba(0,0,0,.75)'; cx.fillStyle='#ffd23d';
+  const ty=ey+(ey>H*.6?-s*1.45:s*1.85), tx2=clamp(ex,m*1.6,W-m*1.6); cx.strokeText(nm,tx2,ty); cx.fillText(nm,tx2,ty);
 }
 function updCam(dt){
   const b=G.ball; let tx=b.x;
   const h=holder(); if(h){ const ax=atk(h.t).x; tx=h.x+(ax-h.x)*(G.dead>0?.12:.45) } else if(b.st==='shot'||b.st==='pass') tx=lerp(b.x,b.tx,.4); else { const cx_=G.P.reduce((s,p)=>s+p.x,0)/G.P.length; tx=lerp(b.x,cx_,.45) }
   // visible half-width at mid court
-  proj(cam.x+1,0,25,_p); const ppf=_p[2]; const hw=W/2/ppf;
+  proj(cam.x+1,0,25,_p); const ppf=_p[2]; const hw=W/2/ppf, hw0=hw*cam.Z/cam.Z0;
   // never let the ball leave the middle 70% of the screen, even when leading toward the rim
   tx=clamp(tx,b.x-hw*.7,b.x+hw*.7);
+  // keep your own player in the frame too: frame the ball and him together, and pull back (up to about 30%) when they're far apart
+  const me=(!G.demo&&G.mode==='play')?G.ctrl:null; let zT=cam.Z0;
+  if(me&&me!==h){ const gap=Math.abs(me.x-b.x), fit=hw0*1.5; if(gap>fit) zT=cam.Z0*Math.max(.72,fit/gap);
+    const lo2=Math.max(b.x-hw*.72,me.x-hw*.8), hi2=Math.min(b.x+hw*.72,me.x+hw*.8);
+    tx=lo2<=hi2?clamp(tx,lo2,hi2):lerp(b.x,me.x,.4) }
+  if(G.dead>0||DC)zT=cam.Z0;
+  cam.Z+=(zT-cam.Z)*Math.min(1,dt*(zT<cam.Z?2.6:1.4));
   const lo=hw-13, hi=94-hw+13; tx=lo>hi?47:clamp(tx,lo,hi);
   const k=18, dd=2*Math.sqrt(k); cam.vx+=((tx-cam.x)*k-cam.vx*dd)*dt; cam.x+=cam.vx*dt;
-  { let fz=h?h.z:b.z; if(b.st==='shot')fz=lerp(b.z,25,.6); fz=lerp(25,fz,.75); const ty=camOY(fz), ky=10, dy=2*Math.sqrt(ky); cam.voy+=((ty-cam.oy)*ky-cam.voy*dy)*dt; cam.oy+=cam.voy*dt }
+  { let fz=h?h.z:b.z; if(b.st==='shot')fz=lerp(b.z,25,.6); if(me&&me!==h)fz=lerp(fz,me.z,.35); fz=lerp(25,fz,.75); const ty=camOY(fz), ky=10, dy=2*Math.sqrt(ky); cam.voy+=((ty-cam.oy)*ky-cam.voy*dy)*dt; cam.oy+=cam.voy*dt }
   cam.trauma=Math.max(0,cam.trauma-dt*1.3); cam.kick*=Math.exp(-dt*5);
 }
 
@@ -1862,7 +1930,7 @@ function updHUD(){
 
 // ---------- screens ----------
 const SCR=['load','title','sel','pauseS','setS','howS','breakS','carS','askS','bldS','musS','crS','troS'];
-const VERSION='0.9.5'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
+const VERSION='0.9.6'; for(const e of document.querySelectorAll('.verN'))e.textContent=VERSION;
 function show(id){ for(const s of SCR)$(s).classList.toggle('on',s===id) }
 function hideAll(){ for(const s of SCR)$(s).classList.remove('on') }
 function mkBtn(par,txt,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{sfx('click');fn()};par.appendChild(b);return b}
@@ -1933,7 +2001,7 @@ function portrait(c,d,T){
   const fake={d,_fx:1}; drawPlayerLocal(fake,{thA:.15,thB:-.12,knA:-.1,knB:-.1,arF:.35,elF:-.9,arB:-.2,elB:-.5,lean:0,mouth:''},T);
   g.restore(); cx=save;
 }
-const SETS=[['sound','Sound Effects'],['music','Music'],['voice','Announcer'],['shake','Screen Shake'],['haptics','Vibration'],['catchup','Catch-Up Help'],['hints','Control Hints'],['keymap','Key Map On Screen'],['calm','Reduce Motion'],['late','Late Hits'],['crt','Arcade Screen']];
+const SETS=[['sound','Sound Effects'],['music','Music'],['voice','Announcer'],['shake','Screen Shake'],['haptics','Vibration'],['catchup','Catch-Up Help'],['assist','Control Assist'],['hints','Control Hints'],['keymap','Key Map On Screen'],['calm','Reduce Motion'],['late','Late Hits'],['crt','Arcade Screen']];
 function openMusic(){
   const L=$('musL'); L.innerHTML='';
   if(!SET.cut)SET.cut={};
@@ -1956,22 +2024,24 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(G.mod
 
 // ---------- control glyphs, key map and hints ----------
 const GLY={
-  key:{move:'<span class="kc">W</span><span class="kc">A</span><span class="kc">S</span><span class="kc">D</span>',shoot:'<span class="kc">J</span>',pass:'<span class="kc">K</span>',turbo:'<span class="kc sh">Shift</span>',pause:'<span class="kc sh">Esc</span>'},
-  pad:{move:'<span class="kc sh">Left Stick</span>',shoot:'<span class="kc pa A">A</span>',pass:'<span class="kc pa B">B</span>',turbo:'<span class="kc sh">RB</span>',pause:'<span class="kc sh">Start</span>'},
-  touch:{move:'<span class="kc sh">Drag Left Side</span>',shoot:'<span class="kc tb" style="background:#e2400e">SHOOT</span>',pass:'<span class="kc tb" style="background:#1c55d8">PASS</span>',turbo:'<span class="kc tb" style="background:#0fa860">TURBO</span>',pause:'<span class="kc sh">❚❚</span>'}};
+  key:{move:'<span class="kc">W</span><span class="kc">A</span><span class="kc">S</span><span class="kc">D</span><span class="or">/</span><span class="kc sh">Arrows</span>',shoot:'<span class="kc">J</span><span class="or">/</span><span class="kc">Z</span>',pass:'<span class="kc">K</span><span class="or">/</span><span class="kc">X</span>',shove:'<span class="kc">L</span><span class="or">/</span><span class="kc">C</span>',sw:'<span class="kc">I</span><span class="or">/</span><span class="kc">V</span>',turbo:'<span class="kc sh">Shift</span><span class="or">/</span><span class="kc sh">Space</span>',pause:'<span class="kc sh">Esc</span><span class="or">/</span><span class="kc">P</span>'},
+  pad:{move:'<span class="kc sh">Left Stick</span>',shoot:'<span class="kc pa A">A</span>',pass:'<span class="kc pa B">B</span>',shove:'<span class="kc pa X">X</span>',sw:'<span class="kc pa Y">Y</span>',turbo:'<span class="kc sh">RT</span><span class="or">/</span><span class="kc sh">RB</span>',pause:'<span class="kc sh">Menu</span>'},
+  touch:{move:'<span class="kc sh">Drag Left Side</span>',shoot:'<span class="kc tb" style="background:#e2400e">SHOOT</span>',pass:'<span class="kc tb" style="background:#1c55d8">PASS</span>',shove:'<span class="kc tb" style="background:#0fa860">TURBO</span>+<span class="kc tb" style="background:#1c55d8">PASS</span>',sw:'',turbo:'<span class="kc tb" style="background:#0fa860">TURBO</span>',pause:'<span class="kc sh">❚❚</span>'}};
 const g=k=>GLY[IN.src][k];
+const g1=k=>{ const h=g(k), i=h.indexOf('<span class="or">'); return k==='move'&&IN.src==='key'?'<span class="kc sh">WASD</span><span class="or">/</span><span class="kc sh">Arrows</span>':i<0?h:h.slice(0,i) };
 let kmCtx='';
 function updKeymap(force){
   if(force&&HINT.cur){HINT.hide();HINT.cool=.2}
   const el=$('kmap'); const on=G.mode==='play'&&!G.demo&&SET.keymap&&IN.src!=='touch'; el.classList.toggle('on',on); document.body.classList.toggle('km',on); if(!on)return;
   const me=G.ctrl, off=me&&G.ball.holder===me, ctx=IN.src+(off?'o':'d');
   if(ctx===kmCtx&&!force)return; kmCtx=ctx;
-  el.innerHTML=`<span class="now">${g('move')} Move</span>`+
-    (off?`<span class="now">${g('shoot')} Shoot / Dunk</span><span class="now">${g('pass')} Pass</span>`:`<span class="now">${g('shoot')} Jump / Block</span><span class="now">${g('pass')} Steal</span><span class="now">${g('turbo')}+${g('pass')} Shove</span>`)+
-    `<span>${g('turbo')} Turbo</span><span>${g('pause')} Pause</span>`;
+  el.innerHTML=`<span class="now">${g1('move')} Move</span>`+
+    (off?`<span class="now">${g1('shoot')} Shoot / Dunk</span><span class="now">${g1('pass')} Pass</span><span class="now">${g1('shove')} Elbows</span>`:`<span class="now">${g1('shoot')} Jump / Block</span><span class="now">${g1('pass')} Steal</span><span class="now">${g1('shove')} Shove</span><span class="now">${g1('sw')} Switch</span>`)+
+    `<span>${g1('turbo')} Turbo</span><span>${g1('pause')} Pause</span>`;
 }
 function pauseMap(){ const r=(a,b)=>`<div>${a}<span>${b}</span></div>`;
-  return r(g('move'),'Move')+r(g('shoot'),'Shoot, Dunk, Jump')+r(g('pass'),'Pass, Steal')+r(g('turbo'),'Turbo (Hold)')+r(g('turbo')+'+'+g('pass'),'Shove')+r(g('pause'),'Pause') }
+  return r(g('move'),'Move')+r(g('shoot'),'Shoot, Dunk, Jump, Block')+r(g('pass'),'Pass, Steal')+r(g('turbo'),'Turbo (Hold), Tap With The Ball For Elbows')+r(g('shove'),IN.src==='touch'?'Shove':'Shove (Defence), Elbows (With The Ball)')+(g('sw')?r(g('sw'),'Switch Player (Passes When You Have The Ball)'):'')+r(g('pause'),'Pause')+
+    (SET.assist?`<div class="asn">Control Assist is on: your player guards the ball handler when you let go, sprints back when beaten and switches to the closer teammate. Settings > Control Assist turns it off.</div>`:'') }
 const HINT={cur:null,t:0,cool:0,moved:0,cnt:{},shown:{},
   reset(){this.cur=null;this.t=0;this.cool=1.5;this.moved=0;this.cnt={};this.shown={};this.hide()},
   done(k){ this.cnt[k]=(this.cnt[k]||0)+1; if(this.cur===k){ this.t=Math.min(this.t,.35) } },
@@ -1998,7 +2068,7 @@ const HINT={cur:null,t:0,cool:0,moved:0,cnt:{},shown:{},
       const dd=hd(me,h);
       if(need('jump')&&(h.shooting||h.st==='dunk')&&dd<9) pick=['jump',`${g('shoot')} Jump to block!`,'bS'];
       else if(need('steal')&&dd<6) pick=['steal',`${g('pass')} Swipe for a steal`,'bP'];
-      else if(need('shove')&&(this.cnt.steal||0)>=1&&dd<6) pick=['shove',`Hold ${g('turbo')} + ${g('pass')} to shove`,'bT,bP'];
+      else if(need('shove')&&(this.cnt.steal||0)>=1&&dd<6) pick=['shove',IN.src==='touch'?`Hold ${g('turbo')} + ${g('pass')} to shove`:`${g('shove')} to shove`,'bT,bP'];
       else if(need('chase')&&dd>10) pick=['chase',`Get back on defense. Hold ${g('turbo')} to sprint`,'bT'];
     } else if((b.st==='shot'||b.st==='loose')&&need('rebound')&&me.st==='run'&&hd(me,b)<14) pick=['rebound',`${g('shoot')} Jump for the rebound`,'bS'];
     if(pick){ if(pick[0]==='chase')this.cnt.chase=(this.cnt.chase||0)+1; this.show(pick[0],pick[1],pick[2]) }

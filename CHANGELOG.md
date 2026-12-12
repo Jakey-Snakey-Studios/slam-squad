@@ -1,5 +1,20 @@
 # Slam Squad Changelog
 
+## 0.9.6 — 2026-12-12 · Camera, Control Assist, Controller And Fairer CPU
+From Jacob's Dec 12 playtest.
+- Camera keeps your player in the picture. It used to follow only the ball, so when the other team grabbed it and ran, you were left off screen. Now it frames the ball and your player together and pulls back up to about 30% when you're far apart, then eases back in. If you're still off screen, a yellow arrow on the screen edge points at you with your player's name.
+- Control Assist (new in Settings, on by default):
+  - On defence, let go of the stick and your player guards the ball handler between him and the rim. Push roughly toward the handler and you get a gentle pull onto him.
+  - Turbo kicks in by itself when the handler has beaten you down the floor, and on an open fast break with the ball.
+  - Steals reach a little farther (you lunge at a handler just out of reach) and land a little more often. CPU defenders pick off your passes less.
+  - When you're beaten and your teammate is much closer to the ball, control switches to him. With the stick at rest on a loose ball, your player goes for it.
+- Xbox controller: A Shoot / Jump / Block, B Pass / Steal, X Shove (Elbows with the ball), Y Switch Player (passes when you have the ball), any bumper or trigger Turbo, Menu or View to pause. The stick has a proper dead zone so small moves are precise, triggers count from a light press, and the controller rumbles on dunks, blocks, elbows and late hits.
+- Keyboard: move with WASD or the arrow keys. With WASD use J Shoot, K Pass, L Shove, I Switch; with the arrows use Z Shoot, X Pass, C Shove, V Switch. Shift or Space is Turbo, Esc or P pauses. The Timeout menu shows the full map for keyboard, controller or touch, and the bar at the bottom is shorter.
+- CPU on Pro (the default) steals and blocks much less (steal .6 to .36, block reaction .55 to .38) and shoots a touch worse. Rookie is easier too; Legend is unchanged.
+- Catch-up (NBA Jam rubber band) now works all game, not just the 4th quarter down 7. It starts at a 3-point gap and grows to full at 12 (sooner in the 4th): the trailing team shoots and runs a little better, and a CPU team in the lead eases off on defence. A trailing CPU team gets a lighter version, so your comebacks stay yours. Settings > Catch-Up Help still turns it off.
+- Players: turns are smooth (the sprite pivots over about 0.1 s instead of flipping in one frame), and going between standing, running and dribbling blends instead of popping. Reduce Motion turns both off.
+- Bot test (3 games of 3 minutes, simple bot): 0.9.5 Pro finished 56–93 against the bot; 0.9.6 Pro with Control Assist and catch-up finished 70–72.
+- Checked at iPad mini 1133×744, iPad 1180×820 and iPhone 844×390 with touch, keyboard and a simulated Xbox controller (move, A, Y switch, rumble), in the 3D arena and the flat fallback. No errors.
 ## 0.9.5 — 2026-12-12 · Wider Camera
 - Jacob (iPad): "camera is way too close and cuts off the court." The game camera was zoomed in 35% past the court fit, so on the iPad mini you saw about a quarter of the court, no rims, and the crowd filled half the screen.
 - Zoom now sits just outside the court fit (1.35 to 0.9), and the camera is a little higher (26 to 34 ft, so it looks down about 20° instead of 16°). More floor and less crowd fill the screen, and the 3D arena and sprite players still line up (same change in `arena/arena.js`).
