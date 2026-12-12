@@ -1,5 +1,10 @@
 # Slam Squad Changelog
 
+## 0.9.2 — 2026-12-12 · Real Beards And Softer Shadows
+- Beards (Jacob's note: "weird beard"): the beard was painted below a straight line across the face, so it read as a dark mask with a hard edge under the eyes and a skin-coloured box over the nose. It is now a short boxed beard that follows the face: sideburns run down from the hairline in front of the ears, the cheek line slopes down to a moustache over the top lip, the lips stay clear, the edges are soft and stubbly, it fades on the neck and is a little darker under the chin. Blond beards are a shade darker than the hair so they don't look like a yellow mask.
+- All 8 bearded players are re-rendered with the new beard (Luca Ferraro, Owen Mercer, Marco Reyes, Jabari Stone, Bo Whitaker, Isaiah Grant, Hank Kowalski, Chris Duval), and their team select pictures match. Custom players with a beard get it the next time their team is rendered.
+- Player shadows: the flat grey oval under each player is now a soft shadow with a darker contact patch where the feet meet the floor, which fades as the player jumps. Drawn from one small cached picture, so it costs nothing on the iPad.
+- Performance check on the iPad mini profile (Dec 12): 24 draw calls, about 20k triangles and 7 MB of script memory, far inside the studio budget (150 draw calls). The 3D crowd is already one painted sprite sheet (1 draw for every fan, 1 for the seats).
 ## 0.9.1 — 2026-12-11 · Wider View On 4:3 iPads And Store Screenshots
 - Squarer screens (4:3 iPads such as the 13 inch iPad) pull the camera back so they see as much of the court side to side as a 3:2 screen, instead of cutting the player with the ball off the edge. The iPad mini, iPhones and laptops look the same as before.
 - App Store screenshots made at the exact sizes Apple asks for, iPhone 6.9 inch (2868 x 1320) and iPad 13 inch (2752 x 2064), landscape: title, in-game with the touch buttons, action and team select. They are in app/store/screens.

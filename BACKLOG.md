@@ -14,6 +14,9 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [x] Crowd: no dark bands across the fans, packed flat-court crowd (1.5.2)
 - [x] Re-render the 16 built-in players' sprite sheets with the new afro, hi-top and long hair (1.5.3)
 - [x] 3D crowd in everyday clothes instead of wrestling singlets (0.9.0)
+- [x] Beard looked like a mask with a hard edge (Jacob, Dec 12): beard follows the jaw, 8 bearded players re-rendered (0.9.2)
+- [x] Soft contact shadows under the players (0.9.2)
+- [ ] Sharper player sprites on tablets: frames are drawn about 1.6x their rendered size on the iPad mini. A 2x sheet is about 56 MB per player (4 in a game), so only worth it with a smaller frame set or per-device sheets
 - [x] App Store screenshots (iPhone 6.9 inch and iPad 13 inch, landscape), in app/store/screens (0.9.1)
 - [x] App icon at full 1024 px and a proper launch screen — 1.5.1
 - [x] iPad mini fit: menus and small text sized for an iPad — 1.5.1

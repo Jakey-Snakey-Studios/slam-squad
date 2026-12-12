@@ -162,9 +162,18 @@ float jersey(vec3 p,float m){ // 1 inside the tank top, shrunk by margin m
       if(sty==2.) hairA*=mix(.55,1.,smoothstep(.1,.5,r.y)); if(sty==1.) hairA*=.92; }
     if(hairA>0.){ float strand=vn(vec2(atan(r.x,r.z)*28.,r.y*6.))*.5+vn(p.xz*900.)*.5; vec3 hcol=hairc*(.7+.5*strand);
       col=mix(col,hcol,hairA); cloth=max(cloth,hairA*.7); }
-    if(beard>.5){ float b=smoothstep(-.18,-.26,r.y)*smoothstep(-.1,.25,r.z)*step(abs(r.x),.86);
-      float lips= step(abs(r.x),.36)*step(-.5,r.y)*step(r.y,-.27)*step(.55,r.z);
-      b*= (1.-lips); float st=.75+.25*vn(p.xy*1500.); col=mix(col,hairc*st,b*.9); }
+    if(beard>.5){ // short boxed beard: sideburns from the hairline, cheek line sloping down to the moustache, clear lips, fading on the neck
+      float n1=vn(p.xy*900.+p.z*300.), n2=vn(p.yz*2600.+p.x*700.), jit=(n1-.5)*.06;
+      float top=mix(.06,-.44,smoothstep(.42,.8,r.z))+jit;
+      float mz=smoothstep(.72,.86,r.z)*(1.-smoothstep(.42,.5,abs(r.x)));
+      top=mix(top,-.53+jit*.5,mz);
+      float b=smoothstep(top+.035,top-.035,r.y); float bz=mix(.24,.02,smoothstep(-.3,-.85,r.y))+jit; b*=smoothstep(bz-.05,bz+.06,r.z);
+      float low=mix(-.8,-1.12,smoothstep(.3,.7,r.z))+jit;
+      b*=smoothstep(low-.06,low+.04,r.y);
+      float lx=abs(r.x)/.21, ly=(r.y+.655)/.07; b*=1.-(1.-smoothstep(.75,1.05,sqrt(lx*lx+ly*ly)))*step(.7,r.z);
+      float dens=mix(mix(.5,.85,mz),1.,smoothstep(0.,mix(.12,.04,mz),top-r.y))*(.8+.35*n2)*mix(.75,1.,smoothstep(.3,.45,r.z));
+      float under=smoothstep(-.8,-1.,r.y);
+      float lum=dot(hairc,vec3(.3,.59,.11)); vec3 bc=hairc*mix(.95,.58,smoothstep(.15,.6,lum))*(.62+.48*n2)*(1.-.25*under); col=mix(col,bc,clamp(b*dens,0.,1.)*mix(.92,.8,smoothstep(.15,.6,lum))); cloth=max(cloth,b*.5); }
     if(hasBand>.5){ float by=mix(.08,.30,front); if(abs(r.y-by)<.085){ col=band*(.92+.08*vn(vec2(atan(r.x,r.z)*40.,r.y*30.))); cloth=1.; } }
   }
   diffuseColor.rgb=col; vCloth=cloth; }`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.82,vCloth);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,nonPerturbedNormal,vCloth*.8));');
@@ -289,6 +298,16 @@ export async function preview(S,yaw=-.35){
   // free GPU memory used by this build
   D.root.traverse(o=>{ if(o.isMesh){ o.geometry.dispose&&o.geometry.dispose(); } });
   return c;
+}
+// close-up of the head for checking hair and beard (developer use; not called by the game)
+export async function headShot(S,yaw=-.35,pitch=0){
+  await init(); const src=newSrc(), D=buildReal(S);
+  sample(src,'Idle_Loop',0,.1); retarget(src,D); D.bone('Head').scale.setScalar(1.8); D.root.rotation.y=yaw; D.root.updateMatrixWorld(true);
+  const hp=wpos(D.bone('Head')).add(new THREE.Vector3(0,.16,0)); const w=.42, c2=new THREE.OrthographicCamera(-w,w,w*FH/FW,-w*FH/FW,.1,50);
+  c2.position.copy(hp).add(new THREE.Vector3(0,Math.sin(pitch)*20,Math.cos(pitch)*20)); c2.lookAt(hp); c2.updateMatrixWorld();
+  r.render(sc,c2); const url=r.domElement.toDataURL('image/png'); sc.remove(src.root); sc.remove(D.root);
+  D.root.traverse(o=>{ if(o.isMesh){ o.geometry.dispose&&o.geometry.dispose(); } });
+  return url;
 }
 // one fan for the arena crowd atlas: seated, or seated with both arms up cheering, facing the camera
 export async function fan(S,cheer,k=0){
