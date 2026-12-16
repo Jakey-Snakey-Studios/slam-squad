@@ -1,5 +1,10 @@
 # Slam Squad Changelog
 
+## 0.9.8 — 2026-12-16 · Home Screen Fix
+- Fills the whole iPhone screen when played from the Home Screen. Newer iOS left a black strip along the bottom that could hide bottom buttons; the game now stretches to the full screen height (the fix Storm Talon got on Dec 13, now in every studio game).
+- After turning the phone, full-screen layers no longer keep the height from the other way round (which pushed menus and the turn card's message off the screen).
+- The Turn Your Phone card clears promptly after you turn the phone, and looks again once the turn settles, so it can't hang around when iOS reports the old screen size for a moment.
+
 ## 0.9.7 — 2026-12-12 · Touch Switch Player Button
 - Touch: a new Switch button sits above Pass and left of Turbo, so the four buttons make a 2 x 2 cluster in the corner. On defence it hands control to your teammate, the same as Y on a controller or I / V on the keyboard. Before this, touch players only had Control Assist's auto-switch.
 - It works with Control Assist on as a manual override: after you switch, auto-switch holds off for 1.2 s so it doesn't flip you straight back.
