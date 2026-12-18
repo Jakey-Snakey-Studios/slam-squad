@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 0.9.10 — 2026-12-18 · iPad Screen Fit
+- On the iPad played from the Home Screen, the game no longer runs past the bottom of the screen. The Home Screen fix from Dec 16 (stretch to the full screen height, made for the iPhone's black strip) now runs on phones only; on the iPad it pushed the bottom controls off the screen and made the HUD jump. Same fix as Crumple Zone 0.9.19, which Jacob confirmed on the iPad.
+
 ## 0.9.9 — 2026-12-18 · Lighter Bench Crew
 - The four bench players on the far sideline download 43% smaller (2.21 MB to 1.25 MB), so the arena is ready sooner on a slow connection. Their shapes and animations are packed with meshopt; their pictures are byte-for-byte the same, so the team-colour kits are unchanged. Checked by rendering each player idle and cheering before and after: no visible difference.
 
