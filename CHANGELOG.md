@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 0.9.9 — 2026-12-18 · Lighter Bench Crew
+- The four bench players on the far sideline download 43% smaller (2.21 MB to 1.25 MB), so the arena is ready sooner on a slow connection. Their shapes and animations are packed with meshopt; their pictures are byte-for-byte the same, so the team-colour kits are unchanged. Checked by rendering each player idle and cheering before and after: no visible difference.
+
 ## 0.9.8 — 2026-12-16 · Home Screen Fix
 - Fills the whole iPhone screen when played from the Home Screen. Newer iOS left a black strip along the bottom that could hide bottom buttons; the game now stretches to the full screen height (the fix Storm Talon got on Dec 13, now in every studio game).
 - After turning the phone, full-screen layers no longer keep the height from the other way round (which pushed menus and the turn card's message off the screen).

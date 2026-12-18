@@ -211,7 +211,7 @@ export async function createArena(canvas,opts={}){
     m.customProgramCacheKey=()=>'kit'+t; m.transparent=false; m.alphaTest=0; m.needsUpdate=true }
   async function loadBench(){
     try{
-      const {GLTFLoader}=await import('../builder/jsm/loaders/GLTFLoader.js'); const L=new GLTFLoader();
+      const {GLTFLoader}=await import('../builder/jsm/loaders/GLTFLoader.js'); const {MeshoptDecoder}=await import('../builder/jsm/libs/meshopt_decoder.module.js'); const L=new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); // bench models are meshopt-packed
       const spots=[['guard',0,31.5,-2.6],['tall',0,35,-3.1],['rival_big',1,59,-3.1],['rival_wing',1,62.5,-2.6]];
       await Promise.all(spots.map(async([n,t,x,z],i)=>{
         const g=await L.loadAsync('bench/'+n+'.glb'), root=g.scene;
