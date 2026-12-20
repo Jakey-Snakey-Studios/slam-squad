@@ -13,6 +13,8 @@ P1 = blocks 1.0. P2 = Jacob asked for it. P3 = polish.
 - [x] CPU too hard and not NBA Jam-like (Jacob, Dec 12): lower Pro steal/block, catch-up all game — 0.9.6
 - [x] Smoother player animation (Jacob, Dec 12): smooth turns and pose blends — 0.9.6
 - [ ] Player textures and animation, the rest of Jacob's Dec 12 note: sharper, smoother sprites need a re-render of the sheets (more in-between frames, 2x for tablets) on a computer with 3D graphics, or the move to live 3D players (`?p3d`). Needs Jacob's call on `?p3d` first
+- [x] Controller in every menu (Jacob, Dec 20: "Confirm that all games have controller support and are fully mapped"): Studio Pad Kit on all screens, Start starts, How To Play fixed — 0.10.0
+- [ ] Jacob: check the menus with a real Xbox or PlayStation controller (not testable here); note that browsers only start sound after a tap, click or key, so a pad-only start may be silent until then
 - [x] Touch: a Switch Player button (touch players get auto-switch only for now) — 0.9.7
 - [x] Camera way too close, cuts off the court (Jacob, Dec 12, iPad): wider zoom, slightly higher camera, leads toward the rim — 0.9.5
 - [x] In-game Credits page (Settings > Credits) with every CC BY music track and the announcer voice — 1.5.0

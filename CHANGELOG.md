@@ -1,5 +1,14 @@
 # Slam Squad Changelog
 
+## 0.10.0 — 2026-12-20 · Controller In Every Menu
+From Jacob's Dec 20 request: "Confirm that all games have controller support and are fully mapped."
+- The controller now works on every screen, not just on the court: title, team select, the hints question, Timeout, Settings, Music, Credits, How To Play, Career and Locker Room, Trophies, Team Builder, and the quarter and final screens (Next Quarter, Rematch, Menu). The D-pad or left stick moves a glowing frame, A picks, B goes back.
+- Start on the title is a real "Press Start": it opens Quick Game. Start on team select tips off. Start still pauses and resumes a game.
+- A skips the matchup screen. LB / RB switch tabs in the Team Builder and Trophies. The right stick turns your player in the Team Builder preview and scrolls long lists; Credits scroll with either stick or the D-pad.
+- Team Builder: typing names stays on the keyboard, but an empty team or player name now gets the starter name on Save (Vaughan Ballers, Player One, Player Two), so a controller player can always save.
+- How To Play had wrong keys and buttons: it now says Shoot J / Z or A, Pass K / X or B, Turbo Shift / Space or any bumper or trigger, Shove L / C or X, and adds Switch (I / V or Y) and Pause.
+- The gallery's attract demo (#showcase) ignores the controller completely.
+
 ## 0.9.10 — 2026-12-18 · iPad Screen Fit
 - On the iPad played from the Home Screen, the game no longer runs past the bottom of the screen. The Home Screen fix from Dec 16 (stretch to the full screen height, made for the iPhone's black strip) now runs on phones only; on the iPad it pushed the bottom controls off the screen and made the HUD jump. Same fix as Crumple Zone 0.9.19, which Jacob confirmed on the iPad.
 
