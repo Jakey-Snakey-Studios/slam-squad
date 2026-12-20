@@ -1,5 +1,7 @@
 # Slam Squad Backlog
 
+Target device (Jacob, Dec 20, 2026): **PC first.** Build, tune and sign off on the RTX laptop in a desktop browser (1920x1080, mouse and keyboard, controller where the game has one, 60 fps cap). The iPad mini is no longer the target or the release gate: keep touch play working where it exists, but never trade PC quality for it. Only Scrap Dome stays iPad mini first.
+
 Goal: Release 1.0 on the App Store, paid up front, no in-app purchases, like the other studio games.
 Studio rule from Jacob (Dec 11, 2026): get the graphics right; style and smooth play come before realism.
 Version numbers already went past 1.0 during development (1.4.4 on Dec 10). The App Store launch build will still be the studio's 1.0 milestone once Jacob signs it off on his devices.
