@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## 0.10.1 — 2026-12-20 · Hidden Pointer
+Mouse pointer hides once a controller or light gun is used; moving the mouse brings it back.
+
 ## 0.10.0 — 2026-12-20 · Controller In Every Menu
 From Jacob's Dec 20 request: "Confirm that all games have controller support and are fully mapped."
 - The controller now works on every screen, not just on the court: title, team select, the hints question, Timeout, Settings, Music, Credits, How To Play, Career and Locker Room, Trophies, Team Builder, and the quarter and final screens (Next Quarter, Rematch, Menu). The D-pad or left stick moves a glowing frame, A picks, B goes back.
