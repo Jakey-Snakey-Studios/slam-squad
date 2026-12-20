@@ -80,7 +80,7 @@ export async function createArena(canvas,opts={}){
     uvA.push(u0,v0,u1,v0,u1,v1,u0,v1); uvB.push(u2,v0,u3,v0,u3,v1,u2,v1);
     const q=rand(); rn.push(q,q,q,q); idx.push(vi,vi+1,vi+2, vi,vi+2,vi+3); vi+=4 }
   const fg=new THREE.BufferGeometry(); fg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); fg.setAttribute('uvA',new THREE.Float32BufferAttribute(uvA,2)); fg.setAttribute('uvB',new THREE.Float32BufferAttribute(uvB,2)); fg.setAttribute('rnd',new THREE.Float32BufferAttribute(rn,1)); fg.setIndex(idx);
-  const fansTex=new THREE.Texture(fansIm); fansTex.needsUpdate=true; fansTex.colorSpace=THREE.SRGBColorSpace; fansTex.anisotropy=4; fansTex.generateMipmaps=true; fansTex.minFilter=THREE.LinearMipmapLinearFilter;
+  const fansTex=new THREE.Texture(fansIm); fansTex.needsUpdate=true; fansTex.colorSpace=THREE.SRGBColorSpace; fansTex.anisotropy=opts.hi?maxAniso:4; fansTex.generateMipmaps=true; fansTex.minFilter=THREE.LinearMipmapLinearFilter;
   const fanU={map:{value:fansTex},hype:{value:0},time:{value:0},light:{value:.5},fogColor:{value:new THREE.Color(0x070915)},fogNear:{value:105},fogFar:{value:215},flash:{value:0}};
   const fanMat=new THREE.ShaderMaterial({uniforms:fanU,vertexShader:`
     attribute vec2 uvA; attribute vec2 uvB; attribute float rnd; uniform float hype,time; varying vec2 vUv; varying float vFogD; varying float vR;

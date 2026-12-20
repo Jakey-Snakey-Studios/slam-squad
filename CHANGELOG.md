@@ -1,5 +1,12 @@
 # Slam Squad Changelog
 
+## 0.11.0 — 2026-12-20 · PC First
+From Jacob's Dec 20 ruling: every game but Scrap Dome is now built and signed off on PC (1920x1080, mouse and keyboard, controller, 60 fps).
+- New high PC tier: a computer whose main pointer isn't a touch screen draws the 3D arena at the screen's full sharpness (up to 2x, was capped at 1.5x) and gives the crowd full texture filtering (was 4x). Sprites were already 2048 px sheets and stay as they are. The automatic drop to lower sharpness if frames run slow still applies.
+- A computer always starts on keyboard controls with the key guide on screen. Before, a laptop with a touch screen started in touch mode and showed the touch buttons until a key was pressed. Touching the screen during play still switches to the touch buttons.
+- How To Play leads with keys and controller buttons; the touch lines only show on touch devices.
+- Checked at 1920x1080 and 2560x1440 on the RTX laptop: about 148 fps uncapped at 1080p in a headless test, so the 60 fps cap holds with plenty of headroom. iPad mini, iPad and iPhone keep their tiers unchanged (iPad mini profile checked: same sharpness, touch controls, touch help lines).
+
 ## 0.10.1 — 2026-12-20 · Hidden Pointer
 Mouse pointer hides once a controller or light gun is used; moving the mouse brings it back.
 
