@@ -1,5 +1,7 @@
 # Slam Squad Backlog
 
+**Status: Shelved (Jacob, Dec 21, 2026): "Slam Squad isn't good."** Taken out of the Showcase. No more work on it unless Jacob brings it back; the code, assets and history stay here.
+
 Target device (Jacob, Dec 20, 2026): **PC first.** Build, tune and sign off on the RTX laptop in a desktop browser (1920x1080, mouse and keyboard, controller where the game has one, 60 fps cap). The iPad mini is no longer the target or the release gate: keep touch play working where it exists, but never trade PC quality for it. Only Scrap Dome stays iPad mini first.
 
 Goal: Release 1.0 on the App Store, paid up front, no in-app purchases, like the other studio games.

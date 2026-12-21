@@ -1,5 +1,8 @@
 # Slam Squad Changelog
 
+## Shelved — 2026-12-21
+Jacob shelved the game and it was taken out of the Showcase. The game page and this repo stay as they are.
+
 ## 0.10.1 — 2026-12-20 · Hidden Pointer
 Mouse pointer hides once a controller or light gun is used; moving the mouse brings it back.
 
